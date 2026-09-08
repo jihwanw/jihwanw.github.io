@@ -318,3 +318,10 @@
 - 사실관계: NVIDIA 공식 블로그(2026-09-03 발표, 중립성 공언), CNBC/TechCrunch/Wired 검증 완료
 - 노출: insights 허브 최상단, KR/EN 메인 Latest Insights 최상단, sitemap.xml, feed.xml(RSS) 갱신
 - SEO: canonical/hreflang(ko·en), OG 메타, TechArticle JSON-LD, 검색 키워드 겨냥 description
+
+## 한국은행 강연 추가 + kimi-k3 SEO 개선 (2026-09-08)
+- Invited Talks 최상단에 한국은행 조사국 전문가초청 세미나(2026-09-04) 카드 추가 (KR/EN 동기화)
+  - 제목: 하이퍼스케일러 관점에서 본 기업 AI 투자 동향과 AI 인프라 수요 변화
+  - 설명: 발표자료 4부 구성 기반 (AI 투자 지속 가능성 → 도입 방식과 인프라 수요 → 반도체 수요 변화 → Physical AI 전망)
+- `en/insights/kimi-k3/` 메타 개선 — GSC 노출 최다(주 22~26회)인데 CTR 0% 문제 대응
+  - title/og:title에 "Open Frontier Intelligence" 명시, description에 Hugging Face·INT4 quantized training 등 실제 검색어 반영
