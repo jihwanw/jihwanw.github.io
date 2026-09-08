@@ -7,6 +7,13 @@
   <language>ko</language>
   <atom:link href="https://jihwanw.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>AI 인프라 수요는 어디로 가는가 — 기업 AI 투자, 버블인가 구조 전환인가</title>
+    <link>https://jihwanw.github.io/insights/ai-infra-demand/</link>
+    <guid>https://jihwanw.github.io/insights/ai-infra-demand/</guid>
+    <pubDate>Mon, 08 Sep 2026 15:00:00 +0900</pubDate>
+    <description>한국은행 조사국 전문가초청 세미나 발표 내용 재구성. 하이퍼스케일러 capex의 실체, 추론·에이전트 전환과 메모리 수요, 한국 반도체 수출 함의, Physical AI 전망.</description>
+  </item>
+  <item>
     <title>NVIDIA의 허깅페이스 인수 — "오픈소스가 AI의 미래"라는 가장 비싼 자백</title>
     <link>https://jihwanw.github.io/insights/nvidia-huggingface/</link>
     <guid>https://jihwanw.github.io/insights/nvidia-huggingface/</guid>

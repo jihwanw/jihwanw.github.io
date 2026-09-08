@@ -325,3 +325,13 @@
   - 설명: 발표자료 4부 구성 기반 (AI 투자 지속 가능성 → 도입 방식과 인프라 수요 → 반도체 수요 변화 → Physical AI 전망)
 - `en/insights/kimi-k3/` 메타 개선 — GSC 노출 최다(주 22~26회)인데 CTR 0% 문제 대응
   - title/og:title에 "Open Frontier Intelligence" 명시, description에 Hugging Face·INT4 quantized training 등 실제 검색어 반영
+
+## 한국은행 세미나 요약 아티클 게재 + DT Quarterly 제목 수정 (2026-09-08)
+- `insights/ai-infra-demand/` (KR) + `en/insights/ai-infra-demand/` (EN) 신설
+  - 제목: AI 인프라 수요는 어디로 가는가 — 기업 AI 투자, 버블인가 구조 전환인가
+  - 한국은행 조사국 전문가초청 세미나(2026.9) 발표 내용 재구성 명시 — AWS 템플릿·브랜딩 제거, 공개 자료 기반 개인 견해로 재작성
+  - 구성: 4가지 검증(수주잔고·순환거래·매출 회수·최종 수요) → 토큰 소비 4대 요인·제본스 역설 → "AI는 대역폭을 산다"·수출 가격효과 분해·조기경보 지표 → Physical AI 이중 기회 → 4대 핵심 메시지
+  - 노출: KR/EN 메인 Latest Insights 최상단, Insights 허브 최상단, 한은 talk 카드에 "발표 내용 요약 →" 링크, sitemap.xml, feed.xml
+  - SEO 겨냥: "AI 버블", "AI 인프라 투자", "HBM 수요", "반도체 수출 전망"
+- DT Quarterly 5호(2023) 항목에 실제 기고 제목 반영: "AI가 제공하는 창조의 영감과 단조로운 노동의 탈출"
+  - KR Publications 목록 + KR/EN Latest Insights 카드 제목·요약 수정 (기존 요약이 실제 내용과 상이했음 — PDF 원문 확인 후 미디어·예술 산업 DX 사례로 교정)

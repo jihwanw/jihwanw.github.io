@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XW0TCQDB5V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XW0TCQDB5V');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Where Is AI Infrastructure Demand Heading? — Enterprise AI Investment: Bubble or Structural Shift | Jihwan Woo</title>
+  <meta name="description" content="Reconstructed from an invited seminar at the Bank of Korea Research Department: what $650–725B in hyperscaler capex really means, what a $496B backlog tells us, how the training-to-inference-to-agents shift reshapes GPU, HBM and memory demand, and the Physical AI cycle ahead.">
+  <meta property="og:title" content="Where Is AI Infrastructure Demand Heading? — Enterprise AI Investment: Bubble or Structural Shift">
+  <meta property="og:description" content="From an invited Bank of Korea seminar — the sustainability of AI capex, the inference/agent shift and memory demand, and implications for Korean semiconductor exports.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://jihwanw.github.io/assets/images/og-default.png">
+  <link rel="canonical" href="https://jihwanw.github.io/en/insights/ai-infra-demand/">
+  <link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/insights/ai-infra-demand/">
+  <link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/insights/ai-infra-demand/">
+  <link rel="alternate" hreflang="x-default" href="https://jihwanw.github.io/insights/ai-infra-demand/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%236c63ff'/><text x='50' y='68' font-size='52' font-weight='700' fill='white' text-anchor='middle' font-family='system-ui'>JW</text></svg>">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Where Is AI Infrastructure Demand Heading? — Enterprise AI Investment: Bubble or Structural Shift",
+    "description": "Reconstructed from an invited Bank of Korea seminar: AI capex sustainability, the inference/agent shift and semiconductor demand, Korean export implications, and Physical AI.",
+    "author": {"@type": "Person", "name": "Jihwan Woo", "url": "https://jihwanw.github.io/"},
+    "datePublished": "2026-09-08",
+    "inLanguage": "en",
+    "image": "https://jihwanw.github.io/assets/images/og-default.png",
+    "mainEntityOfPage": "https://jihwanw.github.io/en/insights/ai-infra-demand/"
+  }
+  </script>
+  <style>
+    html { scroll-padding-top: 4rem; }
+    .tq-hero { min-height: 60vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6rem 1.5rem 3rem; position: relative; }
+    .tq-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, rgba(108,99,255,0.10) 0%, transparent 70%); pointer-events: none; }
+    .tq-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--ai); border: 1px solid var(--ai-border); background: var(--ai-bg); padding: 0.3rem 1rem; border-radius: 20px; margin-bottom: 1.2rem; }
+    .tq-hero h1 { font-size: 2.2rem; letter-spacing: -0.03em; margin-bottom: 0.6rem; line-height: 1.3; }
+    .tq-hero h1 span { color: var(--ai); }
+    .tq-subtitle { color: var(--muted); font-size: 1.05rem; max-width: 640px; margin: 0 auto 1rem; line-height: 1.7; }
+    .tq-meta { color: var(--muted); font-size: 0.82rem; opacity: 0.6; }
+    .tq-article { max-width: 760px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+    .tq-article h2 { font-size: 1.35rem; margin: 3rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--ai-border); color: var(--text); }
+    .tq-article h3 { font-size: 1.1rem; margin: 2rem 0 0.8rem; color: var(--text); }
+    .tq-article p { color: var(--muted); font-size: 0.94rem; line-height: 1.9; margin-bottom: 1.2rem; }
+    .tq-article em { color: var(--text); font-style: normal; font-weight: 600; }
+    .tq-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0; }
+    .tq-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; text-align: center; transition: border-color 0.3s, transform 0.2s; }
+    .tq-stat:hover { transform: translateY(-2px); border-color: var(--ai-border); }
+    .tq-stat-number { font-size: 1.8rem; font-weight: 800; color: var(--ai); display: block; }
+    .tq-stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; display: block; }
+    .tq-highlight { background: linear-gradient(135deg, var(--ai-bg), var(--strategy-bg)); border: 1px solid var(--border); border-radius: 12px; padding: 1.8rem; margin: 2rem 0; }
+    .tq-highlight h3 { font-size: 1.05rem; margin: 0 0 0.8rem; color: var(--text); }
+    .tq-highlight p { color: var(--muted); font-size: 0.92rem; line-height: 1.8; margin-bottom: 0.8rem; }
+    .tq-highlight p:last-child { margin-bottom: 0; }
+    .tq-chain { display: flex; flex-direction: column; gap: 0.8rem; margin: 1.5rem 0; }
+    .tq-chain-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem 1.5rem; display: flex; gap: 1rem; align-items: flex-start; transition: border-color 0.3s; }
+    .tq-chain-item:hover { border-color: var(--ai-border); }
+    .tq-chain-num { font-size: 0.75rem; font-weight: 700; color: var(--ai); background: var(--ai-bg); border: 1px solid var(--ai-border); border-radius: 6px; padding: 0.3rem 0.6rem; flex-shrink: 0; margin-top: 0.1rem; white-space: nowrap; }
+    .tq-chain-content h4 { font-size: 0.95rem; margin-bottom: 0.3rem; color: var(--text); }
+    .tq-chain-content p { color: var(--muted); font-size: 0.85rem; line-height: 1.7; margin: 0; }
+    .tq-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.83rem; }
+    .tq-table th { text-align: left; padding: 0.7rem 0.7rem; border-bottom: 2px solid var(--ai-border); color: var(--text); font-size: 0.78rem; }
+    .tq-table td { padding: 0.7rem 0.7rem; border-bottom: 1px solid var(--border); color: var(--muted); line-height: 1.6; vertical-align: top; }
+    .tq-table td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
+    .tq-table-note { font-size: 0.75rem; color: var(--muted); opacity: 0.7; line-height: 1.6; margin-top: -0.8rem; margin-bottom: 1.5rem; }
+    .tq-sources { font-size: 0.78rem; color: var(--muted); opacity: 0.75; line-height: 1.8; margin: 2rem 0; padding: 1.2rem 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+    .tq-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 2rem 0 1rem; }
+    .tq-tag { font-size: 0.72rem; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 0.25rem 0.8rem; }
+    .back-home { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--ai); text-decoration: none; font-size: 0.88rem; margin-bottom: 2rem; transition: opacity 0.2s; }
+    .back-home:hover { opacity: 0.7; }
+    @media (max-width: 600px) {
+      .tq-hero h1 { font-size: 1.6rem; }
+      .tq-stats { grid-template-columns: 1fr; }
+      .tq-table { font-size: 0.75rem; }
+      .tq-table td:first-child { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+    <section class="tq-hero">
+      <div>
+        <span class="tq-badge">Invited Seminar · Bank of Korea</span>
+        <h1><span>Where Is AI Infrastructure Demand Heading?</span><br>— Enterprise AI Investment: Bubble or Structural Shift</h1>
+        <p class="tq-subtitle">Annual capital expenditure by the Big 4 hyperscalers has reached roughly 2% of US GDP. Is this investment sustainable, and how is the demand behind it reshaping the semiconductor market? Notes from someone who has watched the AI infrastructure cycle from both the supply side (cloud) and the demand side (enterprise).</p>
+        <p class="tq-meta">Jihwan Woo · September 2026 · Reconstructed from an invited seminar at the Bank of Korea Research Department</p>
+      </div>
+    </section>
+
+    <article class="tq-article">
+      <a href="../../index.html#insights" class="back-home">← Home</a>
+
+      <div class="tq-highlight">
+        <h3>About this article</h3>
+        <p>This article reconstructs the content of "Enterprise AI Investment Trends and Shifting Infrastructure Demand — A Hyperscaler Perspective," presented at an invited expert seminar of the Bank of Korea Research Department in September 2026. All data is based on public sources (earnings releases, IR disclosures, industry research, as of August 2026). Views are the author's own and do not represent any affiliated organization.</p>
+      </div>
+
+      <h2>Summary</h2>
+      <p>The center of gravity in AI demand is shifting <em>from building models to using them</em> — and that shift is changing the very nature of semiconductor demand. Statistics and disclosures lag by quarters; enterprise contract and architecture decisions happen in the field six to twelve months earlier. This article organizes those leading signals around four questions: ① Is this investment a bubble or a structural shift? ② How are enterprises actually using AI? ③ What does the training-to-inference-to-agents transition mean for semiconductor demand? ④ Where is the next axis of demand?</p>
+
+      <div class="tq-stats">
+        <div class="tq-stat"><span class="tq-stat-number">$650–725B</span><span class="tq-stat-label">Big 4 hyperscaler capex for 2026 (+77%) — roughly 2.2–2.4% of US GDP</span></div>
+        <div class="tq-stat"><span class="tq-stat-number">$496B</span><span class="tq-stat-label">AWS backlog (RPO) — up $132B in a single quarter</span></div>
+        <div class="tq-stat"><span class="tq-stat-number">2/3</span><span class="tq-stat-label">Share of AI compute now going to inference — the bottleneck moves from compute to memory</span></div>
+      </div>
+
+      <h2>1. Bubble or Structural Shift — Four Tests</h2>
+      <p>Start with scale. Big 4 hyperscaler capex for 2026 is $650–725B, up roughly 77% year over year — around 2.2–2.4% of US GDP. Against historical infrastructure buildouts, that already exceeds the dot-com telecom ratio (~1.2%) but falls short of the railroad peak (~6%). Not unprecedented in scale, but <em>unprecedented in speed</em>. And there is one decisive difference: railroads and power grids depreciate over decades, while AI servers depreciate over five to six years. The verification cycle is short — the sustainability of this cycle depends on how quickly revenue recovery is proven.</p>
+      <p>Hence four tests.</p>
+      <div class="tq-chain">
+        <div class="tq-chain-item"><span class="tq-chain-num">Test 1</span><div class="tq-chain-content"><h4>Backlog — contracts first, construction later</h4><p>AWS's remaining performance obligations (RPO) stand at $496B, up $132B in a single quarter. RPO is signed-but-unrecognized revenue — a leading indicator for capex and semiconductor exports. Unlike the dot-com era, signed contracts now exceed supply capacity.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">Test 2</span><div class="tq-chain-content"><h4>The circularity critique — real, but not yet cycle-invalidating</h4><p>Chip suppliers invest in model companies, which buy compute with that money — the circular structure is real. But three things differ from dot-com vendor financing: paying end demand (subscriptions, API revenue) actually exists and is growing fast; equity investments are separated from revenue recognition; and most of the backlog growth comes from ordinary enterprise customers. Circularity deserves monitoring, but it is not yet grounds to dismiss the cycle.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">Test 3</span><div class="tq-chain-content"><h4>Revenue recovery — is the investment coming back?</h4><p>AWS maintains a 39.4% margin while disclosing $25B+ annualized AI revenue growing at triple digits. "AI and core cloud are pulling each other" is the supplier-side explanation — and so far the numbers support it.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">Test 4</span><div class="tq-chain-content"><h4>End demand — adoption passed the threshold, proof is halfway</h4><p>74% of large enterprises have reached production deployment, escaping "pilot purgatory." Yet about half cannot measure ROI consistently, and 48% bolted AI on without redesigning workflows. The bottleneck is organizational, not technical.</p></div></div>
+      </div>
+
+      <h3>The most honest demand indicator: how customer questions changed</h3>
+      <table class="tq-table">
+        <thead><tr><th>Year</th><th>Typical question in enterprise meetings</th><th>Demand stage</th></tr></thead>
+        <tbody>
+          <tr><td>2023</td><td>"Can we build something like ChatGPT too?"</td><td>Curiosity &amp; exploration</td></tr>
+          <tr><td>2024</td><td>"Which model is best? What are the benchmark scores?"</td><td>Model-centric thinking — PoC proliferation</td></tr>
+          <tr><td>2025</td><td>"The PoC worked — now what about security review and cost control in production?"</td><td>Transition to operations</td></tr>
+          <tr><td>2026</td><td>"How much authority can we give an agent? Why is our token bill exploding?"</td><td>Operating at scale</td></tr>
+        </tbody>
+      </table>
+      <p class="tq-table-note">Generalized pattern from the author's field experience.</p>
+      <p>Model questions have nearly disappeared; only operations questions remain. Models themselves are becoming commodities, and differentiation has moved to data, workflows, and governance. The maturity of the questions is the maturity of the spending — exploratory one-off PoC budgets and operating expenses differ fundamentally in persistence, and that is the micro-level background of the backlog growth.</p>
+
+      <h2>2. How Enterprises Actually Use AI — The Token Consumption Explosion</h2>
+      <p>Enterprise infrastructure choices start with APIs and then differentiate by workload as usage grows — not a wholesale retreat but a <em>portfolio</em>: regulated data to private endpoints, predictable high-volume workloads to multi-year commitments, real-time UX to user-proximate deployment. The moment a company converts to a multi-year commitment is the moment its AI spending is reclassified from experiment to operating expense — the micro-level substance of that $496B backlog.</p>
+      <p>Meanwhile, consumption is exploding structurally. Unit prices are flat or falling, yet per-query consumption keeps rising, for four structural reasons: ① <em>long context</em> — feeding entire documents and codebases has become standard; ② <em>retrieval (RAG)</em> — every query carries dozens of pages of grounding documents; ③ <em>agent loops</em> — plan, call tools, review, retry: one task becomes dozens of model calls; ④ <em>reasoning chains</em> — models spend tens of thousands of tokens "thinking" before answering. One large health insurer's monthly token consumption grew from 3 million to 150 million in a year — 50x. 93% of enterprises have exceeded their AI budgets (McKinsey), and the cause is volume, not unit price.</p>
+      <div class="tq-highlight">
+        <h3>Jevons paradox — unit price and consumption moving in opposite directions</h3>
+        <p>Cut a customer's unit price by 30% and months later the total bill is higher — the saved budget gets reinvested into new use cases. When companies with exploding bills ask <em>"where can we use more?"</em> rather than "how do we cut this?", demand is becoming price-insensitive.</p>
+        <p>Agents push this one step further. Approving one agent workflow adds one always-on workload — unlike people, agents don't go home. The demand ceiling is being redefined from "users × working hours" to <em>"agents × 24 hours."</em></p>
+      </div>
+      <p>From an infrastructure design perspective, training and inference demand different things. Training is a project-like, batch workload concentrated in a few power-rich sites; inference is user-proximate, geographically distributed, always-on (24×365), and bottlenecked not by compute but by <em>memory bandwidth and latency</em>. The bottleneck itself is also moving: over 60% of 2026 hyperscaler capex goes to non-chip items — power, cooling, buildings — and the binding constraint on new regions has shifted from GPU procurement to grid interconnection. The biggest change in the field over the past two years: the first question in large-scale adoption discussions moved from "do you have GPUs?" to <em>"when does the power come online?"</em></p>
+
+      <h2>3. The Structural Shift in Semiconductor Demand — "AI Buys Bandwidth"</h2>
+      <p>With inference now roughly two-thirds of AI compute, the bottleneck has moved from FLOPS to memory. The mechanism: during inference, LLMs keep intermediate computations of prior context resident in GPU memory as KV cache. Longer contexts and more concurrent users grow that cache linearly; reasoning models cache their "thinking tokens" too; and agent sessions persist for days, making memory occupancy permanent. If the training era's bottleneck was GPU core count, <em>the inference era's bottleneck is HBM capacity</em>.</p>
+      <p>Custom silicon is eroding the GPU monopoly, but the key point for semiconductor demand lies elsewhere: however fiercely GPUs and custom chips compete, HBM, advanced packaging, and high-speed networking are demanded by all of them. <em>"Whoever wins, memory gets sold."</em> For Korean memory makers, intensified chip competition broadens the demand base. And when the world's largest memory buyer publicly raises its capex guidance from $200B to $220B citing memory prices, that is official confirmation of a supplier's market — buyers accepting prices.</p>
+
+      <h3>Consistency with Korean export data — but the surge is mostly price</h3>
+      <p>In July 2026, Korean memory exports rose 276.9% while system semiconductors fell 0.7% — directionally consistent with "AI buys bandwidth." But one distinction matters greatly from a central bank's perspective: decompose the surge and it is mostly a price effect. DRAM export prices rose 270.3% (Bank of Korea export price index); volume contribution is estimated in the single digits to low teens. The terms-of-trade tailwind is real, but if prices reverse, export values fall back even with volumes unchanged. The key question for the export outlook is therefore not "are volumes growing?" but <em>"how long do prices hold?"</em> — and the case for persistence rests on HBM's multi-year pre-order contract structure.</p>
+      <table class="tq-table">
+        <thead><tr><th>Risk</th><th>Early-warning indicator</th><th>Status (Aug 2026)</th></tr></thead>
+        <tbody>
+          <tr><td>Demand slowdown</td><td>Hyperscaler RPO growth rate</td><td>Accelerating — no alarm</td></tr>
+          <tr><td>Financial limits</td><td>Capex / operating cash flow</td><td>99% — near threshold; external funding expanding</td></tr>
+          <tr><td>Delayed recovery</td><td>AI services revenue growth</td><td>Triple-digit growth continues</td></tr>
+          <tr><td>Shakeout</td><td>Agent project cancellation rate</td><td>Gartner: 40%+ cancellations projected by 2027</td></tr>
+          <tr><td>Oversupply</td><td>China CXMT capacity, new fab ramps</td><td>The biggest variable for 2028 supply-demand</td></tr>
+        </tbody>
+      </table>
+      <p class="tq-table-note">Sources: Gartner (2026), company disclosures, author's synthesis. The projected 40% cancellation rate is a dot-com-style shakeout, not an AI retreat — the infrastructure demand base (inference and agent usage) grows regardless.</p>
+      <p>The risks are equally clear: product concentration (the extreme memory-versus-system divergence), customer concentration (the real buyers are four or five hyperscalers — a single company's capex guidance has become a national export variable), and a possible supply-demand reversal in 2028, if massive new capacity ramps coincide with slowing demand growth. <em>2028, not 2027, is the real test</em> — and whether multi-year pre-order contracts act as a buffer is the question.</p>
+
+      <h2>4. The Next Axis of Demand — Physical AI and Edge Memory</h2>
+      <p>2026 was the year "the ChatGPT moment for robotics" was declared. Robots are shifting from per-task programming to learning general capabilities and specializing (generalist→specialist). What is telling: in Korea, Physical AI inquiries come first not from robotics companies but from <em>manufacturing engineering and quality departments at manufacturers</em>. The source of demand is different.</p>
+      <p>For semiconductor demand, Physical AI has a three-layer compute structure — cloud (foundation model training: GPU + HBM), simulation (digital twins and synthetic data: GPU + graphics memory), and edge/device (real-time inference and control: edge SoC + LPDDR and low-power memory). If data center HBM is the first wave, <em>edge memory is the second</em>. A robot or vehicle carries several to dozens of times a smartphone's memory, and the volume base differs: millions of data center servers versus a potential market of hundreds of millions of robots and vehicles. Volume arrives later, though — meaningfully after 2028, which also makes it a candidate buffer against the 2028 reversal risk.</p>
+      <p>Korea sits on both sides of this cycle: as a supplier (edge memory broadening the demand base) and as an adopter (world-leading robot density plus the demographics that make automation most urgent). Physical AI is where AI diffusion meets manufacturing competitiveness — and because it deploys on-site, its domestic investment and employment effects may exceed those of data center AI.</p>
+
+      <h2>Conclusion — Four Key Messages</h2>
+      <div class="tq-chain">
+        <div class="tq-chain-item"><span class="tq-chain-num">01</span><div class="tq-chain-content"><h4>Nature of the investment: a demand-pulled cycle</h4><p>Signed contracts exceed supply capacity. But internal cash has reached its limits and external funding is expanding — watch the funding structure and credit channels.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">02</span><div class="tq-chain-content"><h4>Structural shift: rising memory intensity</h4><p>Training→inference→agents compresses to "AI buys bandwidth." A structural tailwind for Korean memory — consistent with the July export data, though most of the surge is a price effect, and that distinction matters.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">03</span><div class="tq-chain-content"><h4>Export outlook: memory-led strength likely through 2027</h4><p>Manage the risks — product and customer concentration, China's CXMT capacity, and the 2028 reversal scenario — through leading indicators: RPO growth, capex guidance, HBM contract structure.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">04</span><div class="tq-chain-content"><h4>The next cycle: Physical AI as a second demand axis</h4><p>Edge semiconductors as a new demand axis plus Korean manufacturing's adoption demand — Korea's dual opportunity as both supplier and adopter.</p></div></div>
+      </div>
+
+      <div class="tq-sources">
+        <strong>Key sources</strong> —
+        Amazon Q2 2026 Earnings &amp; IR (backlog, AI revenue, capex guidance) ·
+        NVIDIA FY26–FY27 earnings ·
+        IEA Energy and AI (2026) ·
+        TrendForce, Counterpoint Research (DRAM/HBM market) ·
+        Gartner, Deloitte, McKinsey, Forbes (enterprise AI adoption and ROI surveys, 2026) ·
+        Korea Ministry of Trade, Industry and Energy export statistics (July 2026) ·
+        Bank of Korea export price index (July 2026).
+        Market data as of August 2026, based on public sources. Views are the author's own and do not represent any affiliated organization.
+      </div>
+
+      <div class="tq-tags">
+        <span class="tq-tag">AI Infrastructure</span>
+        <span class="tq-tag">Hyperscaler Capex</span>
+        <span class="tq-tag">AI Bubble</span>
+        <span class="tq-tag">HBM</span>
+        <span class="tq-tag">Semiconductor Exports</span>
+        <span class="tq-tag">Inference Infrastructure</span>
+        <span class="tq-tag">Agentic AI</span>
+        <span class="tq-tag">Physical AI</span>
+        <span class="tq-tag">Bank of Korea Seminar</span>
+      </div>
+
+      <div style="margin:2.5rem 0 1rem;padding:2rem;background:linear-gradient(135deg,var(--ai-bg),var(--strategy-bg));border:1px solid var(--ai-border);border-radius:12px;text-align:center;">
+        <h3 style="font-size:1.05rem;margin:0 0 .6rem;color:var(--text);">Need a talk, article, or advisory on this topic?</h3>
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:0 0 1.2rem;">I deliver executive seminars for central banks, financial institutions, and enterprises, contribute to industry reports, and advise on technology strategy.</p>
+        <a href="mailto:jihwan.woo@gmail.com" onclick="gtag('event','contact_click',{link_location:'insight_cta_en',page_path:location.pathname})" style="display:inline-block;color:#fff;background:var(--ai);text-decoration:none;font-size:.92rem;font-weight:600;border-radius:8px;padding:.7rem 1.6rem;">Get in Touch</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>© 2026 Jihwan Woo</p>
+  </footer>
+</body>
+</html>
