@@ -377,6 +377,8 @@ footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.78
 .featured-logo:hover {
   opacity: 0.8;
 }
+a.featured-logo { text-decoration: underline; text-underline-offset: 3px; opacity: 0.7; }
+a.featured-logo:hover { opacity: 1; }
 
 /* Scroll Animations */
 .fade-in {
