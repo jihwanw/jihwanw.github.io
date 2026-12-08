@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XW0TCQDB5V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XW0TCQDB5V');
+  </script>
+    <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Need for Standards Seen Through Physical AI Use Cases: The Era of Machines That Move as They Have Learned | Jihwan Woo</title>
+  <meta name="description" content="Reconstructed from a technology seminar at the Industrial AI Standardization Forum general meeting: four shifts seen in logistics, manufacturing and mobility cases; standards that exist, are being written, and are missing; why Korean companies should take part in standardization; and three proposals.">
+  <meta property="og:title" content="The Need for Standards Seen Through Physical AI Use Cases: The Era of Machines That Move as They Have Learned">
+  <meta property="og:description" content="Physical AI turns machines that move as programmed into machines that decide as they have learned. A map of which assumptions in existing standards break, and where standards stand.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://jihwanw.github.io/assets/images/og-default.png">
+  <link rel="canonical" href="https://jihwanw.github.io/en/insights/physical-ai-standards/">
+  <link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/insights/physical-ai-standards/">
+  <link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/insights/physical-ai-standards/">
+  <link rel="alternate" hreflang="x-default" href="https://jihwanw.github.io/insights/physical-ai-standards/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%236c63ff'/><text x='50' y='68' font-size='52' font-weight='700' fill='white' text-anchor='middle' font-family='system-ui'>JW</text></svg>">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "The Need for Standards Seen Through Physical AI Use Cases: The Era of Machines That Move as They Have Learned",
+    "description": "Reconstructed from a technology seminar at the Industrial AI Standardization Forum general meeting: physical AI cases, four shifts, a standards map, and participation by Korean companies.",
+    "author": {"@type": "Person", "name": "Jihwan Woo", "url": "https://jihwanw.github.io/"},
+    "datePublished": "2026-12-08",
+    "inLanguage": "en",
+    "image": "https://jihwanw.github.io/assets/images/og-default.png",
+    "mainEntityOfPage": "https://jihwanw.github.io/en/insights/physical-ai-standards/"
+  }
+  </script>
+  <style>
+    html { scroll-padding-top: 4rem; }
+    .tq-hero { min-height: 60vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6rem 1.5rem 3rem; position: relative; }
+    .tq-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, rgba(108,99,255,0.10) 0%, transparent 70%); pointer-events: none; }
+    .tq-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--ai); border: 1px solid var(--ai-border); background: var(--ai-bg); padding: 0.3rem 1rem; border-radius: 20px; margin-bottom: 1.2rem; }
+    .tq-hero h1 { font-size: 2.2rem; letter-spacing: -0.03em; margin-bottom: 0.6rem; line-height: 1.3; }
+    .tq-hero h1 span { color: var(--ai); }
+    .tq-subtitle { color: var(--muted); font-size: 1.05rem; max-width: 640px; margin: 0 auto 1rem; line-height: 1.7; }
+    .tq-meta { color: var(--muted); font-size: 0.82rem; opacity: 0.6; }
+    .tq-article { max-width: 760px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+    .tq-article h2 { font-size: 1.35rem; margin: 3rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--ai-border); color: var(--text); }
+    .tq-article h3 { font-size: 1.1rem; margin: 2rem 0 0.8rem; color: var(--text); }
+    .tq-article p { color: var(--muted); font-size: 0.94rem; line-height: 1.9; margin-bottom: 1.2rem; }
+    .tq-article em { color: var(--text); font-style: normal; font-weight: 600; }
+    .tq-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0; }
+    .tq-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; text-align: center; transition: border-color 0.3s, transform 0.2s; }
+    .tq-stat:hover { transform: translateY(-2px); border-color: var(--ai-border); }
+    .tq-stat-number { font-size: 1.8rem; font-weight: 800; color: var(--ai); display: block; }
+    .tq-stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; display: block; }
+    .tq-highlight { background: linear-gradient(135deg, var(--ai-bg), var(--strategy-bg)); border: 1px solid var(--border); border-radius: 12px; padding: 1.8rem; margin: 2rem 0; }
+    .tq-highlight h3 { font-size: 1.05rem; margin: 0 0 0.8rem; color: var(--text); }
+    .tq-highlight p { color: var(--muted); font-size: 0.92rem; line-height: 1.8; margin-bottom: 0.8rem; }
+    .tq-highlight p:last-child { margin-bottom: 0; }
+    .tq-chain { display: flex; flex-direction: column; gap: 0.8rem; margin: 1.5rem 0; }
+    .tq-chain-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem 1.5rem; display: flex; gap: 1rem; align-items: flex-start; transition: border-color 0.3s; }
+    .tq-chain-item:hover { border-color: var(--ai-border); }
+    .tq-chain-num { font-size: 0.75rem; font-weight: 700; color: var(--ai); background: var(--ai-bg); border: 1px solid var(--ai-border); border-radius: 6px; padding: 0.3rem 0.6rem; flex-shrink: 0; margin-top: 0.1rem; white-space: nowrap; }
+    .tq-chain-content h4 { font-size: 0.95rem; margin-bottom: 0.3rem; color: var(--text); }
+    .tq-chain-content p { color: var(--muted); font-size: 0.85rem; line-height: 1.7; margin: 0; }
+    .tq-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.83rem; }
+    .tq-table th { text-align: left; padding: 0.7rem 0.7rem; border-bottom: 2px solid var(--ai-border); color: var(--text); font-size: 0.78rem; }
+    .tq-table td { padding: 0.7rem 0.7rem; border-bottom: 1px solid var(--border); color: var(--muted); line-height: 1.6; vertical-align: top; }
+    .tq-table td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
+    .tq-table-note { font-size: 0.75rem; color: var(--muted); opacity: 0.7; line-height: 1.6; margin-top: -0.8rem; margin-bottom: 1.5rem; }
+    .tq-sources { font-size: 0.78rem; color: var(--muted); opacity: 0.75; line-height: 1.8; margin: 2rem 0; padding: 1.2rem 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+    .tq-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 2rem 0 1rem; }
+    .tq-tag { font-size: 0.72rem; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 0.25rem 0.8rem; }
+    .back-home { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--ai); text-decoration: none; font-size: 0.88rem; margin-bottom: 2rem; transition: opacity 0.2s; }
+    .back-home:hover { opacity: 0.7; }
+    @media (max-width: 600px) {
+      .tq-hero h1 { font-size: 1.6rem; }
+      .tq-stats { grid-template-columns: 1fr; }
+      .tq-table { font-size: 0.75rem; }
+      .tq-table td:first-child { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+    <section class="tq-hero">
+      <div>
+        <span class="tq-badge">Invited Talk · Industrial AI Standardization Forum</span>
+        <h1><span>The Need for Standards Seen Through Physical AI Use Cases</span><br>In the era of machines that move as they have learned, what should standards prepare for?</h1>
+        <p class="tq-subtitle">Starting from logistics, manufacturing and mobility cases, this article covers four shifts, a standards map, and why Korean companies should take part in standardization.</p>
+        <p class="tq-meta">Jihwan Woo · December 2026 · Reconstructed from a technology seminar at the 2026 Industrial AI Standardization Forum general meeting (26 November 2026)</p>
+      </div>
+    </section>
+
+    <article class="tq-article">
+      <a href="../../index.html#insights" class="back-home">← Home</a>
+
+      <div class="tq-highlight">
+        <h3>About this article</h3>
+        <p>This article reconstructs "The Need for Standards Seen Through Physical AI Use Cases," a 15-minute talk given in Seoul on 26 November 2026 in the technology seminar of the 2026 Industrial AI Standardization Forum general meeting. It draws on the 15 main pages of the slide deck. The forum has no official English name, so "Industrial AI Standardization Forum" is a literal translation of the Korean name.</p>
+        <p>It is based on public information. The views are the author's own and do not represent any affiliated organization. Standard numbers and publication status are given only where they could be confirmed on ISO or IEC public pages. I could not check the original texts of laws and regulations, so I give no specific articles or dates for them. A plain-language explanation of physical AI itself is in <a href="../physical-ai/index.html" style="color:var(--ai);">Physical AI Explained</a>. The slide deck is in Korean.</p>
+        <p><a href="../../../assets/docs/physical-ai-standards-forum-2026.pdf" target="_blank" rel="noopener" onclick="gtag('event','file_download',{file_name:'physical-ai-standards-forum-2026.pdf',file_extension:'pdf',link_location:'insight_en'})" style="display:inline-block;color:var(--ai);border:1px solid var(--ai-border);background:var(--ai-bg);text-decoration:none;font-size:.88rem;font-weight:600;border-radius:8px;padding:.5rem 1.2rem;">View the slides (PDF, 15 pages, in Korean)</a></p>
+      </div>
+
+      <div class="tq-highlight">
+        <h3>The conclusion in one sentence</h3>
+        <p>Physical AI turns machines that move as programmed into machines that decide as they have learned. Existing robot safety and functional safety standards were written for the first kind of machine, and standards for the second kind are being written now. The rules are written by those who attend.</p>
+      </div>
+
+      <h2>Summary</h2>
+      <p>This article covers five things in order: what physical AI is; three cases in logistics, manufacturing and mobility, and the common base under them; the four shifts the cases show and the questions standards must answer; a standards map (what exists, what is being written, what is missing); and why Korean companies should take part in standardization, with proposals.</p>
+
+      <h2>1. What is physical AI?</h2>
+      <p>In NVIDIA's definition, physical AI lets autonomous machines, such as factory robots and robotaxis, perceive the physical world, understand it and perform complex actions in it. A chatbot produces text, while physical AI produces force and movement. When text is wrong, you can write it again. Movement cannot be undone.</p>
+      <p>The way these systems are built is explained with three computers. First, a model is trained in a data center on real and synthetic data. Second, it is tested in simulation (a digital twin such as a virtual factory), including rare and dangerous situations. Third, a computer on the robot perceives, decides and moves in real time.</p>
+      <p>How this differs from traditional automation is the frame of this article. Each of the five rows below touches one assumption that existing standards rest on. (Author's summary)</p>
+      <table class="tq-table">
+        <thead><tr><th>Item</th><th>Traditional automation (programmed robots)</th><th>Physical AI (learned robots)</th></tr></thead>
+        <tbody>
+          <tr><td>Source of motion</td><td>A program written by people. Every motion can be listed</td><td>A model learned from data. It decides to fit the situation</td></tr>
+          <tr><td>Work environment</td><td>A fixed environment inside a fence</td><td>An unstructured environment shared with people (warehouse aisles, factory lines, roads, homes)</td></tr>
+          <tr><td>How it is instructed</td><td>Coordinates taught with a teach pendant (a handheld device for entering robot positions) or code</td><td>Natural-language instructions; learning by watching people demonstrate</td></tr>
+          <tr><td>How it changes</td><td>Reprogramming. Rare and controlled</td><td>Continuous learning and remote updates. Frequent and applied to a whole fleet at once</td></tr>
+          <tr><td>Unit</td><td>One robot, one task</td><td>A fleet sharing one model, many tasks</td></tr>
+        </tbody>
+      </table>
+      <p class="tq-table-note">A foundation model is a general-purpose model pre-trained on large data and used for many tasks.</p>
+      <p>As an analogy, a traditional robot is a player piano that plays the score, and physical AI is a performer who listens and improvises. A player piano can be checked by inspecting its score. What should we inspect in a performer? This question runs through the whole article.</p>
+
+      <h2>2. Three cases and a common base</h2>
+      <h3>Case 1. Logistics: Amazon's eyes, hands, shared brain and ears</h3>
+      <p>Amazon Robotics began with the acquisition of Kiva Systems in 2012. Those robots were traditional automation, moving shelves along a fixed grid inside a fence. Proteus, unveiled in June 2022, was an autonomous mobile robot that was not confined to restricted areas and moved among employees. It had gained eyes.</p>
+      <p>Two things were added in 2025. Vulcan is Amazon's first robot with a sense of touch. Amazon explains that earlier industrial robots either made an emergency stop or smashed through unexpected contact. It had gained hands. On 30 June of the same year, Amazon said it had deployed its one-millionth robot and introduced DeepFleet, a generative AI foundation model. It coordinates the movement of the whole robot fleet across more than 300 facilities, a shared brain, and Amazon says it cut travel time by 10%. The next-generation Proteus, shown in June 2026, takes natural-language instructions from employees and decides priority, route and timing itself. It had gained ears. It is currently a lab pilot, and deployment in Europe is planned for the first half of 2027.</p>
+      <p>Eyes, hands, a shared brain, ears. At each step the answer to "how do we prove this robot is safe?" changes. When there was a fence, you could inspect the fence. What should we inspect now: the hardware, the model, the data or the operating procedure? (The facts in this section come from Amazon's public newsroom, and no internal information is used.)</p>
+
+      <h3>Case 2. Manufacturing: Hyundai Motor Group and Boston Dynamics, the factory as training ground</h3>
+      <p>Boston Dynamics unveiled the production Atlas at Hyundai Motor Group's CES event in January 2026, and on 21 September it opened a robot training center (Robotics Metaplant Application Center) inside the Georgia Metaplant in the United States. The key word is "training." Atlas is learning to prepare parts in sequence in a real factory, and plans to extend to component assembly by 2030. The group said it would deploy 25,000 units across Hyundai and Kia global plants over the next few years and build a US facility able to produce 30,000 robots a year.</p>
+      <p>Here the standards question changes. When a factory is the training ground, a robot's behavior is a product of field data, not of a design drawing. What should a safety review examine? The hardware, meaning joint torque, speed and stopping performance, can be examined in the existing way. For the range of behavior the model (its weights) produces, for what situations the training data covers and misses, and for what is re-checked after retraining and updates, I think no established criteria exist yet (author's view). As far as I could check, there is also no dedicated safety standard for humanoids that work among people. ISO 13482 (personal care robot safety, 2014 edition) is being revised into safety requirements for service robots.</p>
+
+      <h3>Case 3. Mobility: Waymo, and the ladder of standards that automobiles built first</h3>
+      <p>The furthest-advanced physical AI is autonomous driving. According to data Waymo published itself, it had driven 271.3 million rider-only miles through June 2026, with 82% fewer injury-causing crashes and 95% fewer serious-injury-or-worse crashes than human drivers over the same distance. The benchmark and methodology were designed and published by Waymo. I believe there is not yet a commonly agreed third-party metric.</p>
+      <p>More important is that the automotive industry has built AI safety standards like a ladder. ISO 26262 covers safety when parts or software fail, that is, functional safety. ISO 21448 (SOTIF) covers risk that arises with no failure, from performance limits such as a perception miss. ISO/PAS 8800, published in December 2024, covers safety when AI is used in safety-related road vehicle systems, extending the first two approaches to AI risk. There are two lessons. The ladder was not built at once but step by step, from failures to performance limits to learned models. And even so, how "safe" is proven differs by company. I think robots are standing on the first rung of this ladder.</p>
+
+      <h3>The common base under all three: robot foundation models</h3>
+      <p>Under the three cases are robot foundation models. Google DeepMind's Gemini Robotics is a vision-language-action model that controls robots directly. One model sees, understands and moves. The follow-up ER 2 understands the physical world, plans in multiple steps and coordinates several robots in the same space. NVIDIA's Isaac GR00T N1 (March 2025) is an open humanoid foundation model that anyone can download and train for their own robot. Beneath them is data. Open X-Embodiment (2023) gathered data on 527 skills from 22 robot types across 21 institutions in a standardized format.</p>
+      <p>What to notice is that data formats, simulators and evaluation benchmarks are hardening into de facto standards ahead of formal ones. Open source and leading companies are setting them first. Whether Korean companies and institutions sit at that table is the question in Section 7.</p>
+
+      <h2>3. Four shifts: broken assumptions and questions for standards</h2>
+      <p>Translating the cases into the language of standards gives four shifts.</p>
+      <table class="tq-table">
+        <thead><tr><th>Shift</th><th>Cases</th><th>Broken assumption (what existing standards assume)</th><th>Question standards must answer</th></tr></thead>
+        <tbody>
+          <tr><td>① From program to learning</td><td>Vulcan, Atlas</td><td>Every motion can be listed and verified</td><td>With what tests, and over what range of situations, is the safety of learned behavior proven?</td></tr>
+          <tr><td>② From command to goal</td><td>Next-generation Proteus</td><td>Instructions are clear and have one interpretation</td><td>How are ambiguous, misread and malicious instructions detected and blocked?</td></tr>
+          <tr><td>③ From one unit to fleets and shared models</td><td>DeepFleet, Gemini Robotics ER 2</td><td>The certified product is the product in operation</td><td>What is re-verified after a model update? Change management and re-verification criteria</td></tr>
+          <tr><td>④ From inside the fence to beside people</td><td>Proteus in open areas, home humanoids</td><td>Tasks, spaces and people can be limited in advance</td><td>By whose standard (family, older adults, workers) are contact and force limits and behavioral norms set?</td></tr>
+        </tbody>
+      </table>
+      <p>On the fourth shift, Jaesung Lee of ETRI said in an IEEE Spectrum interview (November 2026) that safety is not a property of the machine alone but arises in the relationship between people and robots. All four questions ask not "is the product safe?" but "how do we prove it is safe?" The method of proof is the standard.</p>
+
+      <h2>4. The standards map: what exists, what is being written, what is missing</h2>
+      <p>Standard numbers and status are given only as confirmed on ISO and IEC public pages (viewed 24 November 2026).</p>
+      <table class="tq-table">
+        <thead><tr><th>Already exists (published)</th><th>Being written (under development)</th><th>Missing (author's view)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td style="white-space:normal;font-weight:400;">ISO 10218-1 and -2:2025. Industrial robot safety. Published February 2025, replacing the 2011 edition<br><br>ISO/IEC TR 5469:2024. Functional safety and AI systems. A technical report, not a requirements document<br><br>ISO/IEC TS 8200:2024. Controllability of automated AI systems<br><br>ISO/PAS 8800:2024. Road vehicles, safety and AI<br><br>ISO/IEC 42001:2023, 23894:2023 and 42005:2025. AI management systems, risk management, impact assessment (organization level)</td>
+            <td style="white-space:normal;font-weight:400;">ISO/IEC TS 22440-1, -2 and -3. Requirements, guidance and use examples for functional safety and AI systems. Registered as a committee draft in February 2026. The first document to set AI safety requirements<br><br>ISO 13482 revision. Safety requirements for service robots (ISO/TC 299)<br><br>SC 42 entry "Standardization landscape for physical AI" (listing confirmed in November 2026; project stage not confirmed)<br><br>Ongoing SC 42 items such as interactions in multi-agent AI systems and guidance for human oversight</td>
+            <td style="white-space:normal;font-weight:400;">Test methods for contact and force safety of learned controllers. Existing limit values assume deterministic controllers<br><br>Procedures to interpret and confirm natural-language instructions<br><br>Re-verification criteria after model updates<br><br>How far simulation and synthetic-data verification can stand in for the real world<br><br>Common metrics for safety performance (benchmarks, incident definitions, reporting formats)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>The left column centers on hardware, organizations and procedures. The AI safety requirements standard in the middle is still at the draft stage. I believe no one has yet written the right column. The requirements standard is still a draft, while robots are already in the field. That gap is why standards are needed.</p>
+
+      <h2>5. How regulation and standards relate</h2>
+      <p>Regulation sets what must be met, and standards set how to prove it. If someone else writes the method of proof, our products end up passing tests written by others.</p>
+      <p>It is known that the application dates of AI and machine safety regulation in Europe and Korea fall around 2027 to 2028, which overlaps with when standards work takes place. (This is based on page 11 of the slide deck. The schedule was confirmed from secondary sources, and I could not check the regulatory texts.) In the three mega-projects announced on 29 June 2026, the Korean government set a goal of becoming the world's top physical AI power by 2030, called the next three years the decisive period, and said it would introduce regulatory sandboxes (Korea.net, 30 June 2026).</p>
+
+      <h2>6. Are standards a brake on innovation?</h2>
+      <p>There is an objection that writing standards too early stifles innovation. The dilemma is real. Too early, and you tie down a technology without knowing the right answer. Too late, and different proofs by each company harden, as in Waymo's case. I think physical AI is just before diffusion, the range where standards have the largest effect. The issue is then not whether to write them but how. I propose three design principles (author's view).</p>
+      <div class="tq-chain">
+        <div class="tq-chain-item"><span class="tq-chain-num">Principle 1</span><div class="tq-chain-content"><h4>Outcome-based</h4><p>Not "build it this way" but "prove this safety in this way." Leaving the way of building open and specifying the proof suits technology that changes through learning.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">Principle 2</span><div class="tq-chain-content"><h4>Layered</h4><p>Separate the fast-changing model layer from the stable safety and interface layer. On an update, only the changed layer needs re-verification.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">Principle 3</span><div class="tq-chain-content"><h4>Testable</h4><p>Prove by measurement, not declaration. Use common benchmarks, scenarios and regulatory sandboxes to fill the empty cells of the standards map.</p></div></div>
+      </div>
+      <p>I see standards less as a device that slows things down and more as an agreement, like roads and signals, that lets many run together.</p>
+
+      <h2>7. Why Korean companies should take part in standardization</h2>
+      <p>According to 2025 data released by the International Federation of Robotics (IFR) on 12 November 2026, Korea ranks first in manufacturing robot density with 1,066 units per 10,000 employees. Singapore has 873, Germany 469, and the world average is 152. It is the country where people and robots work closest together, and the country that can hold the most field data for physical AI. Add Hyundai Motor Group's deployment plan and the government's three mega-projects. There are three reasons to take part.</p>
+      <div class="tq-chain">
+        <div class="tq-chain-item"><span class="tq-chain-num">Reason 1</span><div class="tq-chain-content"><h4>Market access</h4><p>Certification and regulatory compliance are in the end done by citing standards.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">Reason 2</span><div class="tq-chain-content"><h4>Technological leadership</h4><p>The test method becomes the product specification. Taking part in MPEG and ITU international standards meetings at Samsung Research, I learned that test conditions are set by the people in the room.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">Reason 3</span><div class="tq-chain-content"><h4>Cost</h4><p>The cost of conforming after a standard is set (redesign, recertification, delayed market entry) can be far larger than the cost of taking part from the start.</p></div></div>
+      </div>
+      <p>If the country with the most data does not write the test method, the assumptions of countries with less data will shape our sites.</p>
+
+      <h2>8. Proposals: three ways for Korean companies to take part</h2>
+      <div class="tq-chain">
+        <div class="tq-chain-item"><span class="tq-chain-num">Proposal 1</span><div class="tq-chain-content"><h4>Turn field cases into standards items</h4><p>Anonymize physical AI cases and accident and near-miss data from logistics, manufacturing, shipbuilding and semiconductor sites, and contribute them to SC 42's physical AI landscape work and use-case reports, and to ISO/TC 299, which covers robot safety. The forum's working groups can serve as the domestic channel.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">Proposal 2</span><div class="tq-chain-content"><h4>Concentrate on three items where Korea has a data advantage</h4><p>Test methods for contact and force safety of learned controllers (collaborative robots and humanoids), change management and re-verification criteria for model updates, and the validity of simulation and synthetic-data verification. The third connects to the synthetic data talk in the same session.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">Proposal 3</span><div class="tq-chain-content"><h4>Pursue formal and de facto standards together</h4><p>Companies and institutions take part directly in open-source ecosystems such as data formats, simulators and ROS 2. Align the timing of the mega-project roadmap and the standards roadmap, and reuse the evidence from regulatory sandboxes as grounds for standards contributions.</p></div></div>
+      </div>
+
+      <h2>Closing</h2>
+      <p>Competition in physical AI is moving from "how well does it perform" to "how do we prove it is safe." The method of proof is the standard, and standards are written by those who attend. I hope the data from our own sites is used to write that sentence.</p>
+
+      <div class="tq-sources">
+        <strong>Sources</strong>
+        <p style="margin:.6rem 0 0;">
+        NVIDIA, "What is Physical AI?" glossary ·
+        NVIDIA Newsroom, "NVIDIA Announces Isaac GR00T N1" (18 March 2025) ·
+        Google DeepMind, Gemini Robotics (arXiv:2503.20020) and the Gemini Robotics ER 2 page ·
+        Open X-Embodiment Collaboration, "Open X-Embodiment: Robotic Learning Datasets and RT-X Models," arXiv:2310.08864 (2023) ·
+        About Amazon, "Amazon deploys over 1 million robots and launches new AI foundation model" (30 June 2025) ·
+        About Amazon, "Introducing Vulcan: Amazon's first robot with a sense of touch" (2025) ·
+        About Amazon, "Look back on 10 years of Amazon robotics" (21 June 2022) ·
+        About Amazon, "Amazon unveils new Proteus robot in €10 billion European investment in its fulfillment centers" (June 2026) ·
+        Boston Dynamics, "Boston Dynamics Opens Robotics Metaplant Application Center to Train Humanoid Robots for Manufacturing Tasks" (21 September 2026) ·
+        Waymo, Safety Impact page (data through June 2026, Waymo's own published data), https://waymo.com/safety/impact/ ·
+        ISO, ISO 10218-1:2025 and ISO 10218-2:2025, ISO/PAS 8800:2024, ISO/IEC TS 22440-1 (committee draft), the ISO 13482 revision entry, and the SC 42 "Standardization landscape for physical AI" entry ·
+        ISO/IEC TR 5469:2024, ISO/IEC TS 8200:2024, ISO/IEC 42001:2023, ISO/IEC 23894:2023, ISO/IEC 42005:2025 (ISO and IEC webstore standard pages) ·
+        IEEE Spectrum, "Domestic Humanoid Robot Safety Standards Are Shifting" (November 2026), interview with Jaesung Lee of ETRI ·
+        International Federation of Robotics (IFR), "Robot Density Highest in South Korea, Singapore and Germany" (12 November 2026) ·
+        Korea.net, "Mega-project plan envisions Korea as 'super-gap' industrial power" (30 June 2026), https://www.korea.net/NewsFocus/policies/view?articleId=295054.</p>
+        <p style="margin:.6rem 0 0;">For ISO 26262 and ISO 21448 only the numbers and a general description are given. For the regulatory schedule, see Section 5, where I note that I could not check the original texts. Waymo figures are data Waymo published with its own methodology. The forum name is a literal translation because there is no official English name. Views are the author's own and do not represent any affiliated organization.</p>
+      </div>
+
+      <div class="tq-tags">
+        <span class="tq-tag">Physical AI</span>
+        <span class="tq-tag">Standardization</span>
+        <span class="tq-tag">Robot Safety</span>
+        <span class="tq-tag">Functional Safety</span>
+        <span class="tq-tag">ISO/IEC SC 42</span>
+        <span class="tq-tag">Foundation Models</span>
+        <span class="tq-tag">Humanoids</span>
+        <span class="tq-tag">Autonomous Driving</span>
+        <span class="tq-tag">Industrial AI Standardization Forum</span>
+      </div>
+
+      <div style="margin:2.5rem 0 1rem;padding:2rem;background:linear-gradient(135deg,var(--ai-bg),var(--strategy-bg));border:1px solid var(--ai-border);border-radius:12px;text-align:center;">
+        <h3 style="font-size:1.05rem;margin:0 0 .6rem;color:var(--text);">Need a talk, article, or advisory on this topic?</h3>
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:0 0 1.2rem;">I deliver executive seminars for central banks, financial institutions, and enterprises, contribute to industry reports, and advise on technology strategy.</p>
+        <a href="mailto:jihwan.woo@gmail.com" onclick="gtag('event','contact_click',{link_location:'insight_cta_en',page_path:location.pathname})" style="display:inline-block;color:#fff;background:var(--ai);text-decoration:none;font-size:.92rem;font-weight:600;border-radius:8px;padding:.7rem 1.6rem;">Get in Touch</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>© 2026 Jihwan Woo</p>
+  </footer>
+</body>
+</html>

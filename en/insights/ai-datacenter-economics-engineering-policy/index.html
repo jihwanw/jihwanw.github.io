@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XW0TCQDB5V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XW0TCQDB5V');
+  </script>
+    <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Economics, Engineering and Policy of AI Data Centers: Challenges for National R&amp;D Planning | Jihwan Woo</title>
+  <meta name="description" content="Reconstructed from a technology seminar at the Korea Institute of S&amp;T Evaluation and Planning (KISTEP): AI infrastructure demand, memory and Korea&#x27;s position, six engineering bottlenecks in data centers, policy issues and options for national R&amp;D planning, and indicators to track.">
+  <meta property="og:title" content="The Economics, Engineering and Policy of AI Data Centers: Challenges for National R&amp;D Planning">
+  <meta property="og:description" content="From a KISTEP technology seminar: demand is firm, the bottleneck sits in the data center as a system, and the time constants of that system do not match.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://jihwanw.github.io/assets/images/og-default.png">
+  <link rel="canonical" href="https://jihwanw.github.io/en/insights/ai-datacenter-economics-engineering-policy/">
+  <link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/insights/ai-datacenter-economics-engineering-policy/">
+  <link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/insights/ai-datacenter-economics-engineering-policy/">
+  <link rel="alternate" hreflang="x-default" href="https://jihwanw.github.io/insights/ai-datacenter-economics-engineering-policy/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%236c63ff'/><text x='50' y='68' font-size='52' font-weight='700' fill='white' text-anchor='middle' font-family='system-ui'>JW</text></svg>">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "The Economics, Engineering and Policy of AI Data Centers: Challenges for National R&D Planning",
+    "description": "Reconstructed from a KISTEP technology seminar: AI data center demand, engineering bottlenecks, policy issues, and challenges for national R&D planning.",
+    "author": {"@type": "Person", "name": "Jihwan Woo", "url": "https://jihwanw.github.io/"},
+    "datePublished": "2026-12-08",
+    "inLanguage": "en",
+    "image": "https://jihwanw.github.io/assets/images/og-default.png",
+    "mainEntityOfPage": "https://jihwanw.github.io/en/insights/ai-datacenter-economics-engineering-policy/"
+  }
+  </script>
+  <style>
+    html { scroll-padding-top: 4rem; }
+    .tq-hero { min-height: 60vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6rem 1.5rem 3rem; position: relative; }
+    .tq-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, rgba(108,99,255,0.10) 0%, transparent 70%); pointer-events: none; }
+    .tq-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--ai); border: 1px solid var(--ai-border); background: var(--ai-bg); padding: 0.3rem 1rem; border-radius: 20px; margin-bottom: 1.2rem; }
+    .tq-hero h1 { font-size: 2.2rem; letter-spacing: -0.03em; margin-bottom: 0.6rem; line-height: 1.3; }
+    .tq-hero h1 span { color: var(--ai); }
+    .tq-subtitle { color: var(--muted); font-size: 1.05rem; max-width: 640px; margin: 0 auto 1rem; line-height: 1.7; }
+    .tq-meta { color: var(--muted); font-size: 0.82rem; opacity: 0.6; }
+    .tq-article { max-width: 760px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+    .tq-article h2 { font-size: 1.35rem; margin: 3rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--ai-border); color: var(--text); }
+    .tq-article h3 { font-size: 1.1rem; margin: 2rem 0 0.8rem; color: var(--text); }
+    .tq-article p { color: var(--muted); font-size: 0.94rem; line-height: 1.9; margin-bottom: 1.2rem; }
+    .tq-article em { color: var(--text); font-style: normal; font-weight: 600; }
+    .tq-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0; }
+    .tq-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; text-align: center; transition: border-color 0.3s, transform 0.2s; }
+    .tq-stat:hover { transform: translateY(-2px); border-color: var(--ai-border); }
+    .tq-stat-number { font-size: 1.8rem; font-weight: 800; color: var(--ai); display: block; }
+    .tq-stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; display: block; }
+    .tq-highlight { background: linear-gradient(135deg, var(--ai-bg), var(--strategy-bg)); border: 1px solid var(--border); border-radius: 12px; padding: 1.8rem; margin: 2rem 0; }
+    .tq-highlight h3 { font-size: 1.05rem; margin: 0 0 0.8rem; color: var(--text); }
+    .tq-highlight p { color: var(--muted); font-size: 0.92rem; line-height: 1.8; margin-bottom: 0.8rem; }
+    .tq-highlight p:last-child { margin-bottom: 0; }
+    .tq-chain { display: flex; flex-direction: column; gap: 0.8rem; margin: 1.5rem 0; }
+    .tq-chain-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem 1.5rem; display: flex; gap: 1rem; align-items: flex-start; transition: border-color 0.3s; }
+    .tq-chain-item:hover { border-color: var(--ai-border); }
+    .tq-chain-num { font-size: 0.75rem; font-weight: 700; color: var(--ai); background: var(--ai-bg); border: 1px solid var(--ai-border); border-radius: 6px; padding: 0.3rem 0.6rem; flex-shrink: 0; margin-top: 0.1rem; white-space: nowrap; }
+    .tq-chain-content h4 { font-size: 0.95rem; margin-bottom: 0.3rem; color: var(--text); }
+    .tq-chain-content p { color: var(--muted); font-size: 0.85rem; line-height: 1.7; margin: 0; }
+    .tq-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.83rem; }
+    .tq-table th { text-align: left; padding: 0.7rem 0.7rem; border-bottom: 2px solid var(--ai-border); color: var(--text); font-size: 0.78rem; }
+    .tq-table td { padding: 0.7rem 0.7rem; border-bottom: 1px solid var(--border); color: var(--muted); line-height: 1.6; vertical-align: top; }
+    .tq-table td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
+    .tq-table-note { font-size: 0.75rem; color: var(--muted); opacity: 0.7; line-height: 1.6; margin-top: -0.8rem; margin-bottom: 1.5rem; }
+    .tq-sources { font-size: 0.78rem; color: var(--muted); opacity: 0.75; line-height: 1.8; margin: 2rem 0; padding: 1.2rem 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+    .tq-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 2rem 0 1rem; }
+    .tq-tag { font-size: 0.72rem; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 0.25rem 0.8rem; }
+    .back-home { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--ai); text-decoration: none; font-size: 0.88rem; margin-bottom: 2rem; transition: opacity 0.2s; }
+    .back-home:hover { opacity: 0.7; }
+    @media (max-width: 600px) {
+      .tq-hero h1 { font-size: 1.6rem; }
+      .tq-stats { grid-template-columns: 1fr; }
+      .tq-table { font-size: 0.75rem; }
+      .tq-table td:first-child { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+    <section class="tq-hero">
+      <div>
+        <span class="tq-badge">Invited Seminar · KISTEP</span>
+        <h1><span>The Economics, Engineering and Policy of AI Data Centers</span><br>Shifting AI Infrastructure Demand from a Hyperscaler Perspective, and Challenges for National R&amp;D Planning</h1>
+        <p class="tq-subtitle">AI demand leads to new data centers, and the engineering bottlenecks of those data centers become policy problems. This article organizes what an institution that plans national R&amp;D should research, how it should evaluate, and what it should track, in three questions.</p>
+        <p class="tq-meta">Jihwan Woo · December 2026 · Reconstructed from a technology seminar at KISTEP's R&amp;D Evaluation Center (13 November 2026)</p>
+      </div>
+    </section>
+
+    <article class="tq-article">
+      <a href="../../index.html#insights" class="back-home">← Home</a>
+
+      <div class="tq-highlight">
+        <h3>About this article</h3>
+        <p>This article reconstructs the talk "The Economics, Engineering and Policy of AI Data Centers: Shifting AI Infrastructure Demand from a Hyperscaler Perspective and Challenges for National R&amp;D Planning," given on 13 November 2026 at a technology seminar of the R&amp;D Evaluation Center at the Korea Institute of S&amp;T Evaluation and Planning (KISTEP). It follows a flow of question, evidence and implication instead of the slide order.</p>
+        <p>It is based on public information. The views are the author's own and do not represent any affiliated organization. Policy is presented as issues and options, not for or against. The article does not evaluate or recommend any specific bill, program or company. Figures taken from news reports or industry material are attributed in the text. The slide deck contains some figures that are left out here. This article keeps only figures whose source can be named. The deck is in Korean.</p>
+        <p><a href="../../../assets/docs/kistep-ai-datacenter-2026.pdf" target="_blank" rel="noopener" onclick="gtag('event','file_download',{file_name:'kistep-ai-datacenter-2026.pdf',file_extension:'pdf',link_location:'insight_en'})" style="display:inline-block;color:var(--ai);border:1px solid var(--ai-border);background:var(--ai-bg);text-decoration:none;font-size:.88rem;font-weight:600;border-radius:8px;padding:.5rem 1.2rem;">View the slides (PDF, 61 pages, in Korean)</a></p>
+      </div>
+
+      <h2>Summary</h2>
+      <p>An AI data center can be viewed in three layers. The demand layer is how much enterprises use AI. The technology layer is the data center system that absorbs that demand. The policy layer is institutions, national R&amp;D and measurement. Changes in demand create technology bottlenecks, and technology bottlenecks become policy problems.</p>
+      <p>The conclusion of this article fits in one sentence. <em>Demand is firm, the bottleneck is not the chip but the data center as a system, and the time constants of that system do not match.</em> Buildings last decades, grid reinforcement takes years to a decade, and GPU generations turn over every one to two years. The problem for national R&amp;D planning is this mismatch.</p>
+
+      <div class="tq-stats">
+        <div class="tq-stat"><span class="tq-stat-number">$496B</span><span class="tq-stat-label">AWS backlog (RPO), up $132B in a single quarter (Amazon Q2 2026 earnings release)</span></div>
+        <div class="tq-stat"><span class="tq-stat-number">1 of 6</span><span class="tq-stat-label">Data center engineering bottlenecks where Korea holds a position. The author's qualitative judgment from public information</span></div>
+        <div class="tq-stat"><span class="tq-stat-number">8.4GW</span><span class="tq-stat-label">First-phase AI data center cluster capacity announced by the government on 29 June 2026 (Korea.net)</span></div>
+      </div>
+
+      <p>I see three questions for an institution that plans national R&amp;D.</p>
+      <div class="tq-chain">
+        <div class="tq-chain-item"><span class="tq-chain-num">Question 1</span><div class="tq-chain-content"><h4>What should be researched?</h4><p>Which data center technology areas are empty in Korea. Covered in Section 3.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">Question 2</span><div class="tq-chain-content"><h4>How should it be evaluated?</h4><p>How to treat an asset that turns over every two years inside a 30-year infrastructure evaluation frame. Covered in Section 4.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">Question 3</span><div class="tq-chain-content"><h4>What should be tracked?</h4><p>Which indicators look at the demand, technology and policy layers together. Covered in Section 5.</p></div></div>
+      </div>
+
+      <h2>1. Is demand firm? Contracts, usage and types of facilities</h2>
+      <h3>Contracts come first</h3>
+      <p>According to a Financial Times-type compilation of company guidance, 2026 capex of the four US hyperscalers is $650 to $725 billion, up about 77% from the previous year. The size is large, but size alone does not show whether it is sustainable. So I look at contracts.</p>
+      <p>In its Q2 2026 earnings release, Amazon reported an AWS backlog (remaining performance obligations, RPO) of $496 billion, up $132 billion in one quarter. The backlog is the part of signed contracts not yet recognized as revenue. Contracts are piling up before the facilities are built. I read this as signed contracts exceeding supply capacity, which differs from the dot-com telecom build-out. It is one company's disclosure, so it should be read together with other hyperscalers' backlogs.</p>
+
+      <h3>Usage moved from chatbots to agents</h3>
+      <p>AI usage fees are set by the number of tokens times a unit price. A token is a small unit of text. A model predicts the next token one at a time, and each token passes through the whole model again. A chatbot question takes a few thousand tokens. A retrieval-based answer takes tens of thousands. An agent that finishes a task through many steps uses hundreds of thousands to millions. These magnitudes are my rough figures, based on public benchmarks and industry reports.</p>
+      <p>Agents do not go home at night. The ceiling on demand moves from "users × working hours" to "agents × 24 hours." When unit prices fall but total consumption rises, that is called the Jevons paradox.</p>
+
+      <h3>Training and inference data centers are different facilities</h3>
+      <p>Even among AI data centers, training and serving have different requirements.</p>
+      <table class="tq-table">
+        <thead><tr><th>Item</th><th>General cloud</th><th>Training AI</th><th>Inference AI</th></tr></thead>
+        <tbody>
+          <tr><td>Purpose</td><td>Enterprise services, virtualization</td><td>Large model training (project-based)</td><td>Real-time serving (always on)</td></tr>
+          <tr><td>Location</td><td>Near demand</td><td>Where large power can be secured</td><td>Near users, low latency (the Seoul area)</td></tr>
+          <tr><td>Cooling</td><td>Air</td><td>Mainly liquid</td><td>Air and liquid mixed</td></tr>
+          <tr><td>Bottleneck</td><td>Network, operations</td><td>Compute, cluster, power</td><td>Memory bandwidth, latency, power</td></tr>
+        </tbody>
+      </table>
+      <p class="tq-table-note">Author's summary. Power scale and rack density differ widely by facility, so they are left out of the table.</p>
+      <p>As inference grows, demand spreads from a few large campuses to many sites near demand. Inference wants the Seoul metropolitan area. That leads to the policy tension in Section 4.</p>
+
+      <h2>2. Semiconductors: memory demand and Korea's position</h2>
+      <h3>AI buys bandwidth, not compute</h3>
+      <p>The reason GPUs beat CPUs is simple. Producing one token takes trillions of large matrix multiplications, and that work splits easily across parallel units. In practice, however, memory is what blocks first. A model keeps earlier context in GPU memory as intermediate values called the KV cache. As context grows and concurrent users increase, the cache grows in proportion. When an agent runs for days, the occupancy becomes permanent.</p>
+      <p>If the bottleneck of the training era was compute, the bottleneck of the inference era is memory bandwidth and capacity. I summarize this as "AI buys bandwidth, not compute."</p>
+
+      <h3>HBM and exports: the direction fits, and most of the increase is price</h3>
+      <p>By Counterpoint Research's estimate for Q1 2026, HBM market share is SK hynix 58%, Samsung Electronics 21% and Micron 21%. The two Korean companies together hold 79%.</p>
+      <p>Korea's memory export value in July 2026 was up 276.9% from a year earlier (Ministry of Trade, Industry and Energy export statistics), and the DRAM export price index rose 270.3% (Bank of Korea). The two growth rates are almost equal. The two measures cover different scopes (all memory export value versus DRAM prices), so volume and price cannot be split exactly, but the direction is clear: most of the increase is price. If prices reverse, export value falls even with unchanged volume.</p>
+
+      <h3>What comes after memory is empty</h3>
+      <p>Demand is concentrated in four or five hyperscalers. One company's capex plan can move Korea's exports. Even if in-house chips such as Google TPU and AWS Trainium grow, HBM is a common requirement, so "whoever wins, memory sells" holds. Korea's position in the value chain does not change. In my summary, logic and software are in the United States, foundry and advanced packaging in Taiwan, and Korea in the memory layer. From HBM4, the base die at the bottom of the stack (the chip that handles signals) is made on a logic process, so the boundary between memory makers and foundries becomes a competitive area.</p>
+      <p>I see a possible reversal of supply and demand in 2028, when new capacity comes online, as a risk. Where Korea should move up next, before that, is the question of Section 3.</p>
+
+      <h2>3. Technology: the bottleneck is in the system, not the chip</h2>
+      <h3>Six problems between "we bought the GPUs" and "we produce tokens"</h3>
+      <p>Between buying and installing GPUs and producing tokens reliably with them, there are six engineering problems. The right column is my qualitative judgment based on public information.</p>
+      <table class="tq-table">
+        <thead><tr><th>Area</th><th>What is the problem</th><th>Korea's position (author's judgment)</th></tr></thead>
+        <tbody>
+          <tr><td>① Power and distribution</td><td>Power per rack keeps rising and reaches the limit of AC distribution and UPS</td><td>Partial. Transformer and ESS industries exist; 800V DC and solid-state transformers are a gap</td></tr>
+          <tr><td>② Cooling and thermal management</td><td>Limit of air cooling; shift to liquid and immersion cooling</td><td>Partial. HVAC manufacturing base exists; direct-to-chip and immersion suppliers and standards are a gap</td></tr>
+          <tr><td>③ Memory and packaging</td><td>Bandwidth sets generation speed; stacking difficulty</td><td>Held. Cells and stacking are held; base die and packaging are partial</td></tr>
+          <tr><td>④ Network and optics</td><td>Data movement between GPUs is the bottleneck</td><td>Close to absent. Some optical transceivers; interconnect and CPO are led by the US</td></tr>
+          <tr><td>⑤ Reliability and operations</td><td>Frequent failures across tens of thousands of GPUs; low effective utilization</td><td>Close to absent. Large-scale operating experience sits inside hyperscalers</td></tr>
+          <tr><td>⑥ Software efficiency</td><td>Tokens produced from the same hardware differ several times over</td><td>Partial. Domestic models and serving experience exist; standard inference stacks are led from abroad</td></tr>
+        </tbody>
+      </table>
+
+      <h3>The time constants do not match</h3>
+      <p>The elements of this system change at very different speeds.</p>
+      <table class="tq-table">
+        <thead><tr><th>Item</th><th>Turnover (order of magnitude)</th></tr></thead>
+        <tbody>
+          <tr><td>Data center building</td><td>Decades</td></tr>
+          <tr><td>Power and cooling infrastructure</td><td>About ten years or more</td></tr>
+          <tr><td>Grid reinforcement and interconnection</td><td>Several years to a decade</td></tr>
+          <tr><td>AI server depreciation</td><td>5 to 6 years</td></tr>
+          <tr><td>GPU generation</td><td>1 to 2 years</td></tr>
+          <tr><td>Frontier model generation</td><td>Months</td></tr>
+        </tbody>
+      </table>
+      <p class="tq-table-note">An order-of-magnitude comparison from design practice and industry rules of thumb, not exact values. Server depreciation is within the range hyperscalers disclose.</p>
+      <p>A two-year asset sets the design basis for buildings and grids that last decades. The common industry account is that power per rack rose about 100-fold in 20 years, from 1 to 2 kW in the early 2000s, and NVIDIA's public roadmap shows it rising through hundreds of kW toward the 1 MW class. By the time a building is finished, the next GPU generation is already out. So "which GPU generation are we assuming, and which building are we evaluating" is the question for preliminary feasibility studies and mid-term plans.</p>
+
+      <h3>Power and cooling</h3>
+      <p>Air cooling cannot remove heat once a rack passes a few tens of kW. The shift goes to direct-to-chip liquid cooling (D2C), immersion cooling in dielectric fluid, and two-phase cooling in which a fluid evaporates and carries heat away. The open engineering problems are fluid management, water quality, leak detection and isolation, and commissioning procedures. Cooling requirements change with each server generation while the building lasts long, so piping needs flexible design. Using waste heat for district heating or greenhouses is an option, but as far as I know the institutions for it are not in place in Korea.</p>
+      <p>The power path has long been inlet, transformer, UPS, AC distribution and conversion inside the rack. As rack power rises, current becomes the problem. A simple calculation, assuming a 600 kW rack, gives more than 10,000 A at 54 V and 750 A at 800 V (power divided by voltage). That is why NVIDIA and others have published 800V DC distribution architectures, and solid-state transformers (SST) that make DC directly from medium voltage are also discussed. Commercialization, reliability verification, protection coordination and safety standards are not yet settled. A training load, in which tens of thousands of GPUs compute and stop at the same time, changes power abruptly and can affect the grid, so assessment methods are needed as well.</p>
+
+      <h3>Memory wall, packaging and networks</h3>
+      <p>Compute gets faster, but the speed of fetching data from memory does not keep up. HBM was the answer, and the next walls are stacking, heat and yield. There are four points where the boundary is moving.</p>
+      <div class="tq-chain">
+        <div class="tq-chain-item"><span class="tq-chain-num">①</span><div class="tq-chain-content"><h4>Logic base die in HBM4</h4><p>The boundary between memory makers and foundries overlaps.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">②</span><div class="tq-chain-content"><h4>Hybrid bonding and advanced packaging</h4><p>Taiwan and the US lead, and supply is the bottleneck.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">③</span><div class="tq-chain-content"><h4>CXL memory pooling and moving the KV cache out</h4><p>If several servers share memory like a common resource, inference cost can fall.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">④</span><div class="tq-chain-content"><h4>PIM (compute inside memory)</h4><p>Reduces data movement itself.</p></div></div>
+      </div>
+      <p>Networks follow the same pattern. Scale-up ties dozens of GPUs together as one (NVLink and the open UALink). Scale-out connects thousands to tens of thousands of nodes (InfiniBand and Ultra Ethernet). Copper wiring has limits in distance and power, so co-packaged optics (CPO), which put optical parts inside the chip package, are discussed as the next step. The share of cases where moving data costs more power than computing is growing.</p>
+
+      <h3>Reliability, operations and software efficiency</h3>
+      <p>When tens of thousands of GPUs run as one, failures become routine. In a case Meta disclosed in the Llama 3 paper (2024), training on 16,000 H100 GPUs for 54 days saw 466 job interruptions, of which 419 were unexpected. In synchronous training, one stopped node stops everything, and recovery from checkpoints cuts utilization. With the same number of GPUs, the tokens produced differ several times over depending on operating skill. That experience now sits inside hyperscalers. Public computing facilities will meet the same problem once they start operating.</p>
+      <p>Operating styles are also changing. Data center design philosophies fall into three types. The financial type puts zero failure and proven technology first. The cloud type puts standardization and scaling efficiency first. The AI factory type ties IT, power and cooling into one control system and allocates power dynamically to maximize GPU utilization and compute. In the last type, control software that places GPU jobs in real time according to available power and capacity, and an integrated IT and facility operations platform, are R&amp;D tasks.</p>
+      <p>The inference engine also makes a large difference. Serving separates the compute-heavy stage (prefill) from the memory-heavy stage (decode) into different pools, manages the KV cache to raise concurrent users, and uses quantization, speculative decoding and MoE, which activates only the experts needed. R&amp;D that raises efficiency is in effect an expansion of supply. So the new performance metric is "tokens per watt."</p>
+
+      <h3>The measurement gap</h3>
+      <p>PUE (total power divided by IT power) looks only at facility efficiency. PUE can look good while GPUs sit idle. The needed metrics are tokens per joule, effective utilization (MFU), liquid cooling share and water usage effectiveness (WUE). Statistics are also missing. The industry points out that there is no classification that treats data centers as a separate industry, which makes it hard to know their size, employment and contribution (data center industry institutional improvement agenda, 2026; I could not check the statistical classification itself). Estimates differ by institution, which makes them hard to use as a policy basis.</p>
+
+      <div class="tq-highlight">
+        <h3>Answer to Question 1</h3>
+        <p>Of the six areas, Korea holds part of memory and packaging. Three are partial and two are close to absent. The gaps are not far from memory. Power, cooling and operating software are right next to memory.</p>
+      </div>
+
+      <h2>4. Policy: six axes for national R&amp;D planning</h2>
+      <p>Policy is organized as issues and options, not for or against.</p>
+      <h3>Where things stand</h3>
+      <p>On 29 June 2026 the government announced three mega-projects: semiconductors, physical AI and AI data centers. According to Korea.net, the total is KRW 1,558 trillion. For AI data centers, the plan is for domestic companies to invest KRW 550 trillion in private investment, to build a large first-phase cluster of 8.4 GW in total in the provinces for balanced regional development, and to give priority to domestic AI chips and software.</p>
+      <p>According to news reports, the AI data center special act was promulgated in June 2026, is due to take effect in March 2027, and its subordinate regulations are under discussion. Its core is said to be a single permitting window and processing deadlines. According to Seoul Economic Daily (English edition), construction of the national AI computing center has started in Haenam, South Jeolla. I could not check the statutory text this time. The overall frame is in place, and what remains is the engineering of execution.</p>
+
+      <h3>Axis 1. Access to computing</h3>
+      <p>The issue is how public GPUs are operated more than how many are acquired. There are three options. Direct public ownership gives more control and sovereignty but carries generation-turnover and utilization risk. Cloud credits give access to the latest generation but may tie users to a specific provider. Long-term private leasing is in between. Allocation criteria also matter: research versus industry, training versus inference, and large versus small demand each call for different infrastructure.</p>
+      <p>From a planning view, the gap between accounting depreciation of 5 to 6 years and a GPU generation of 1 to 2 years has to be built into program design. One option is to embed and publish renewal plans, utilization and tokens per joule, and to change the performance measure from the number of GPUs acquired to the tokens produced.</p>
+      <p>Sovereign AI is also not one thing. The unit of sovereignty can be split into four layers (model, data, infrastructure, operations), and each layer differs in cost, time and effect. Hyperscalers also offer middle forms, such as installing and operating infrastructure inside a customer's own data center (AWS AI Factories, announced December 2025). From an R&amp;D view, operational sovereignty, meaning serving stacks, operating staff and reliability, may be a longer-lasting asset than training a model once.</p>
+
+      <h3>Axis 2. Energy and location</h3>
+      <p>The grid impact assessment checks in advance what a large power facility does to the grid. According to Seoul Economic Daily (English edition, 3 August 2026), the assessment backlog outside the Seoul area is about 10 GW. The industry says an assessment takes 6 to 12 months and that results differ by assessor. There are also complaints that a rule meant for grid-saturated areas applies outside the capital region and clashes with the aim of dispersion, and that renewable-energy requirements overlap across the grid impact assessment, zero-energy building certification and the energy use plan. The options are standardized assessment criteria, prior consultation, mutual recognition of results, regional differentiation, and recognition of off-site renewables. The assessment methodology itself (grid modeling, abrupt swings in AI training load, and flexible load that can follow supply) is an R&amp;D task.</p>
+      <p>According to the Korea Data Center Federation's Korea Datacenter Market 2026, 33 of the 56 data centers in the pipeline (about 59%) are in the Seoul metropolitan area. Inference demand wants to be near users, while the dispersion policy points to the provinces, which creates tension. The industry's summary is that projects stall for community objections in the Seoul area and for funding outside it. The effect of the dispersion policy has to be designed together with the geography of demand and financing conditions.</p>
+
+      <h3>Axis 3. Social acceptance</h3>
+      <p>According to Newspim (6 August 2026), 17 of 33 permitted data centers in the Seoul area (2024 to 2025), or 51.5%, were delayed by resident opposition and similar causes. Federation data indicate that, without objections, the time from permit to start of construction is about 4.5 months, and with objections it is more than a year, about three times longer. Opposition is reported regardless of region or size. Objections fall into three groups: effects on human health such as electromagnetic fields, the surrounding environment such as noise, water and heat, and the small local economic contribution because few staff work on site.</p>
+      <p>The job for S&amp;T policy is measurement, disclosure and design, not rebuttal. In electromagnetic field measurements at six data centers released by the Ministry of Science and ICT and the National Radio Research Agency in September 2025, levels were about 1% of the human protection standard. Noise, heat and water can be measured and published the same way. Heat recovery, low noise and low water cooling are acceptance R&amp;D in themselves. If the time from permit to construction triples, the economics change, so it is worth considering acceptance indicators in the policy feasibility review of national R&amp;D and infrastructure programs.</p>
+
+      <h3>Axis 4. Semiconductor R&amp;D portfolio and technology geopolitics</h3>
+      <p>According to Seoul Economic Daily (English edition), the semiconductor special act passed the National Assembly in January 2026. The question after that is not whether to support but which layer beyond the memory cell should get public R&amp;D. The options fall into three.</p>
+      <div class="tq-chain">
+        <div class="tq-chain-item"><span class="tq-chain-num">Option ①</span><div class="tq-chain-content"><h4>Deepen memory</h4><p>HBM stacking, heat, yield and next-generation memory. It builds on a strength but is exposed to the 2028 supply reversal and to Chinese catch-up.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">Option ②</span><div class="tq-chain-content"><h4>Extend the boundary</h4><p>Base die, bonding, packaging, CXL, PIM and optical I/O. It enters layers where Taiwan and the US are already established.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">Option ③</span><div class="tq-chain-content"><h4>Enter the system</h4><p>800V DC, power electronics, liquid cooling and operating software. It fills the whole data center with domestic technology.</p></div></div>
+      </div>
+      <p>The gaps in the six areas have to be measured to set priorities, so my proposal is to widen the unit of technology level assessment from "semiconductors" to "data center systems."</p>
+      <p>Export controls are also a policy variable. The US Department of Commerce put export controls on advanced HBM to China into effect in December 2024, and a BIS notice in September 2025 took steps to end the Validated End User (VEU) status of Korean companies' China plants. Three risks overlap: demand concentrated in the US, production sites in China, and compliance with controls. The value of layers outside the controls, namely systems, operations, cooling and power, can be assessed in the same context.</p>
+
+      <h3>Axis 5. Technical standards and regulatory science</h3>
+      <p>There is no globally accepted data center standard, and Uptime Tier, OCP and NVIDIA reference designs act as de facto standards (author's summary). The industry points out that domestic standards are set for the air-cooled, AC era. Fire-code rules on where batteries may be installed, how battery backup time is calculated, how UPS is inspected, and the criteria for recognizing an AI data center are raised among the industry's institutional improvement items. I could not check the notices themselves, so I do not give specific figures.</p>
+      <p>Research that creates design and safety standards for liquid cooling, 800V DC and high floor loads, that is, regulatory science, is itself a target for R&amp;D investment. Without standards, private firms import foreign standards and the domestic supply chain loses its opportunity.</p>
+
+      <h3>Axis 6. Workforce, regions and statistics</h3>
+      <p>The workforce has to widen to power electronics, thermofluids, networking and operating software. The point is to change the training unit from "semiconductor talent" to "data center system talent." On regions, industry reports point out that direct employment and spillovers at the operating stage are limited. That is why acceptance and dispersion are hard at the same time. The options are regional hub clusters, local hiring, and a shared-benefit model that combines waste heat use and public contributions. On statistics, without an industry classification, size and employment cannot be measured and policy effects cannot be evaluated. Without measurement there is neither planning nor evaluation.</p>
+
+      <h3>How policy axes map to technology bottlenecks</h3>
+      <table class="tq-table">
+        <thead><tr><th>Policy axis</th><th>Corresponding bottleneck (Section 3)</th><th>Task for national R&amp;D planning</th></tr></thead>
+        <tbody>
+          <tr><td>Access to computing</td><td>Reliability and utilization, inference software efficiency</td><td>Tokens per joule and utilization instead of GPU count; built-in renewal plans</td></tr>
+          <tr><td>Energy and location</td><td>Power architecture, cooling, time constants</td><td>Grid assessment methods, flexible load, waste heat use</td></tr>
+          <tr><td>Social acceptance</td><td>Cooling (noise, water, heat), power</td><td>Public measurement, low-impact design, acceptance indicators in feasibility review</td></tr>
+          <tr><td>Semiconductor R&amp;D</td><td>Memory and packaging, optics, power electronics</td><td>Move the technology level assessment unit to data center systems</td></tr>
+          <tr><td>Technical standards</td><td>Liquid cooling, 800V DC, high load</td><td>Regulatory science R&amp;D, participation in open standards</td></tr>
+          <tr><td>Workforce and statistics</td><td>Operating software, measurement</td><td>System talent training, industry classification and statistics</td></tr>
+        </tbody>
+      </table>
+      <div class="tq-highlight">
+        <h3>Answer to Question 2</h3>
+        <p>The design should not evaluate a two-year asset with a 30-year frame. Renewal plans, utilization and acceptance go into the evaluation frame from the start.</p>
+      </div>
+
+      <h2>5. Outlook and indicators to track</h2>
+      <h3>The next demand axis after data centers</h3>
+      <p>The next demand axis is machines that infer in real time on site, such as robots and vehicles. It is a three-computer structure: train in the cloud, verify in simulation, and run on an edge chip carried by the machine. The concept is explained in <a href="../physical-ai/index.html" style="color:var(--ai);">Physical AI Explained</a>. If data center HBM is the first wave, edge memory may be the second. I expect volume mainly after 2028, which makes it a candidate buffer against a memory supply reversal.</p>
+      <p>Korea is both a supplier of memory and a user. According to the International Federation of Robotics (IFR) release of 12 November 2026, Korea ranks first in manufacturing robot density at 1,066 units per 10,000 employees (2025 data; world average 152). From what I see in the field, physical AI inquiries come first from manufacturers' production engineering and quality departments, ahead of robot companies. The standards questions around physical AI are covered in a <a href="../physical-ai-standards/index.html" style="color:var(--ai);">separate article</a>.</p>
+
+      <h3>Three paths for 2026 to 2028</h3>
+      <p>I see three paths for 2026 to 2028. The base case is a plateau, with slower growth and a stable level. The upside is a second acceleration once agents' returns are confirmed. The downside is delayed returns and an investment adjustment that coincides with new memory supply in 2028. I put the branch point in the first half of 2027, and tell which path we are on by indicators, not by prediction.</p>
+
+      <h3>Indicators that look at all three layers (proposal)</h3>
+      <table class="tq-table">
+        <thead><tr><th>Layer</th><th>Indicator</th><th>Frequency</th><th>What it tells</th></tr></thead>
+        <tbody>
+          <tr><td>Demand</td><td>Backlog and capex guidance of the four hyperscalers</td><td>Quarterly</td><td>Investment and memory exports 6 to 12 months ahead</td></tr>
+          <tr><td>Demand</td><td>Token consumption, agent project cancellation rate</td><td>Monthly or half-yearly</td><td>Real use of inference demand, separating wheat from chaff</td></tr>
+          <tr><td>Technology</td><td>Rack density of new domestic centers, liquid cooling share</td><td>Half-yearly</td><td>Capacity to host AI generations, risk of obsolescence</td></tr>
+          <tr><td>Technology</td><td>Utilization (MFU) and tokens per joule of public centers</td><td>Quarterly</td><td>Output rather than GPU count, operating skill</td></tr>
+          <tr><td>Technology</td><td>HBM contract price, Chinese share of commodity DRAM</td><td>Monthly or quarterly</td><td>Memory cycle peak, 2028 reversal</td></tr>
+          <tr><td>Policy</td><td>Grid assessment processing time, backlog in GW, number of exemptions</td><td>Quarterly</td><td>Effectiveness of the dispersion policy</td></tr>
+          <tr><td>Policy</td><td>Seoul-area share, share of delayed permits, time from permit to construction</td><td>Half-yearly</td><td>Acceptance, a variable in feasibility review</td></tr>
+          <tr><td>Policy</td><td>Changes in export controls, licenses for China plants</td><td>As needed</td><td>Geographic risk to memory exports</td></tr>
+        </tbody>
+      </table>
+      <p>As far as I could check, no one compiles the technology and policy indicators systematically. My answer to Question 3 is that this compilation itself could be a task for an institution that plans and evaluates national R&amp;D.</p>
+
+      <h2>Conclusion: the three layers in one picture</h2>
+      <div class="tq-chain">
+        <div class="tq-chain-item"><span class="tq-chain-num">Demand</span><div class="tq-chain-content"><h4>It is firm</h4><p>Signed contracts run ahead of supply, and agents do not go home.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">Bottleneck</span><div class="tq-chain-content"><h4>It is in the system, not the chip</h4><p>Korea holds one of six areas, memory, and the rest are gaps right next to memory.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">Time</span><div class="tq-chain-content"><h4>The clocks do not match</h4><p>Buildings last decades, grids take years to a decade, and GPUs turn over in one to two years. Renewal, utilization and acceptance belong inside the design.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">Choice</span><div class="tq-chain-content"><h4>Stay a memory supplier, or build data center technology and operations</h4><p>The scale of the government strategy is set. What fills it, whether domestic technology, operations, standards or talent, is for S&amp;T policy to decide.</p></div></div>
+      </div>
+
+      <div class="tq-sources">
+        <strong>Sources</strong>
+        <p style="margin:.6rem 0 0;">
+        Amazon, Q2 2026 earnings release (30 July 2026), AWS backlog ·
+        Financial Times and other press compilations of hyperscaler capex guidance (August 2026) ·
+        Counterpoint Research, HBM market share (Q1 2026) ·
+        Korea Ministry of Trade, Industry and Energy, July 2026 export statistics; Bank of Korea export price index (July 2026) ·
+        TrendForce; company public roadmaps (HBM4, CXL, PIM); UEC, UALink and OCP public documents; NVIDIA public roadmap and 800V DC architecture materials ·
+        Meta, "The Llama 3 Herd of Models," arXiv:2407.21783 (2024), https://arxiv.org/abs/2407.21783 ·
+        Korea.net, "Mega-project plan envisions Korea as 'super-gap' industrial power," 30 June 2026, https://www.korea.net/NewsFocus/policies/view?articleId=295054 ·
+        Seoul Economic Daily (English edition), reports on non-metropolitan grid impact assessment and the national AI computing center (3 August 2026) and on passage of the semiconductor special act (29 January 2026) ·
+        News coverage of the AI data center special act (June to August 2026) ·
+        Korea Data Center Federation, Korea Datacenter Market 2026 ·
+        Newspim, report on delayed permits for data centers in the Seoul metropolitan area (6 August 2026) ·
+        Ministry of Science and ICT and National Radio Research Agency, data center electromagnetic field measurements (September 2025) ·
+        US Department of Commerce, Bureau of Industry and Security (BIS) notices (December 2024; 2 September 2025) ·
+        Amazon, AWS AI Factories announcement (re:Invent 2025, December 2025, aboutamazon.com) ·
+        International Federation of Robotics (IFR), "Robot Density Highest in South Korea, Singapore and Germany" (12 November 2026) ·
+        Data center industry institutional improvement agenda (2026).</p>
+        <p style="margin:.6rem 0 0;">Items stated as reported or as cited from a report, because the original documents were not re-opened for this article: the promulgation and effective dates of the AI data center special act, the number of delayed permits in the Seoul area and the time to start of construction, the Seoul-area share of data centers in the pipeline, the electromagnetic field measurements, the US BIS actions, the Llama 3 interruption counts, July export growth and the export price index, and HBM market shares. Market figures are as of August 2026 and policy figures as of November 2026. Views are the author's own and do not represent any affiliated organization.</p>
+      </div>
+
+      <div class="tq-tags">
+        <span class="tq-tag">AI Data Centers</span>
+        <span class="tq-tag">National R&amp;D Planning</span>
+        <span class="tq-tag">HBM</span>
+        <span class="tq-tag">Liquid Cooling</span>
+        <span class="tq-tag">800V DC</span>
+        <span class="tq-tag">Power Grid</span>
+        <span class="tq-tag">Social Acceptance</span>
+        <span class="tq-tag">S&amp;T Policy</span>
+        <span class="tq-tag">KISTEP Seminar</span>
+      </div>
+
+      <div style="margin:2.5rem 0 1rem;padding:2rem;background:linear-gradient(135deg,var(--ai-bg),var(--strategy-bg));border:1px solid var(--ai-border);border-radius:12px;text-align:center;">
+        <h3 style="font-size:1.05rem;margin:0 0 .6rem;color:var(--text);">Need a talk, article, or advisory on this topic?</h3>
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:0 0 1.2rem;">I deliver executive seminars for central banks, financial institutions, and enterprises, contribute to industry reports, and advise on technology strategy.</p>
+        <a href="mailto:jihwan.woo@gmail.com" onclick="gtag('event','contact_click',{link_location:'insight_cta_en',page_path:location.pathname})" style="display:inline-block;color:#fff;background:var(--ai);text-decoration:none;font-size:.92rem;font-weight:600;border-radius:8px;padding:.7rem 1.6rem;">Get in Touch</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>© 2026 Jihwan Woo</p>
+  </footer>
+</body>
+</html>

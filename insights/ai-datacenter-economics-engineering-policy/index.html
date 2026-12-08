@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XW0TCQDB5V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XW0TCQDB5V');
+  </script>
+    <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 데이터센터의 경제학, 공학, 그리고 정책: 국가 R&amp;D 기획의 과제 | Jihwan Woo</title>
+  <meta name="description" content="한국과학기술기획평가원(KISTEP) 기술세미나 발표 내용 재구성. AI 인프라 수요, 메모리와 한국의 위치, 데이터센터의 여섯 공학 병목, 국가 R&amp;D 기획이 다룰 정책 쟁점과 선택지, 추적할 지표.">
+  <meta property="og:title" content="AI 데이터센터의 경제학, 공학, 그리고 정책: 국가 R&amp;D 기획의 과제">
+  <meta property="og:description" content="KISTEP 기술세미나 발표 내용의 재구성. 수요는 확실하고 병목은 데이터센터 시스템에 있으며, 시스템의 시간 상수가 서로 맞지 않는다는 문제를 다룹니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://jihwanw.github.io/assets/images/og-default.png">
+  <link rel="canonical" href="https://jihwanw.github.io/insights/ai-datacenter-economics-engineering-policy/">
+  <link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/insights/ai-datacenter-economics-engineering-policy/">
+  <link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/insights/ai-datacenter-economics-engineering-policy/">
+  <link rel="alternate" hreflang="x-default" href="https://jihwanw.github.io/insights/ai-datacenter-economics-engineering-policy/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%236c63ff'/><text x='50' y='68' font-size='52' font-weight='700' fill='white' text-anchor='middle' font-family='system-ui'>JW</text></svg>">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "AI 데이터센터의 경제학, 공학, 그리고 정책: 국가 R&D 기획의 과제",
+    "description": "KISTEP 기술세미나 발표 내용 재구성. AI 데이터센터의 수요, 공학 병목, 정책 쟁점과 국가 R&D 기획의 과제.",
+    "author": {"@type": "Person", "name": "Jihwan Woo", "url": "https://jihwanw.github.io/"},
+    "datePublished": "2026-12-08",
+    "inLanguage": "ko",
+    "image": "https://jihwanw.github.io/assets/images/og-default.png",
+    "mainEntityOfPage": "https://jihwanw.github.io/insights/ai-datacenter-economics-engineering-policy/"
+  }
+  </script>
+  <style>
+    html { scroll-padding-top: 4rem; }
+    .tq-hero { min-height: 60vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6rem 1.5rem 3rem; position: relative; }
+    .tq-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, rgba(108,99,255,0.10) 0%, transparent 70%); pointer-events: none; }
+    .tq-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--ai); border: 1px solid var(--ai-border); background: var(--ai-bg); padding: 0.3rem 1rem; border-radius: 20px; margin-bottom: 1.2rem; }
+    .tq-hero h1 { font-size: 2.2rem; letter-spacing: -0.03em; margin-bottom: 0.6rem; line-height: 1.3; }
+    .tq-hero h1 span { color: var(--ai); }
+    .tq-subtitle { color: var(--muted); font-size: 1.05rem; max-width: 640px; margin: 0 auto 1rem; line-height: 1.7; }
+    .tq-meta { color: var(--muted); font-size: 0.82rem; opacity: 0.6; }
+    .tq-article { max-width: 760px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+    .tq-article h2 { font-size: 1.35rem; margin: 3rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--ai-border); color: var(--text); }
+    .tq-article h3 { font-size: 1.1rem; margin: 2rem 0 0.8rem; color: var(--text); }
+    .tq-article p { color: var(--muted); font-size: 0.94rem; line-height: 1.9; margin-bottom: 1.2rem; }
+    .tq-article em { color: var(--text); font-style: normal; font-weight: 600; }
+    .tq-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0; }
+    .tq-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; text-align: center; transition: border-color 0.3s, transform 0.2s; }
+    .tq-stat:hover { transform: translateY(-2px); border-color: var(--ai-border); }
+    .tq-stat-number { font-size: 1.8rem; font-weight: 800; color: var(--ai); display: block; }
+    .tq-stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; display: block; }
+    .tq-highlight { background: linear-gradient(135deg, var(--ai-bg), var(--strategy-bg)); border: 1px solid var(--border); border-radius: 12px; padding: 1.8rem; margin: 2rem 0; }
+    .tq-highlight h3 { font-size: 1.05rem; margin: 0 0 0.8rem; color: var(--text); }
+    .tq-highlight p { color: var(--muted); font-size: 0.92rem; line-height: 1.8; margin-bottom: 0.8rem; }
+    .tq-highlight p:last-child { margin-bottom: 0; }
+    .tq-chain { display: flex; flex-direction: column; gap: 0.8rem; margin: 1.5rem 0; }
+    .tq-chain-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem 1.5rem; display: flex; gap: 1rem; align-items: flex-start; transition: border-color 0.3s; }
+    .tq-chain-item:hover { border-color: var(--ai-border); }
+    .tq-chain-num { font-size: 0.75rem; font-weight: 700; color: var(--ai); background: var(--ai-bg); border: 1px solid var(--ai-border); border-radius: 6px; padding: 0.3rem 0.6rem; flex-shrink: 0; margin-top: 0.1rem; white-space: nowrap; }
+    .tq-chain-content h4 { font-size: 0.95rem; margin-bottom: 0.3rem; color: var(--text); }
+    .tq-chain-content p { color: var(--muted); font-size: 0.85rem; line-height: 1.7; margin: 0; }
+    .tq-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.83rem; }
+    .tq-table th { text-align: left; padding: 0.7rem 0.7rem; border-bottom: 2px solid var(--ai-border); color: var(--text); font-size: 0.78rem; }
+    .tq-table td { padding: 0.7rem 0.7rem; border-bottom: 1px solid var(--border); color: var(--muted); line-height: 1.6; vertical-align: top; }
+    .tq-table td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
+    .tq-table-note { font-size: 0.75rem; color: var(--muted); opacity: 0.7; line-height: 1.6; margin-top: -0.8rem; margin-bottom: 1.5rem; }
+    .tq-sources { font-size: 0.78rem; color: var(--muted); opacity: 0.75; line-height: 1.8; margin: 2rem 0; padding: 1.2rem 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+    .tq-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 2rem 0 1rem; }
+    .tq-tag { font-size: 0.72rem; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 0.25rem 0.8rem; }
+    .back-home { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--ai); text-decoration: none; font-size: 0.88rem; margin-bottom: 2rem; transition: opacity 0.2s; }
+    .back-home:hover { opacity: 0.7; }
+    @media (max-width: 600px) {
+      .tq-hero h1 { font-size: 1.6rem; }
+      .tq-stats { grid-template-columns: 1fr; }
+      .tq-table { font-size: 0.75rem; }
+      .tq-table td:first-child { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+    <section class="tq-hero">
+      <div>
+        <span class="tq-badge">Invited Seminar · KISTEP</span>
+        <h1><span>AI 데이터센터의 경제학, 공학, 그리고 정책</span><br>하이퍼스케일러 관점에서 본 AI 인프라 수요 변화와 국가 R&D 기획의 과제</h1>
+        <p class="tq-subtitle">AI 수요는 데이터센터를 짓게 만들고, 데이터센터의 공학 병목은 정책 과제가 됩니다. 국가 R&D를 기획하는 기관이 무엇을 연구하고, 어떻게 평가하고, 무엇을 추적해야 하는지를 세 가지 질문으로 정리했습니다.</p>
+        <p class="tq-meta">우지환 · 2026년 12월 · 한국과학기술기획평가원 연구개발평가센터 기술세미나(2026.11.13) 발표 내용 재구성</p>
+      </div>
+    </section>
+
+    <article class="tq-article">
+      <a href="../../index.html#insights" class="back-home">← 홈으로</a>
+
+      <div class="tq-highlight">
+        <h3>이 글에 대하여</h3>
+        <p>2026년 11월 13일 한국과학기술기획평가원(KISTEP) 연구개발평가센터 기술세미나에서 발표한 「AI 데이터센터의 경제학, 공학, 그리고 정책: 하이퍼스케일러 관점에서 본 AI 인프라 수요 변화와 국가 R&D 기획의 과제」를 글로 다시 구성한 것입니다. 슬라이드 순서를 따르지 않고 질문, 근거, 시사점의 흐름으로 고쳤습니다.</p>
+        <p>공개 정보를 바탕으로 쓴 필자 개인의 견해이며 소속 기관의 공식 입장과 무관합니다. 정책은 찬반이 아니라 쟁점과 선택지로 정리했고, 특정 법안이나 사업, 기업을 평가하거나 추천하지 않습니다. 보도나 업계 자료에서 가져온 수치는 본문에 출처를 밝혔습니다. 발표자료에는 이 글에서 뺀 수치도 있습니다. 이 글에는 출처를 밝힐 수 있는 수치만 남겼습니다.</p>
+        <p><a href="../../assets/docs/kistep-ai-datacenter-2026.pdf" target="_blank" rel="noopener" onclick="gtag('event','file_download',{file_name:'kistep-ai-datacenter-2026.pdf',file_extension:'pdf',link_location:'insight_kr'})" style="display:inline-block;color:var(--ai);border:1px solid var(--ai-border);background:var(--ai-bg);text-decoration:none;font-size:.88rem;font-weight:600;border-radius:8px;padding:.5rem 1.2rem;">발표자료 PDF 보기 (61쪽)</a></p>
+      </div>
+
+      <h2>요약</h2>
+      <p>AI 데이터센터는 세 층으로 나누어 볼 수 있습니다. 수요층은 기업이 AI를 얼마나 쓰는가입니다. 기술층은 그 수요를 받아내는 데이터센터 시스템입니다. 정책층은 제도와 국가 R&amp;D와 측정입니다. 수요 변화가 기술 병목을 만들고, 기술 병목이 정책 과제가 됩니다.</p>
+      <p>이 글의 결론은 한 문장입니다. <em>수요는 확실하고, 병목은 칩이 아니라 데이터센터 시스템에 있으며, 그 시스템의 시간 상수가 서로 맞지 않습니다.</em> 건물은 수십 년, 전력계통은 수년에서 10년, GPU 세대는 1~2년 단위로 바뀝니다. 국가 R&amp;D 기획이 다룰 문제는 이 불일치입니다.</p>
+
+      <div class="tq-stats">
+        <div class="tq-stat"><span class="tq-stat-number">4,960억 달러</span><span class="tq-stat-label">AWS 수주잔고(RPO). 한 분기에만 1,320억 달러 증가 (Amazon 2026년 2분기 실적발표)</span></div>
+        <div class="tq-stat"><span class="tq-stat-number">1 / 6</span><span class="tq-stat-label">데이터센터의 여섯 공학 병목 중 한국이 "보유"한 영역 수. 공개 자료에 근거한 필자의 정성 판단</span></div>
+        <div class="tq-stat"><span class="tq-stat-number">8.4GW</span><span class="tq-stat-label">정부가 2026년 6월 29일 발표한 AI 데이터센터 1단계 클러스터 규모 (Korea.net)</span></div>
+      </div>
+
+      <p>국가 R&amp;D를 기획하는 기관에는 세 가지 질문이 있다고 보았습니다.</p>
+      <div class="tq-chain">
+        <div class="tq-chain-item"><span class="tq-chain-num">질문 1</span><div class="tq-chain-content"><h4>무엇을 연구할 것인가</h4><p>한국이 비어 있는 데이터센터 기술 영역은 어디인가. 3장에서 다룹니다.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">질문 2</span><div class="tq-chain-content"><h4>어떻게 평가할 것인가</h4><p>2년 주기로 바뀌는 자산을 30년짜리 인프라의 평가 틀로 어떻게 다룰 것인가. 4장에서 다룹니다.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">질문 3</span><div class="tq-chain-content"><h4>무엇을 추적할 것인가</h4><p>수요, 기술, 정책 세 층을 하나로 보는 지표는 무엇인가. 5장에서 다룹니다.</p></div></div>
+      </div>
+
+      <h2>1. 수요는 확실한가: 계약, 사용 방식, 시설의 종류</h2>
+      <h3>계약이 먼저 쌓입니다</h3>
+      <p>Financial Times 등이 각사 가이던스를 합산한 집계에 따르면 미국 하이퍼스케일러 4사의 2026년 설비투자는 6,500억~7,250억 달러이고, 전년보다 약 77% 늘어나는 규모입니다. 큰 숫자이지만 규모만으로는 지속 가능성을 판단하기 어렵습니다. 그래서 계약을 봅니다.</p>
+      <p>Amazon은 2026년 2분기 실적발표에서 AWS 수주잔고(RPO)가 4,960억 달러이고 한 분기에 1,320억 달러 늘었다고 공시했습니다. 수주잔고는 서명된 계약 가운데 아직 매출로 잡히지 않은 금액입니다. 설비를 짓기 전에 계약이 먼저 쌓이고 있다는 뜻입니다. 필자는 서명된 계약이 공급 능력을 넘어서는 상태라고 해석합니다. 닷컴 시기의 통신망 투자와 다른 점입니다. 다만 한 회사의 공시이므로 다른 하이퍼스케일러의 수주잔고와 함께 읽어야 합니다.</p>
+
+      <h3>쓰는 방식이 챗봇에서 에이전트로 바뀌었습니다</h3>
+      <p>AI 사용료는 토큰 수에 단가를 곱해 정해집니다. 토큰은 문장을 잘게 나눈 단위입니다. 모델은 다음 토큰을 하나씩 예측하고, 토큰을 만들 때마다 모델 전체를 다시 통과합니다. 챗봇 질문 하나는 수천 토큰이면 됩니다. 문서를 검색해 답하는 방식은 수만 토큰, 에이전트가 여러 단계를 거쳐 일을 끝내는 방식은 수십만에서 수백만 토큰을 씁니다. 이 규모는 필자가 공개 벤치마크와 업계 보고를 바탕으로 정리한 개략치입니다.</p>
+      <p>에이전트는 퇴근하지 않습니다. 수요의 상한이 "사용자 수 × 근무 시간"에서 "에이전트 수 × 24시간"으로 바뀝니다. 단가가 내려가도 총소비가 오히려 늘어나는 현상을 제본스 역설이라고 부릅니다.</p>
+
+      <h3>학습형과 추론형은 다른 시설입니다</h3>
+      <p>같은 AI 데이터센터라도 학습용과 서비스용은 요구 조건이 다릅니다.</p>
+      <table class="tq-table">
+        <thead><tr><th>구분</th><th>범용 클라우드</th><th>학습형 AI</th><th>추론형 AI</th></tr></thead>
+        <tbody>
+          <tr><td>목적</td><td>기업 서비스, 가상화</td><td>대규모 모델 학습(프로젝트성)</td><td>실시간 서빙(상시 가동)</td></tr>
+          <tr><td>입지</td><td>수요지 가까이</td><td>대규모 전력을 확보할 수 있는 지역</td><td>사용자 가까이, 지연이 짧은 곳(수도권)</td></tr>
+          <tr><td>냉각</td><td>공랭</td><td>액체냉각 중심</td><td>공랭과 액체냉각 혼용</td></tr>
+          <tr><td>병목</td><td>네트워크, 운영</td><td>연산, 클러스터, 전력</td><td>메모리 대역폭, 지연, 전력</td></tr>
+        </tbody>
+      </table>
+      <p class="tq-table-note">필자 정리. 전력 규모와 랙 밀도는 시설마다 크게 달라서 표에서 뺐습니다.</p>
+      <p>추론의 비중이 커지면 수요는 "대형 단지 소수"에서 "수요지 가까운 곳 여러 곳"으로 퍼집니다. 추론은 수도권을 원합니다. 이 점이 4장의 정책 긴장으로 이어집니다.</p>
+
+      <h2>2. 반도체: 메모리 수요와 한국의 위치</h2>
+      <h3>AI는 연산이 아니라 대역폭을 삽니다</h3>
+      <p>GPU가 CPU보다 유리한 이유는 단순합니다. 토큰 하나를 만들 때 큰 행렬 곱셈이 수조 번 일어나고, 이 계산은 병렬로 나누기 쉽기 때문입니다. 그런데 현장에서는 연산보다 메모리가 먼저 막힙니다. 모델은 이전 맥락을 KV 캐시라는 중간 계산값으로 만들어 GPU 메모리에 올려 둡니다. 컨텍스트가 길어지고 동시 사용자가 늘면 캐시도 비례해 늘어납니다. 에이전트가 며칠씩 이어지면 점유가 상시화됩니다.</p>
+      <p>학습 시대의 병목이 연산량이었다면, 추론 시대의 병목은 메모리 대역폭과 용량입니다. 필자는 이를 "AI는 연산이 아니라 대역폭을 산다"로 요약합니다.</p>
+
+      <h3>HBM과 수출: 방향은 맞고, 증가분은 대부분 가격입니다</h3>
+      <p>Counterpoint Research의 2026년 1분기 추정으로 HBM 시장 점유율은 SK하이닉스 58%, 삼성전자 21%, 마이크론 21%입니다. 한국 두 회사를 합치면 79%입니다.</p>
+      <p>2026년 7월 한국의 메모리 수출 금액은 전년 같은 달보다 276.9% 늘었고(산업통상자원부 수출입동향), DRAM 수출물가는 270.3% 올랐습니다(한국은행). 두 증가율이 거의 같습니다. 두 지표의 범위가 달라서(메모리 전체 수출 금액과 DRAM 물가) 물량 기여를 정확히 나눌 수는 없지만, 증가의 대부분이 가격이라는 방향은 분명합니다. 가격이 되돌아가면 물량이 그대로여도 금액은 줄어듭니다.</p>
+
+      <h3>메모리 다음이 비어 있습니다</h3>
+      <p>수요처는 하이퍼스케일러 네댓 곳에 모여 있습니다. 이 회사들의 설비투자 계획 하나가 한국 수출의 변수가 됩니다. 구글 TPU나 AWS Trainium 같은 자체 칩이 늘어도 HBM은 공통으로 필요하므로 "누가 이기든 메모리는 팔린다"는 말이 성립합니다. 그러나 가치사슬에서 한국의 위치는 바뀌지 않습니다. 필자의 정리로는 로직과 소프트웨어는 미국, 파운드리와 어드밴스드 패키징은 대만, 한국은 메모리 계층에 있습니다. HBM4부터는 맨 아래의 베이스 다이(신호를 처리하는 칩)를 로직 공정으로 만들어서, 메모리와 파운드리의 경계 자체가 경쟁 영역이 됩니다.</p>
+      <p>필자는 2028년에 새 생산능력이 가동되면서 수급이 뒤집힐 가능성을 위험으로 봅니다. 그 전에 한국이 올라설 다음 계층이 어디인가가 3장의 질문입니다.</p>
+
+      <h2>3. 기술: 병목은 칩이 아니라 시스템에 있습니다</h2>
+      <h3>"GPU를 샀다"와 "토큰을 생산한다" 사이의 여섯 문제</h3>
+      <p>GPU를 사서 들여놓는 것과 그 GPU로 토큰을 안정적으로 만들어 내는 것 사이에는 여섯 가지 공학 문제가 있습니다. 오른쪽 열은 공개 자료를 바탕으로 한 필자의 정성 판단입니다.</p>
+      <table class="tq-table">
+        <thead><tr><th>영역</th><th>무엇이 문제인가</th><th>한국의 위치(필자 판단)</th></tr></thead>
+        <tbody>
+          <tr><td>① 전력·배전</td><td>랙 한 대의 전력이 계속 올라 교류 배전과 UPS의 한계에 닿음</td><td>부분. 변압기와 ESS 산업은 있으나 800V 직류와 반도체 변압기는 공백</td></tr>
+          <tr><td>② 냉각·열관리</td><td>공랭의 한계, 액체냉각과 침지냉각으로의 전환</td><td>부분. 공조 제조 기반은 있으나 칩 직접·침지냉각 공급사와 기준은 공백</td></tr>
+          <tr><td>③ 메모리·패키징</td><td>대역폭이 생성 속도를 결정, 적층 난도</td><td>보유. 셀과 적층은 보유, 베이스 다이와 패키징은 부분</td></tr>
+          <tr><td>④ 네트워크·광</td><td>GPU 사이의 데이터 이동이 병목</td><td>부재에 가까움. 광 트랜시버 일부 외에 인터커넥트와 CPO는 미국 주도</td></tr>
+          <tr><td>⑤ 신뢰성·운영</td><td>수만 GPU의 잦은 고장, 실가동률 저하</td><td>부재에 가까움. 대규모 운영 경험이 하이퍼스케일러 내부에 있음</td></tr>
+          <tr><td>⑥ 소프트웨어 효율</td><td>같은 하드웨어로 만드는 토큰 양이 수 배 차이</td><td>부분. 독자 모델과 서빙 경험은 있으나 표준 추론 스택은 해외 주도</td></tr>
+        </tbody>
+      </table>
+
+      <h3>시간 상수가 맞지 않습니다</h3>
+      <p>이 시스템을 구성하는 요소는 바뀌는 속도가 크게 다릅니다.</p>
+      <table class="tq-table">
+        <thead><tr><th>대상</th><th>바뀌는 주기(자릿수)</th></tr></thead>
+        <tbody>
+          <tr><td>데이터센터 건물</td><td>수십 년</td></tr>
+          <tr><td>전력·냉각 기반설비</td><td>10여 년</td></tr>
+          <tr><td>전력계통 보강과 접속</td><td>수년에서 10년</td></tr>
+          <tr><td>AI 서버 감가상각</td><td>5~6년</td></tr>
+          <tr><td>GPU 세대</td><td>1~2년</td></tr>
+          <tr><td>프론티어 모델 세대</td><td>수개월</td></tr>
+        </tbody>
+      </table>
+      <p class="tq-table-note">설계 실무와 업계 통상치를 자릿수로 비교한 것이며 정확한 값이 아닙니다. 서버 감가상각은 하이퍼스케일러 공시 범위입니다.</p>
+      <p>2년 주기의 자산이 수십 년 쓰는 건물과 전력망의 설계 기준을 정합니다. 랙 한 대의 전력은 2000년대 초 1~2kW 수준에서 20년 사이 약 100배로 올랐다는 것이 업계의 통상적인 설명이고, NVIDIA의 공개 로드맵은 랙당 수백 kW를 거쳐 1MW급으로 오르는 방향을 보여 줍니다. 건물이 완공될 때 이미 다음 세대 GPU가 나옵니다. 그래서 "어떤 세대의 GPU를 가정하고 어떤 건물을 평가하는가"가 예비타당성조사와 중장기 계획에서 던질 질문입니다.</p>
+
+      <h3>전력과 냉각</h3>
+      <p>공랭은 랙 한 대가 수십 kW를 넘으면 열을 빼내지 못합니다. 칩에 냉각수를 직접 대는 방식(D2C), 서버를 절연 유체에 담그는 침지냉각, 유체가 증발하며 열을 가져가는 2상 냉각으로 넘어갑니다. 아직 비어 있는 공학 문제는 유체 관리, 수질, 누수 감지와 격리, 시운전 검증 절차입니다. 서버 세대마다 냉각 요구가 바뀌는데 건물은 오래 쓰므로 배관을 유연하게 설계해야 합니다. 폐열을 지역난방이나 온실에 쓰는 방안이 있으나, 필자가 아는 한 국내에서는 제도가 정리되어 있지 않습니다.</p>
+      <p>전력은 인입, 변압, UPS, 교류 분전, 랙 안 변환의 순서로 오래 써 온 구조입니다. 랙 전력이 오르면 전류가 문제가 됩니다. 단순 계산으로 랙 전력을 600kW라고 가정하면 54V로 공급할 때 전류가 1만 A를 넘고, 800V로 올리면 750A입니다(전력을 전압으로 나눈 값). 그래서 NVIDIA 등이 800V 직류 배전 구조를 공개했고, 중전압에서 직류를 바로 만드는 반도체 변압기(SST)도 거론됩니다. 상용화와 신뢰성 검증, 보호협조와 안전 기준은 아직 정립되지 않았습니다. 수만 GPU가 동시에 계산하고 동시에 멈추는 학습 부하는 전력을 급하게 바꾸어 계통에 영향을 줄 수 있으므로 평가 방법도 필요합니다.</p>
+
+      <h3>메모리 벽, 패키징, 네트워크</h3>
+      <p>연산은 빨라지는데 메모리에서 데이터를 꺼내 오는 속도가 따라오지 못합니다. HBM이 그 답이었고, 다음 벽은 적층, 발열, 수율입니다. 경계가 움직이는 지점은 네 곳입니다.</p>
+      <div class="tq-chain">
+        <div class="tq-chain-item"><span class="tq-chain-num">①</span><div class="tq-chain-content"><h4>HBM4 베이스 다이의 로직화</h4><p>메모리 회사와 파운드리의 경계가 겹칩니다.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">②</span><div class="tq-chain-content"><h4>하이브리드 본딩과 어드밴스드 패키징</h4><p>대만과 미국이 앞서 있고 공급이 병목입니다.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">③</span><div class="tq-chain-content"><h4>CXL 메모리 풀링과 KV 캐시 외부화</h4><p>여러 서버가 메모리를 공유 자원처럼 쓰면 추론 비용을 낮출 수 있습니다.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">④</span><div class="tq-chain-content"><h4>PIM(메모리 안에서 연산)</h4><p>데이터 이동 자체를 줄입니다.</p></div></div>
+      </div>
+      <p>네트워크도 같은 구도입니다. GPU 수십 개를 하나처럼 묶는 스케일업(NVLink와 개방형 UALink)이 있고, 수천에서 수만 노드를 잇는 스케일아웃(InfiniBand와 Ultra Ethernet)이 있습니다. 구리 배선은 거리와 전력에 한계가 있어서 광학 부품을 칩 패키지에 넣는 CPO가 다음 단계로 거론됩니다. 연산보다 데이터 이동이 전력을 더 쓰는 구간이 늘고 있습니다.</p>
+
+      <h3>신뢰성, 운영, 소프트웨어 효율</h3>
+      <p>수만 GPU를 하나처럼 돌리면 고장은 일상이 됩니다. Meta가 Llama 3 논문(2024)에서 공개한 사례를 보면, H100 GPU 1만 6천 개로 54일 동안 학습하는 사이 작업이 466번 중단됐고 그중 419번이 예기치 않은 중단이었습니다. 동기 학습에서는 노드 하나가 멈추면 전체가 서고, 체크포인트에서 복구하는 시간이 가동률을 깎습니다. 같은 GPU 수로도 운영 역량에 따라 만들어 내는 토큰이 몇 배 달라집니다. 이 경험은 지금 하이퍼스케일러 내부에 쌓여 있습니다. 공공 컴퓨팅 시설도 가동을 시작하면 같은 문제를 맞게 됩니다.</p>
+      <p>운영 방식도 달라지고 있습니다. 데이터센터 설계 철학을 세 유형으로 나눌 수 있습니다. 금융형은 장애 0과 검증된 기술을 우선합니다. 클라우드형은 표준화와 확장 효율을 우선합니다. AI 팩토리형은 GPU 가동률과 연산량을 극대화하려고 IT, 전력, 냉각을 하나의 제어 시스템으로 묶고 전력을 동적으로 나눕니다. 마지막 유형에서는 전력과 가용 용량에 맞춰 GPU 작업을 실시간으로 배치하는 제어 소프트웨어와 IT·설비 통합 운영 플랫폼이 R&amp;D 과제입니다.</p>
+      <p>추론 엔진에서도 차이가 큽니다. 연산이 많은 단계(프리필)와 메모리를 많이 쓰는 단계(디코드)를 다른 풀에서 처리하고, KV 캐시를 잘 관리해 동시 사용자를 늘리고, 양자화, 투기적 디코딩, 필요한 전문가만 켜는 MoE를 씁니다. 효율을 높이는 R&amp;D는 사실상 공급 확대입니다. 그래서 새로운 성능 지표는 "토큰/와트"입니다.</p>
+
+      <h3>측정의 공백</h3>
+      <p>PUE(총 전력÷IT 전력)는 설비 효율만 봅니다. GPU가 놀고 있어도 PUE는 좋을 수 있습니다. 필요한 지표는 토큰/줄, 실가동률(MFU), 액체냉각 비중, 물 사용 효율(WUE)입니다. 통계도 비어 있습니다. 업계는 데이터센터를 별도 산업으로 구분하는 분류가 없어서 규모, 고용, 기여도를 파악하기 어렵다고 지적합니다(데이터센터 업계 제도 개선 과제, 2026. 통계 분류 원문은 확인하지 못했습니다). 기관마다 추정치가 달라서 정책 근거로 쓰기도 어렵습니다.</p>
+
+      <div class="tq-highlight">
+        <h3>질문 1에 대한 답</h3>
+        <p>여섯 영역 가운데 한국이 보유한 것은 메모리와 패키징의 일부입니다. 부분 보유가 셋, 부재에 가까운 것이 둘입니다. 비어 있는 곳은 메모리에서 멀지 않습니다. 전력, 냉각, 운영 소프트웨어는 메모리 바로 옆 영역입니다.</p>
+      </div>
+
+      <h2>4. 정책: 국가 R&amp;D 기획이 다룰 여섯 축</h2>
+      <p>정책은 찬반이 아니라 쟁점과 선택지로 정리했습니다.</p>
+      <h3>지금 어디까지 왔는가</h3>
+      <p>정부는 2026년 6월 29일 반도체, 피지컬 AI, AI 데이터센터를 3대 메가프로젝트로 발표했습니다. Korea.net 보도에 따르면 세 프로젝트의 총 규모는 1,558조 원입니다. AI 데이터센터 부문은 국내 기업이 민간 투자로 550조 원을 투자하고, 1단계로 합계 8.4GW 규모의 대규모 클러스터를 지방에 세워 균형발전을 꾀하며, 국산 AI 칩과 소프트웨어를 우선 쓴다는 구상입니다.</p>
+      <p>보도에 따르면 AI 데이터센터 특별법은 2026년 6월에 공포됐고 2027년 3월 시행 예정이며, 하위법령이 논의 중입니다. 인허가 창구를 하나로 모으고 처리 기한을 두는 것이 핵심으로 알려져 있습니다. 서울경제(영문판) 보도로는 국가 AI 컴퓨팅센터가 전남 해남에서 착공됐습니다. 법령 원문은 이번에 확인하지 못했습니다. 큰 틀은 짜였고, 남은 것은 실행의 공학입니다.</p>
+
+      <h3>축 1. 컴퓨팅 접근권</h3>
+      <p>쟁점은 공공 GPU를 몇 장 확보하느냐보다 어떻게 운영하느냐입니다. 선택지는 세 가지입니다. 공공이 직접 보유하면 통제와 주권은 커지지만 세대 교체와 가동률 위험을 집니다. 클라우드 크레딧을 주면 최신 세대를 쓸 수 있지만 특정 사업자에 묶일 수 있습니다. 민간 장기 임차는 그 중간입니다. 배분 기준도 연구와 산업, 학습과 추론, 대형과 소형이 서로 다른 인프라를 요구합니다.</p>
+      <p>기획 관점에서는 회계상 감가 5~6년과 GPU 세대 1~2년의 차이를 사업 설계에 넣어야 합니다. 갱신 계획, 가동률, 토큰/줄을 사업에 내장해 공개하고, 성과 지표를 확보한 GPU 장수에서 생산한 토큰 양으로 바꾸는 방안이 있습니다.</p>
+      <p>소버린 AI도 하나가 아닙니다. 주권의 단위를 모델, 데이터, 인프라, 운영 네 층으로 나눌 수 있고, 층마다 비용과 시간과 효과가 다릅니다. 하이퍼스케일러도 고객 자체 데이터센터 안에 인프라를 설치해 운영하는 방식(AWS AI Factories, 2025년 12월 발표)처럼 중간 형태를 내놓고 있습니다. R&amp;D 관점에서는 모델을 한 번 학습하는 것보다 서빙 스택, 운영 인력, 신뢰성 같은 운영 주권이 더 오래 남는 자산일 수 있습니다.</p>
+
+      <h3>축 2. 에너지와 입지</h3>
+      <p>전력계통영향평가는 대규모 전력 시설이 계통에 주는 영향을 미리 보는 제도입니다. 서울경제(영문판, 2026.8.3) 보도에 따르면 비수도권의 평가 대기 물량이 약 10GW입니다. 업계는 평가에 6~12개월이 걸리고 수행 업체마다 결과가 다르다고 지적합니다. 계통이 포화된 지역을 위한 제도가 비수도권에도 적용되어 분산 정책의 취지와 맞지 않는다는 지적이 있고, 신재생 요건이 계통영향평가, 제로에너지건축물 인증, 에너지사용계획에 겹친다는 지적도 있습니다. 선택지는 평가 기준 표준화, 사전 협의, 결과 상호 인정, 지역별 차등, 외부 신재생 인정입니다. 평가 방법론 자체(계통 모델링, AI 학습 부하의 급변동, 수요를 조절할 수 있는 유연 부하)가 R&amp;D 과제입니다.</p>
+      <p>한국데이터센터연합회의 Korea Datacenter Market 2026에 따르면 추진 단계의 데이터센터 56개소 가운데 수도권이 33개소(약 59%)입니다. 추론형 수요는 사용자 가까이를 원하는데 분산 정책은 지방을 향하므로 긴장이 생깁니다. 업계 정리로는 사업이 멈추는 이유가 수도권에서는 민원, 비수도권에서는 자금 확보입니다. 분산 정책의 효과는 수요의 지리와 금융 조건을 함께 놓고 설계해야 합니다.</p>
+
+      <h3>축 3. 사회적 수용성</h3>
+      <p>뉴스핌(2026.8.6) 보도에 따르면 수도권에서 인허가를 받은 데이터센터 33곳(2024~25년) 중 17곳(51.5%)이 주민 반대 등으로 지연됐습니다. 연합회 자료로는 민원이 없으면 인허가에서 착공까지 약 4.5개월이 걸리고, 민원이 생기면 1년 이상, 약 3배가 걸립니다. 반대 사례는 수도권과 지방, 대형과 소형을 가리지 않고 보도됩니다. 민원은 세 갈래입니다. 전자파 같은 인체 영향, 소음과 물과 열 같은 주변 환경, 상주 인력이 적어 지역경제 기여가 작다는 점입니다.</p>
+      <p>과학기술정책이 맡을 일은 반박이 아니라 측정과 공개와 설계입니다. 과학기술정보통신부와 국립전파연구원이 2025년 9월 발표한 데이터센터 6곳의 전자파 측정에서는 인체보호기준의 약 1% 수준이었습니다. 소음, 열, 물도 같은 방식으로 공개 측정할 수 있습니다. 폐열 회수, 저소음, 저수냉각은 수용성 R&amp;D 그 자체입니다. 인허가에서 착공까지 3배가 걸리면 경제성 분석이 달라지므로, 국가 R&amp;D와 인프라 사업의 정책적 타당성 평가에 수용성 지표를 넣는 방안을 검토할 만합니다.</p>
+
+      <h3>축 4. 반도체 R&amp;D 포트폴리오와 기술지정학</h3>
+      <p>서울경제(영문판) 보도에 따르면 반도체특별법이 2026년 1월 국회를 통과했습니다. 이후의 질문은 지원 여부가 아니라 메모리 셀 다음 어느 계층에 공공 R&amp;D를 둘 것인가입니다. 선택지를 셋으로 나눌 수 있습니다.</p>
+      <div class="tq-chain">
+        <div class="tq-chain-item"><span class="tq-chain-num">선택지 ①</span><div class="tq-chain-content"><h4>메모리 심화</h4><p>HBM 적층, 발열, 수율, 차세대 메모리. 강점 위에 투자하지만 2028년 수급 역전과 중국 업체의 추격에 노출됩니다.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">선택지 ②</span><div class="tq-chain-content"><h4>경계 확장</h4><p>베이스 다이, 본딩, 패키징, CXL, PIM, 광 I/O. 대만과 미국이 먼저 자리 잡은 계층에 들어갑니다.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">선택지 ③</span><div class="tq-chain-content"><h4>시스템 신규 진입</h4><p>800V 직류, 전력전자, 액체냉각, 운영 소프트웨어. 데이터센터 전체를 기술로 채우는 쪽입니다.</p></div></div>
+      </div>
+      <p>여섯 영역의 격차를 재야 우선순위를 정할 수 있으므로, 기술수준평가의 단위를 "반도체"에서 "데이터센터 시스템"으로 넓히는 것이 필자의 제안입니다.</p>
+      <p>수출통제도 정책 변수입니다. 미 상무부는 2024년 12월 첨단 HBM의 대중국 수출 통제를 시행했고, 2025년 9월 BIS 공고로 한국 기업 중국 공장의 포괄 허가(VEU) 지위를 해제하는 조치를 냈습니다. 수요처의 미국 집중, 생산기지의 중국 의존, 통제 준수라는 세 방향의 위험이 겹칩니다. 통제 대상이 아닌 시스템, 운영, 냉각, 전력 계층의 가치도 같은 맥락에서 평가할 수 있습니다.</p>
+
+      <h3>축 5. 기술기준, 표준, 규제과학</h3>
+      <p>세계적으로 공인된 데이터센터 표준은 없고, Uptime Tier, OCP, NVIDIA 참조설계가 사실상 기준 역할을 합니다(필자 정리). 업계는 국내 기준이 공랭과 교류 시대에 맞춰져 있다고 지적합니다. 배터리 설치 위치에 관한 소방 기준, 배터리 백업 시간 산정 방식, UPS 검사 방식, AI 데이터센터의 인정 기준이 업계의 제도 개선 과제로 거론됩니다. 구체적인 수치는 고시 원문을 확인하지 못해 적지 않습니다.</p>
+      <p>액체냉각, 800V 직류, 높은 바닥하중 시대의 설계와 안전 기준을 만드는 연구, 곧 규제과학이 R&amp;D 투자 대상입니다. 기준이 없으면 민간은 해외 기준을 들여오고 국내 공급망은 기회를 잃습니다.</p>
+
+      <h3>축 6. 인력, 지역, 통계</h3>
+      <p>인력은 전력전자, 열유체, 네트워크, 운영 소프트웨어까지 넓혀야 합니다. 양성 단위를 "반도체 인력"에서 "데이터센터 시스템 인력"으로 바꾸자는 것입니다. 지역에서는 업계 보고서가 운영 단계의 직접 고용과 파급이 제한적이라고 지적합니다. 수용성과 분산이 동시에 어려운 이유입니다. 선택지는 지역 거점 클러스터, 지역 인재 채용, 폐열 활용과 공공 기여를 묶은 상생 모델입니다. 통계는 산업분류가 없으면 규모와 고용을 못 재고, 정책 효과도 평가할 수 없습니다. 측정이 없으면 기획도 평가도 없습니다.</p>
+
+      <h3>정책 축과 기술 병목의 대응</h3>
+      <table class="tq-table">
+        <thead><tr><th>정책 축</th><th>대응하는 기술 병목(3장)</th><th>국가 R&amp;D 기획 과제</th></tr></thead>
+        <tbody>
+          <tr><td>컴퓨팅 접근권</td><td>신뢰성·가동률, 추론 효율 소프트웨어</td><td>GPU 장수 대신 토큰/줄과 가동률, 갱신 계획 내장</td></tr>
+          <tr><td>에너지·입지</td><td>전력 아키텍처, 냉각, 시간 상수</td><td>계통 평가 방법론, 유연 부하, 폐열 활용</td></tr>
+          <tr><td>사회적 수용성</td><td>냉각(소음·물·열), 전력</td><td>공개 측정, 저영향 설계, 타당성 평가에 수용성 지표</td></tr>
+          <tr><td>반도체 R&amp;D</td><td>메모리·패키징, 광, 전력전자</td><td>기술수준평가 단위를 데이터센터 시스템으로</td></tr>
+          <tr><td>기술기준·표준</td><td>액체냉각, 800V 직류, 고하중</td><td>규제과학 R&amp;D, 개방형 표준 참여</td></tr>
+          <tr><td>인력·통계</td><td>운영 소프트웨어, 측정</td><td>시스템 인력 양성, 산업분류와 통계 체계</td></tr>
+        </tbody>
+      </table>
+      <div class="tq-highlight">
+        <h3>질문 2에 대한 답</h3>
+        <p>2년 주기의 자산을 30년짜리 틀로 평가하지 않는 설계가 필요합니다. 갱신 계획, 가동률, 수용성을 평가 틀 안에 처음부터 넣는 방식입니다.</p>
+      </div>
+
+      <h2>5. 전망과 추적할 지표</h2>
+      <h3>데이터센터 다음의 수요 축</h3>
+      <p>다음 수요 축은 로봇과 차량처럼 현장에서 실시간으로 추론하는 기계입니다. 클라우드에서 학습하고, 시뮬레이션에서 검증하고, 기계에 실린 엣지 칩에서 실행하는 세 컴퓨터 구조입니다. 개념은 <a href="../physical-ai/index.html" style="color:var(--ai);">Physical AI, 쉽게 이해하기</a>에서 풀어 두었습니다. 데이터센터의 HBM이 1차 파동이라면 엣지 메모리가 2차 파동일 수 있습니다. 본격적인 물량은 2028년 이후로 보며, 메모리 수급 역전의 완충 후보입니다.</p>
+      <p>한국은 메모리 공급자이면서 수요자이기도 합니다. 국제로봇연맹(IFR)의 2026년 11월 12일 발표로 제조업 로봇 밀도는 직원 1만 명당 1,066대로 한국이 세계 1위입니다(2025년 기준, 세계 평균 152대). 필자가 현장에서 보는 한, 피지컬 AI 문의는 로봇 회사보다 제조사의 생산기술과 품질 부서에서 먼저 옵니다. 피지컬 AI를 둘러싼 표준 문제는 <a href="../physical-ai-standards/index.html" style="color:var(--ai);">별도의 글</a>에 정리했습니다.</p>
+
+      <h3>2026~28년의 세 갈래</h3>
+      <p>필자는 2026년부터 2028년까지를 세 갈래로 봅니다. 기본은 증가율이 둔화되며 수준이 유지되는 고원입니다. 상방은 에이전트의 투자 회수가 확인되며 2차 가속이 오는 경우입니다. 하방은 회수가 늦어져 투자가 조정되고 2028년 신규 메모리 공급과 겹치는 경우입니다. 분기점은 2027년 상반기로 보며, 어느 쪽인지는 예단하지 않고 지표로 판별합니다.</p>
+
+      <h3>세 층을 하나로 보는 지표 (제안)</h3>
+      <table class="tq-table">
+        <thead><tr><th>층</th><th>지표</th><th>주기</th><th>무엇을 알려 주는가</th></tr></thead>
+        <tbody>
+          <tr><td>수요</td><td>하이퍼스케일러 4사 수주잔고, 설비투자 가이던스</td><td>분기</td><td>6~12개월 뒤의 투자와 메모리 수출</td></tr>
+          <tr><td>수요</td><td>토큰 소비량, 에이전트 프로젝트 취소율</td><td>월·반기</td><td>추론 수요의 실사용, 옥석 구분</td></tr>
+          <tr><td>기술</td><td>국내 신규 센터의 랙 밀도, 액체냉각 비중</td><td>반기</td><td>AI 세대 수용 능력, 구식화 위험</td></tr>
+          <tr><td>기술</td><td>공공 센터의 가동률(MFU), 토큰/줄</td><td>분기</td><td>GPU 장수가 아닌 생산량, 운영 역량</td></tr>
+          <tr><td>기술</td><td>HBM 고정거래가, 중국 범용 DRAM 점유율</td><td>월·분기</td><td>메모리 사이클의 고점, 2028년 수급 역전</td></tr>
+          <tr><td>정책</td><td>계통평가 처리 기간, 적체 GW, 면제 건수</td><td>분기</td><td>분산 정책의 실효성</td></tr>
+          <tr><td>정책</td><td>수도권 비중, 민원 지연율, 인허가에서 착공까지 기간</td><td>반기</td><td>수용성, 타당성 평가의 변수</td></tr>
+          <tr><td>정책</td><td>수출통제 변경, 중국 공장 라이선스</td><td>수시</td><td>메모리 수출의 지리적 위험</td></tr>
+        </tbody>
+      </table>
+      <p>필자가 확인한 범위에서는 기술과 정책 지표를 체계적으로 집계하는 곳이 없습니다. 이 집계 자체를 국가 R&amp;D 기획·평가 기관이 맡을 수 있다는 것이 질문 3에 대한 필자의 답입니다.</p>
+
+      <h2>결론: 세 층을 한 그림으로</h2>
+      <div class="tq-chain">
+        <div class="tq-chain-item"><span class="tq-chain-num">수요</span><div class="tq-chain-content"><h4>확실합니다</h4><p>서명된 계약이 공급을 앞서고, 에이전트는 퇴근하지 않습니다.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">병목</span><div class="tq-chain-content"><h4>칩이 아니라 시스템에 있습니다</h4><p>한국은 여섯 영역 중 메모리 하나를 보유하고, 나머지는 메모리 바로 옆에 공백이 있습니다.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">시간</span><div class="tq-chain-content"><h4>서로 맞지 않습니다</h4><p>건물은 수십 년, 전력망은 수년에서 10년, GPU는 1~2년입니다. 갱신, 가동률, 수용성을 설계 안에 넣어야 합니다.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">선택</span><div class="tq-chain-content"><h4>메모리 공급국에 머물 것인가, 데이터센터 기술과 운영을 갖출 것인가</h4><p>정부 전략의 규모는 정해졌습니다. 그 안을 국산 기술, 운영, 기준, 인력으로 무엇을 채울지가 과학기술정책의 몫입니다.</p></div></div>
+      </div>
+
+      <div class="tq-sources">
+        <strong>출처</strong>
+        <p style="margin:.6rem 0 0;">
+        Amazon, 2026년 2분기 실적발표(2026.7.30), AWS 수주잔고 ·
+        Financial Times 등 언론의 하이퍼스케일러 설비투자 가이던스 집계(2026.8) ·
+        Counterpoint Research, HBM 시장 점유율(2026년 1분기) ·
+        산업통상자원부 2026년 7월 수출입동향, 한국은행 수출물가지수(2026.7) ·
+        TrendForce, 각사 공개 로드맵(HBM4, CXL, PIM), UEC·UALink·OCP 공개 문서, NVIDIA 공개 로드맵과 800V 직류 아키텍처 자료 ·
+        Meta, "The Llama 3 Herd of Models," arXiv:2407.21783 (2024), https://arxiv.org/abs/2407.21783 ·
+        Korea.net, "Mega-project plan envisions Korea as 'super-gap' industrial power," 2026.6.30, https://www.korea.net/NewsFocus/policies/view?articleId=295054 ·
+        서울경제(영문판), 비수도권 계통영향평가와 국가 AI 컴퓨팅센터 보도(2026.8.3), 반도체특별법 통과 보도(2026.1.29) ·
+        AI 데이터센터 특별법 관련 보도 종합(2026.6~8) ·
+        한국데이터센터연합회, Korea Datacenter Market 2026 ·
+        뉴스핌, 수도권 데이터센터 인허가 지연 보도(2026.8.6) ·
+        과학기술정보통신부·국립전파연구원, 데이터센터 전자파 측정 결과(2025.9) ·
+        미 상무부 산업안보국(BIS) 공고(2024.12, 2025.9.2) ·
+        Amazon, AWS AI Factories 발표(re:Invent 2025, 2025.12, aboutamazon.com) ·
+        국제로봇연맹(IFR), "Robot Density Highest in South Korea, Singapore and Germany"(2026.11.12) ·
+        데이터센터 업계 제도 개선 과제(2026).</p>
+        <p style="margin:.6rem 0 0;">원문을 다시 열어 확인하지 못해 보도나 보고서 인용으로 표기한 항목은 AI 데이터센터 특별법의 공포·시행 시기, 수도권 인허가 지연 건수와 착공까지의 기간, 추진 단계 데이터센터의 수도권 비중, 전자파 측정 결과, 미국 BIS 조치, Llama 3 중단 횟수, 7월 수출 증가율과 수출물가, HBM 점유율입니다. 시장 수치는 2026년 8월, 정책 수치는 2026년 11월 기준입니다. 본 글은 필자 개인 의견이며 소속 회사의 공식 입장과 무관합니다.</p>
+      </div>
+
+      <div class="tq-tags">
+        <span class="tq-tag">AI 데이터센터</span>
+        <span class="tq-tag">국가 R&D 기획</span>
+        <span class="tq-tag">HBM</span>
+        <span class="tq-tag">액체냉각</span>
+        <span class="tq-tag">800V 직류</span>
+        <span class="tq-tag">전력계통</span>
+        <span class="tq-tag">사회적 수용성</span>
+        <span class="tq-tag">과학기술정책</span>
+        <span class="tq-tag">KISTEP 세미나</span>
+      </div>
+
+      <div style="margin:2.5rem 0 1rem;padding:2rem;background:linear-gradient(135deg,var(--ai-bg),var(--strategy-bg));border:1px solid var(--ai-border);border-radius:12px;text-align:center;">
+        <h3 style="font-size:1.05rem;margin:0 0 .6rem;color:var(--text);">이 주제로 강연·기고·자문이 필요하시다면</h3>
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:0 0 1.2rem;">중앙은행·금융기관·기업 임원 대상 세미나, 산업 보고서 기고, 기술 전략 자문을 진행합니다.</p>
+        <a href="mailto:jihwan.woo@gmail.com" onclick="gtag('event','contact_click',{link_location:'insight_cta_kr',page_path:location.pathname})" style="display:inline-block;color:#fff;background:var(--ai);text-decoration:none;font-size:.92rem;font-weight:600;border-radius:8px;padding:.7rem 1.6rem;">연락하기</a>
+      </div>
+
+      <div style="margin:3rem 0 1rem;padding:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;">
+        <h3 style="font-size:.95rem;margin:0 0 .8rem;color:var(--text);">관련 글</h3>
+        <a href="../ai-infra-demand/index.html" style="display:block;color:var(--ai);text-decoration:none;font-size:.88rem;padding:.3rem 0;">AI 인프라 수요는 어디로 가는가: 기업 AI 투자, 버블인가 구조 전환인가</a>
+        <a href="../physical-ai/index.html" style="display:block;color:var(--ai);text-decoration:none;font-size:.88rem;padding:.3rem 0;">Physical AI, 쉽게 이해하기: AI가 현실 세계로 나오다</a>
+        <a href="../physical-ai-standards/index.html" style="display:block;color:var(--ai);text-decoration:none;font-size:.88rem;padding:.3rem 0;">피지컬 AI 적용 사례로 보는 표준의 필요성</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>© 2026 Jihwan Woo</p>
+  </footer>
+</body>
+</html>

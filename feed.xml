@@ -7,6 +7,20 @@
   <language>ko</language>
   <atom:link href="https://jihwanw.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>피지컬 AI 적용 사례로 보는 표준의 필요성</title>
+    <link>https://jihwanw.github.io/insights/physical-ai-standards/</link>
+    <guid>https://jihwanw.github.io/insights/physical-ai-standards/</guid>
+    <pubDate>Tue, 08 Dec 2026 15:00:00 +0900</pubDate>
+    <description>산업 인공지능 표준화 포럼 총회 기술 세미나 발표 내용 재구성. 물류, 제조, 모빌리티 사례에서 본 네 가지 전환, 표준 지도, 국내 기업의 표준화 참여.</description>
+  </item>
+  <item>
+    <title>AI 데이터센터의 경제학, 공학, 그리고 정책: 국가 R&amp;D 기획의 과제</title>
+    <link>https://jihwanw.github.io/insights/ai-datacenter-economics-engineering-policy/</link>
+    <guid>https://jihwanw.github.io/insights/ai-datacenter-economics-engineering-policy/</guid>
+    <pubDate>Tue, 08 Dec 2026 15:00:00 +0900</pubDate>
+    <description>KISTEP 기술세미나 발표 내용 재구성. AI 인프라 수요, 메모리와 한국의 위치, 데이터센터의 여섯 공학 병목, 정책 쟁점과 선택지.</description>
+  </item>
+  <item>
     <title>AI 인프라 수요는 어디로 가는가 — 기업 AI 투자, 버블인가 구조 전환인가</title>
     <link>https://jihwanw.github.io/insights/ai-infra-demand/</link>
     <guid>https://jihwanw.github.io/insights/ai-infra-demand/</guid>
