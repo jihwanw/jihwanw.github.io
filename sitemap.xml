@@ -215,4 +215,20 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://jihwanw.github.io/patents/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/patents/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/patents/" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jihwanw.github.io/en/patents/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/patents/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/patents/" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
