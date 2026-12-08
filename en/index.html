@@ -11,10 +11,10 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jihwan Woo — AI · Technology Strategy · Finance</title>
-  <meta name="description" content="AI strategist at AWS with 18+ years across Samsung, finance, and AI research. 36+ papers, 30+ patents, 9 books. Advisory, speaking, and writing on AI strategy, technology, and finance.">
-  <meta property="og:title" content="Jihwan Woo — AI · Technology Strategy · Finance">
-  <meta property="og:description" content="Designing strategies that turn AI technology into business value. Senior Specialist Partner SA - AI/ML at Amazon Web Services.">
+  <title>Jihwan Woo (우지환) — AI Strategy · Technology Management · Finance Speaker</title>
+  <meta name="description" content="Jihwan Woo (우지환), speaker and writer on AI strategy, technology management and finance. 18+ years across Samsung Electronics, Shinhan Bank and CJ OliveNetworks. 11 books, 25 papers, 10 patents. Speaking, writing and advisory on AI.">
+  <meta property="og:title" content="Jihwan Woo (우지환) — AI Strategy · Technology Management · Finance Speaker">
+  <meta property="og:description" content="Jihwan Woo (우지환), speaker and writer on AI strategy, technology management and finance. 18+ years across Samsung Electronics, Shinhan Bank and CJ OliveNetworks. 11 books, 25 papers, 10 patents. Speaking, writing and advisory on AI.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://jihwanw.github.io/assets/images/og-default.png">
   <meta name="twitter:card" content="summary">
@@ -99,8 +99,8 @@
         <div class="profile-photo">
           <img loading="lazy" src="../assets/images/profile/photo_jhwoo-400.webp" alt="Jihwan Woo" />
         </div>
-        <h1>Jihwan Woo</h1>
-        <p class="hero-tagline">Designing strategies that turn AI technology into business value</p>
+        <h1>Jihwan Woo — Speaker on AI strategy, technology management and finance</h1>
+        <p class="hero-tagline">Explains what AI means for industry and policy with field cases. Has spoken at the Bank of Korea, KISTEP and the Industrial AI Standardization Forum.</p>
         <p class="affiliation">Ph.D · MBA · Author · AI R&amp;D Leader · KAIST · Korea Univ. Adjunct Professor · AI Technical Advisor · AI Project Evaluator</p>
         <p class="tagline-pillars">
           <span class="pillar-tag pillar-ai">AI Research &amp; Engineering</span>
@@ -109,6 +109,11 @@
           <span class="pillar-divider">×</span>
           <span class="pillar-tag pillar-finance">AI-driven Finance</span>
         </p>
+        <div class="hero-cta">
+          <a href="mailto:jihwan.woo@gmail.com?subject=%5BSpeaking%20inquiry%5D%20" class="btn" onclick="gtag('event','contact_click',{link_location:'hero_en'})">Speaking &amp; writing inquiries</a>
+          <a href="#talks" class="btn btn-outline">See talks</a>
+        </div>
+        <p class="hero-email"><span class="email-addr">jihwan.woo@gmail.com</span><button type="button" class="copy-btn" data-copy="jihwan.woo@gmail.com" data-link-location="hero_copy_en" data-label-done="Copied" data-label-fail="Select the address and copy it" aria-label="Copy email address">Copy address</button></p>
         <div class="hero-links">
           <a href="../assets/docs/Resume-JihwanWoo.pdf" class="btn" onclick="gtag('event','file_download',{file_name:'Resume-JihwanWoo.pdf',file_extension:'pdf',link_location:'main_en'})">Download CV</a>
           <a href="https://scholar.google.com/citations?user=_fhJkvYAAAAJ&hl=ko" class="btn btn-outline">Google Scholar</a>
@@ -1120,6 +1125,7 @@
         <a class="contact-btn" href="mailto:jihwan.woo@gmail.com?subject=%5BSpeaking%20inquiry%5D%20" onclick="gtag('event','contact_click',{link_location:'speaking_en'})">Speaking inquiry</a>
         <a class="contact-btn" href="mailto:jihwan.woo@gmail.com?subject=%5BWriting%20inquiry%5D%20" onclick="gtag('event','contact_click',{link_location:'writing_en'})">Writing inquiry</a>
       </div>
+      <p class="contact-address">Email address: <span class="email-addr">jihwan.woo@gmail.com</span><button type="button" class="copy-btn" data-copy="jihwan.woo@gmail.com" data-link-location="contact_copy_en" data-label-done="Copied" data-label-fail="Select the address and copy it" aria-label="Copy email address">Copy address</button></p>
       <div class="contact-links">
         <a href="https://www.linkedin.com/in/jihwan-woo-87746028/" aria-label="LinkedIn">LinkedIn</a>
         <a href="https://scholar.google.com/citations?user=_fhJkvYAAAAJ&hl=ko" aria-label="Google Scholar">Google Scholar</a>
@@ -1131,6 +1137,33 @@
   <footer>
     <p>&copy; 2026 Jihwan Woo</p>
   </footer>
+  <script>
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.copy-btn') : null;
+      if (!b) return;
+      var text = b.getAttribute('data-copy');
+      var original = b.getAttribute('data-label-orig') || b.textContent;
+      b.setAttribute('data-label-orig', original);
+      var finish = function (ok) {
+        b.textContent = ok ? b.getAttribute('data-label-done') : b.getAttribute('data-label-fail');
+        setTimeout(function () { b.textContent = original; }, 2000);
+      };
+      if (typeof gtag === 'function') {
+        gtag('event', 'contact_click', { link_location: b.getAttribute('data-link-location') });
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { finish(true); }, function () { finish(false); });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'absolute'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+        document.body.removeChild(ta);
+        finish(ok);
+      }
+    });
+  </script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       var targets = document.querySelectorAll(

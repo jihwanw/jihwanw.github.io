@@ -11,10 +11,10 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jihwan Woo — AI · Technology Strategy · Finance</title>
-  <meta name="description" content="Jihwan Woo — AI Research & Engineering, Technology Strategy, AI-driven Finance. Senior Specialist Partner SA at AWS. KAIST, Korea University Ph.D., CMU Robotics Institute.">
-  <meta property="og:title" content="Jihwan Woo — AI · Technology Strategy · Finance">
-  <meta property="og:description" content="AI 기술을 비즈니스 가치로 전환하는 전략을 설계합니다. Senior Specialist Partner SA - AI/ML at Amazon Web Services.">
+  <title>우지환 (Jihwan Woo) — AI 전략 · 기술경영 · 금융 강연·기고</title>
+  <meta name="description" content="우지환(Jihwan Woo). 삼성전자·신한은행·CJ올리브네트웍스를 거친 경력 18년의 AI 전문가. 저서 11권·논문 25편·특허 10건. AI 전략·기술경영·금융 강연, 기고, 자문.">
+  <meta property="og:title" content="우지환 (Jihwan Woo) — AI 전략 · 기술경영 · 금융 강연·기고">
+  <meta property="og:description" content="우지환(Jihwan Woo). 삼성전자·신한은행·CJ올리브네트웍스를 거친 경력 18년의 AI 전문가. 저서 11권·논문 25편·특허 10건. AI 전략·기술경영·금융 강연, 기고, 자문.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://jihwanw.github.io/assets/images/og-default.png">
   <meta name="twitter:card" content="summary">
@@ -99,8 +99,8 @@
         <div class="profile-photo">
           <img loading="lazy" src="assets/images/profile/photo_jhwoo-400.webp" alt="Jihwan Woo" />
         </div>
-        <h1>Jihwan Woo</h1>
-        <p class="hero-tagline">AI 기술을 비즈니스 가치로 전환하는 전략을 설계합니다</p>
+        <h1>우지환 — AI 전략 · 기술경영 · 금융 강연자</h1>
+        <p class="hero-tagline">AI가 산업과 정책에 미치는 영향을 현장 사례로 설명합니다. 한국은행, KISTEP, 산업 인공지능 표준화 포럼 등에서 강연했습니다.</p>
         <p class="affiliation">Ph.D · MBA · 작가 · AI R&amp;D 리더 · KAIST · 고려대 겸임교수 · AI 기술 자문위원 · AI 과제 평가위원 · 기술거래사 · 기업기술가치평가사</p>
         <p class="tagline-pillars">
           <span class="pillar-tag pillar-ai">AI Research &amp; Engineering</span>
@@ -109,6 +109,11 @@
           <span class="pillar-divider">×</span>
           <span class="pillar-tag pillar-finance">AI-driven Finance</span>
         </p>
+        <div class="hero-cta">
+          <a href="mailto:jihwan.woo@gmail.com?subject=%5B%EA%B0%95%EC%97%B0%C2%B7%EA%B8%B0%EA%B3%A0%20%EB%AC%B8%EC%9D%98%5D%20" class="btn" onclick="gtag('event','contact_click',{link_location:'hero_kr'})">강연·기고 문의</a>
+          <a href="#talks" class="btn btn-outline">강연 실적 보기</a>
+        </div>
+        <p class="hero-email"><span class="email-addr">jihwan.woo@gmail.com</span><button type="button" class="copy-btn" data-copy="jihwan.woo@gmail.com" data-link-location="hero_copy_kr" data-label-done="복사됨" data-label-fail="주소를 선택해 복사하세요" aria-label="이메일 주소 복사">주소 복사</button></p>
         <div class="hero-links">
           <a href="assets/docs/Resume-JihwanWoo.pdf" class="btn" onclick="gtag('event','file_download',{file_name:'Resume-JihwanWoo.pdf',file_extension:'pdf',link_location:'main_kr'})">CV 다운로드</a>
           <a href="https://scholar.google.com/citations?user=_fhJkvYAAAAJ&hl=ko" class="btn btn-outline">Google Scholar</a>
@@ -1211,6 +1216,7 @@
         <a class="contact-btn" href="mailto:jihwan.woo@gmail.com?subject=%5B%EA%B0%95%EC%97%B0%20%EB%AC%B8%EC%9D%98%5D%20" onclick="gtag('event','contact_click',{link_location:'speaking_kr'})">강연 문의</a>
         <a class="contact-btn" href="mailto:jihwan.woo@gmail.com?subject=%5B%EA%B8%B0%EA%B3%A0%20%EB%AC%B8%EC%9D%98%5D%20" onclick="gtag('event','contact_click',{link_location:'writing_kr'})">기고 문의</a>
       </div>
+      <p class="contact-address">이메일 주소: <span class="email-addr">jihwan.woo@gmail.com</span><button type="button" class="copy-btn" data-copy="jihwan.woo@gmail.com" data-link-location="contact_copy_kr" data-label-done="복사됨" data-label-fail="주소를 선택해 복사하세요" aria-label="이메일 주소 복사">주소 복사</button></p>
       <div class="contact-links">
         <a href="https://www.linkedin.com/in/jihwan-woo-87746028/" aria-label="LinkedIn">LinkedIn</a>
         <a href="https://scholar.google.com/citations?user=_fhJkvYAAAAJ&hl=ko" aria-label="Google Scholar">Google Scholar</a>
@@ -1222,6 +1228,33 @@
   <footer>
     <p>&copy; 2026 Jihwan Woo</p>
   </footer>
+  <script>
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.copy-btn') : null;
+      if (!b) return;
+      var text = b.getAttribute('data-copy');
+      var original = b.getAttribute('data-label-orig') || b.textContent;
+      b.setAttribute('data-label-orig', original);
+      var finish = function (ok) {
+        b.textContent = ok ? b.getAttribute('data-label-done') : b.getAttribute('data-label-fail');
+        setTimeout(function () { b.textContent = original; }, 2000);
+      };
+      if (typeof gtag === 'function') {
+        gtag('event', 'contact_click', { link_location: b.getAttribute('data-link-location') });
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { finish(true); }, function () { finish(false); });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'absolute'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+        document.body.removeChild(ta);
+        finish(ok);
+      }
+    });
+  </script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       var targets = document.querySelectorAll(

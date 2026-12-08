@@ -461,3 +461,11 @@ footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.78
 .contact-btn:hover, .contact-btn:focus { background: var(--ai-bg); }
 .contact-btn-main { background: var(--ai); color: #fff; border-color: var(--ai); }
 .contact-btn-main:hover, .contact-btn-main:focus { opacity: 0.85; background: var(--ai); color: #fff; }
+
+/* Contact: visible address + copy button */
+.hero-cta { display: flex; gap: 0.7rem; justify-content: center; flex-wrap: wrap; margin-bottom: 0.7rem; }
+.hero-email { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
+.contact-address { color: var(--muted); font-size: 0.92rem; margin: 0 0 1rem; }
+.email-addr { color: var(--text); user-select: all; word-break: break-all; }
+.copy-btn { font: inherit; font-size: 0.8rem; margin-left: 0.6rem; padding: 0.2rem 0.7rem; border: 1px solid var(--ai-border); border-radius: 6px; background: transparent; color: var(--ai); cursor: pointer; }
+.copy-btn:hover, .copy-btn:focus { background: var(--ai-bg); }
