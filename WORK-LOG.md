@@ -341,3 +341,9 @@
 - 모든 파생 수치는 스크립트로 계산(입력 51개를 원문과 재대조, 불일치 0). 시나리오 가정(이용 패턴 비율, 1,024 GPU, 월 730시간, 1 PB)은 본문에 필자 가정으로 표기. 확인하지 못한 항목 9개를 마지막 절에 기재.
 - 외부 의뢰 문서(전문가 네트워크 요청서) 내용은 게재하지 않음. 푸터에 개인 견해 문구 유지.
 - 등록: KR/EN 메인 Latest Insights 카드, insights/index.html, sitemap.xml(2건), feed.xml.
+
+## Research: TiS 논문 연구 소개 페이지 (2026-12-11)
+- 새 페이지 KR/EN: research/beyond-additionality/, en/research/beyond-additionality/ (Woo 2027, Technology in Society 90, 103561). 연구 질문, 데이터·방법, 결과, 학술·기업·정책 시사점, 한계, 원문(ScienceDirect·DOI)·재현 코드(GitHub, Zenodo 10.5281/zenodo.25093589) 링크, paper_click GA 이벤트.
+- 수치는 재현 저장소 결과 JSON에서 읽고 출판본 PDF 본문과 자동 대조. 부트스트랩 95% 구간은 출판본(+0.013)과 결과 파일(0.012496) 반올림이 달라 싣지 않음.
+- 메인 Publications의 TiS 항목(KR/EN)에 "연구 소개" 링크, sitemap.xml에 2건 추가.
+- 재현 저장소 공개(EC2): 승인 원고(AAM) 커밋 3eca1f1은 Elsevier 저널별 엠바고(TiS 24개월) 때문에 이력에서 제외(강제 push, 사용자 승인), v1.0 태그·릴리스, Zenodo DOI 발급.
