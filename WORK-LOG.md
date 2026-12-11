@@ -335,3 +335,9 @@
   - SEO 겨냥: "AI 버블", "AI 인프라 투자", "HBM 수요", "반도체 수출 전망"
 - DT Quarterly 5호(2023) 항목에 실제 기고 제목 반영: "AI가 제공하는 창조의 영감과 단조로운 노동의 탈출"
   - KR Publications 목록 + KR/EN Latest Insights 카드 제목·요약 수정 (기존 요약이 실제 내용과 상이했음 — PDF 원문 확인 후 미디어·예술 산업 DX 사례로 교정)
+
+## Insights: NeoCloud 엔터프라이즈 데이터 스토리지 보고서 (2026-12-11)
+- 새 글 KR/EN: insights/neocloud-data-storage/, en/insights/neocloud-data-storage/. 공개 1차 자료만 사용(사업자 가격표·문서, SEC 10-Q/10-K, 분석기관 보도자료, AWS Price List API), 출처 25건을 URL·열람 범위와 함께 본문 표로 공개.
+- 모든 파생 수치는 스크립트로 계산(입력 51개를 원문과 재대조, 불일치 0). 시나리오 가정(이용 패턴 비율, 1,024 GPU, 월 730시간, 1 PB)은 본문에 필자 가정으로 표기. 확인하지 못한 항목 9개를 마지막 절에 기재.
+- 외부 의뢰 문서(전문가 네트워크 요청서) 내용은 게재하지 않음. 푸터에 개인 견해 문구 유지.
+- 등록: KR/EN 메인 Latest Insights 카드, insights/index.html, sitemap.xml(2건), feed.xml.

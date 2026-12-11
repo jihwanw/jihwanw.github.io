@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XW0TCQDB5V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XW0TCQDB5V');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeoCloud Enterprise Data Storage: Market Structure, Cost Model and Buyer&#x27;s Decision Framework | Jihwan Woo</title>
+  <meta name="description" content="An evidence-based analysis of storage on NeoClouds (CoreWeave, Nebius and others): architecture, a 1 PB cost model, the egress break-even, GPU-time conversion and contract risks, built from public primary sources.">
+  <meta property="og:title" content="NeoCloud Enterprise Data Storage: Market Structure, Cost Model and Buyer&#x27;s Decision Framework">
+  <meta property="og:description" content="Prices, egress, durability and performance claims for NeoCloud storage, tied to primary sources and transparent calculations.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://jihwanw.github.io/assets/images/og-default.png">
+  <link rel="canonical" href="https://jihwanw.github.io/en/insights/neocloud-data-storage/">
+  <link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/insights/neocloud-data-storage/">
+  <link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/insights/neocloud-data-storage/">
+  <link rel="alternate" hreflang="x-default" href="https://jihwanw.github.io/insights/neocloud-data-storage/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%236c63ff'/><text x='50' y='68' font-size='52' font-weight='700' fill='white' text-anchor='middle' font-family='system-ui'>JW</text></svg>">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "NeoCloud Enterprise Data Storage: Market Structure, Cost Model and Buyer's Decision Framework",
+    "description": "Prices, egress, durability and performance claims for NeoCloud storage, tied to primary sources and transparent calculations.",
+    "author": {"@type": "Person", "name": "Jihwan Woo", "url": "https://jihwanw.github.io/"},
+    "datePublished": "2026-12-11",
+    "inLanguage": "en",
+    "image": "https://jihwanw.github.io/assets/images/og-default.png",
+    "mainEntityOfPage": "https://jihwanw.github.io/en/insights/neocloud-data-storage/"
+  }
+  </script>
+  <style>
+    html { scroll-padding-top: 4rem; }
+    .tq-hero { min-height: 60vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6rem 1.5rem 3rem; position: relative; }
+    .tq-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, rgba(108,99,255,0.10) 0%, transparent 70%); pointer-events: none; }
+    .tq-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--ai); border: 1px solid var(--ai-border); background: var(--ai-bg); padding: 0.3rem 1rem; border-radius: 20px; margin-bottom: 1.2rem; }
+    .tq-hero h1 { font-size: 2.2rem; letter-spacing: -0.03em; margin-bottom: 0.6rem; line-height: 1.3; }
+    .tq-hero h1 span { color: var(--ai); }
+    .tq-subtitle { color: var(--muted); font-size: 1.05rem; max-width: 640px; margin: 0 auto 1rem; line-height: 1.7; }
+    .tq-meta { color: var(--muted); font-size: 0.82rem; opacity: 0.6; }
+    .tq-article { max-width: 760px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+    .tq-article h2 { font-size: 1.35rem; margin: 3rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--ai-border); color: var(--text); }
+    .tq-article h3 { font-size: 1.1rem; margin: 2rem 0 0.8rem; color: var(--text); }
+    .tq-article p { color: var(--muted); font-size: 0.94rem; line-height: 1.9; margin-bottom: 1.2rem; }
+    .tq-article em { color: var(--text); font-style: normal; font-weight: 600; }
+    .tq-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0; }
+    .tq-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; text-align: center; transition: border-color 0.3s, transform 0.2s; }
+    .tq-stat:hover { transform: translateY(-2px); border-color: var(--ai-border); }
+    .tq-stat-number { font-size: 1.8rem; font-weight: 800; color: var(--ai); display: block; }
+    .tq-stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; display: block; }
+    .tq-highlight { background: linear-gradient(135deg, var(--ai-bg), var(--strategy-bg)); border: 1px solid var(--border); border-radius: 12px; padding: 1.8rem; margin: 2rem 0; }
+    .tq-highlight h3 { font-size: 1.05rem; margin: 0 0 0.8rem; color: var(--text); }
+    .tq-highlight p { color: var(--muted); font-size: 0.92rem; line-height: 1.8; margin-bottom: 0.8rem; }
+    .tq-highlight p:last-child { margin-bottom: 0; }
+    .tq-chain { display: flex; flex-direction: column; gap: 0.8rem; margin: 1.5rem 0; }
+    .tq-chain-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem 1.5rem; display: flex; gap: 1rem; align-items: flex-start; transition: border-color 0.3s; }
+    .tq-chain-item:hover { border-color: var(--ai-border); }
+    .tq-chain-num { font-size: 0.75rem; font-weight: 700; color: var(--ai); background: var(--ai-bg); border: 1px solid var(--ai-border); border-radius: 6px; padding: 0.3rem 0.6rem; flex-shrink: 0; margin-top: 0.1rem; white-space: nowrap; }
+    .tq-chain-content h4 { font-size: 0.95rem; margin-bottom: 0.3rem; color: var(--text); }
+    .tq-chain-content p { color: var(--muted); font-size: 0.85rem; line-height: 1.7; margin: 0; }
+    .tq-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.83rem; }
+    .tq-table th { text-align: left; padding: 0.7rem 0.7rem; border-bottom: 2px solid var(--ai-border); color: var(--text); font-size: 0.78rem; }
+    .tq-table td { padding: 0.7rem 0.7rem; border-bottom: 1px solid var(--border); color: var(--muted); line-height: 1.6; vertical-align: top; }
+    .tq-table td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
+    .tq-table-note { font-size: 0.75rem; color: var(--muted); opacity: 0.7; line-height: 1.6; margin-top: -0.8rem; margin-bottom: 1.5rem; }
+    .tq-sources { font-size: 0.78rem; color: var(--muted); opacity: 0.75; line-height: 1.8; margin: 2rem 0; padding: 1.2rem 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+    .tq-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 2rem 0 1rem; }
+    .tq-tag { font-size: 0.72rem; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 0.25rem 0.8rem; }
+    .back-home { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--ai); text-decoration: none; font-size: 0.88rem; margin-bottom: 2rem; transition: opacity 0.2s; }
+    .back-home:hover { opacity: 0.7; }
+    @media (max-width: 600px) {
+      .tq-hero h1 { font-size: 1.6rem; }
+      .tq-stats { grid-template-columns: 1fr; }
+      .tq-table { font-size: 0.72rem; }
+      .tq-table th, .tq-table td { padding: 0.5rem 0.35rem; }
+    }
+  
+    .ref { font-size: 0.72rem; vertical-align: super; text-decoration: none; color: var(--ai); margin-left: 1px; }
+    .src-pub { font-size: 0.72rem; opacity: 0.8; word-break: break-all; }
+    .refs td { font-size: 0.78rem; }
+    .refs td:first-child { white-space: nowrap; }
+    .refs a { color: var(--ai); }
+    .tq-table.wide { font-size: 0.78rem; }
+    .tq-note-box { border-left: 3px solid var(--ai-border); padding: 0.4rem 1rem; margin: 1.2rem 0; color: var(--muted); font-size: 0.85rem; line-height: 1.8; }
+    .tq-article ul { color: var(--muted); font-size: 0.92rem; line-height: 1.85; margin: 0 0 1.2rem 1.2rem; }
+    .tq-article li { margin-bottom: 0.4rem; }
+    @media (max-width: 600px) { .tq-table.wide, .refs { display: block; overflow-x: auto; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="../../../index.html" class="nav-link">Home</a>
+      <a href="../../../index.html#insights" class="nav-link">Insights</a>
+      <span class="nav-divider"></span>
+      <a href="../../../insights/neocloud-data-storage/index.html" class="nav-link nav-lang">KR</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="tq-hero">
+      <div>
+        <span class="tq-badge">Industry Report · AI Infrastructure</span>
+        <h1><span>NeoCloud Enterprise Data Storage</span><br>— Market Structure, Cost Model and a Buyer's Decision Framework</h1>
+        <p class="tq-subtitle">I read the public price lists, documentation and filings of CoreWeave and Nebius directly, and calculated the cost of 1 PB, the egress break-even, the GPU-time value of performance and the risks to check before signing. Every figure carries a source number.</p>
+        <p class="tq-meta">Jihwan Woo · December 2026</p>
+      </div>
+    </section>
+
+    <article class="tq-article">
+      <a href="../../../index.html#insights" class="back-home">← Back to Home</a>
+
+      <h2>Executive summary</h2>
+      <p>This report sets out the evidence a technology or procurement lead needs to judge storage architecture, cost and contract risk when placing enterprise data on a NeoCloud (a GPU-centred, AI-specialised cloud). Every figure was taken from public primary sources checked on 11 December 2026, and every derived figure is the author's calculation with stated assumptions. What could not be verified is listed in the last section.</p>
+      <div class="tq-stats">
+        <div class="tq-stat"><span class="tq-stat-number">4.7x</span><span class="tq-stat-label">Spread between the highest and lowest 2030 NeoCloud forecasts ($53.4B to $250B) <a class="ref" href="#ref-1">[1]</a><a class="ref" href="#ref-2">[2]</a><a class="ref" href="#ref-3">[3]</a></span></div>
+        <div class="tq-stat"><span class="tq-stat-number">54%</span><span class="tq-stat-label">Share of CoreWeave Q3 2026 revenue from customers A and B combined <a class="ref" href="#ref-5">[5]</a></span></div>
+        <div class="tq-stat"><span class="tq-stat-number">1.01x</span><span class="tq-stat-label">Value of 1 percentage point of uptime on 1,024 GPUs, divided by the monthly cost of 1 PB of Hot storage (CoreWeave list prices) <a class="ref" href="#ref-7">[7]</a></span></div>
+      </div>
+      <ul>
+        <li><em>Market size should be quoted as a range.</em> 2030 forecasts run from $53.4B (20% of Gartner's $267B AI cloud market) to above $250B (ABI Research), a 4.7x spread. I could not read the bodies of these reports, so I cannot confirm that the three market definitions match. <a class="ref" href="#ref-1">[1]</a><a class="ref" href="#ref-2">[2]</a><a class="ref" href="#ref-3">[3]</a></li>
+        <li><em>Suppliers are growing fast on a thin financial base.</em> CoreWeave's Q3 2026 revenue was $3.661B, up 168% year on year, with a $132.5B backlog. In the same quarter its operating margin was 5.7%, net interest expense was 23.1% of revenue, and debt principal was $47.5B. <a class="ref" href="#ref-4">[4]</a><a class="ref" href="#ref-5">[5]</a></li>
+        <li><em>Egress and tiering, not the per-GB list price, decide total cost.</em> For 1 PB, once monthly egress exceeds 4.6% of stored capacity, AWS S3 Standard costs more in total than CoreWeave AI Object Storage (balanced usage pattern, request fees excluded, author's calculation). If egress is smaller, or compute sits in the same cloud as the data, the conclusion can change. <a class="ref" href="#ref-7">[7]</a><a class="ref" href="#ref-17">[17]</a><a class="ref" href="#ref-18">[18]</a></li>
+        <li><em>Evaluate a performance premium in GPU time.</em> The premium for Nebius Enhanced Throughput on 100 TB is $9,530 a month, which breaks even if it recovers 0.24 percentage points of uptime on a 1,024-GPU H200 cluster (author's calculation). <a class="ref" href="#ref-13">[13]</a><a class="ref" href="#ref-15">[15]</a></li>
+        <li><em>Check the scope of durability in writing.</em> CoreWeave's documentation calls its 99.999999999% durability a design target, not a service commitment. A bucket is protected within the chosen availability zone (AZ) only, with no automatic replication or backup to another AZ or off site. <a class="ref" href="#ref-8">[8]</a></li>
+        <li><em>Vendor performance figures are conditional.</em> CoreWeave's own benchmark figure of 2.3 GiB/s per GPU is a read rate after the cache is full, and writes were not measured. I found no independent cross-vendor benchmark. <a class="ref" href="#ref-10">[10]</a></li>
+      </ul>
+
+      <h2>1. Market: what is being sized</h2>
+      <p>Synergy Research defines neoclouds as new or emerging specialised cloud platforms that provide high-performance, GPU-centric infrastructure mainly for AI workloads, and names CoreWeave, Crusoe, Lambda, Nebius and OpenAI as the companies currently generating substantial revenue. <a class="ref" href="#ref-1">[1]</a> In the same release, Q2 2025 neocloud revenue passed $5B, up 205% year on year, and was on track to exceed $23B for 2025.</p>
+      <table class="tq-table wide">
+        <thead><tr><th>Source</th><th>2025</th><th>2030</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td>Synergy Research <a class="ref" href="#ref-1">[1]</a></td><td>$23B or more (forecast)</td><td>about $180B</td><td>Implied compound annual growth 2025 to 2030: 50.9% (author's calculation)</td></tr>
+          <tr><td>ABI Research <a class="ref" href="#ref-2">[2]</a></td><td>$42B (GPUaaS)</td><td>above $250B</td><td>2025 value is 1.83x Synergy's. Implied 42.9% a year (author's calculation)</td></tr>
+          <tr><td>Gartner <a class="ref" href="#ref-3">[3]</a></td><td>not found</td><td>$267B x 20% = $53.4B</td><td>The base is Gartner's "AI cloud market". I could not confirm it has the same scope as neocloud revenue</td></tr>
+        </tbody>
+      </table>
+      <p class="tq-table-note">Synergy states average growth of 69% a year, but growth from $23B in 2025 to $180B in 2030 compounds at 50.9%. I could not read the paid report, so I cannot say why the two differ (for example, whether it is an arithmetic mean of yearly rates).</p>
+      <p>The practical meaning is that a market-size number cannot justify choosing a supplier, and quoting one firm's figure as a single value risks being wrong. For a purchase decision, the supplier financials and contract terms below are more direct evidence than any forecast.</p>
+
+      <h2>2. What the supplier's finances mean for a buyer</h2>
+      <p>CoreWeave revenue grew from $229M in 2023 to $1,915M in 2024 and $5,131M in 2025 (8.4x and 2.7x year on year). <a class="ref" href="#ref-6">[6]</a> Q3 2026 revenue was $3,661M, up 168%, and full-year revenue guidance is $13.0B to $13.3B. The $132.5B backlog is 10.1x the guidance midpoint. Active power is more than 1.7 GW and contracted power is more than 4.6 GW. <a class="ref" href="#ref-4">[4]</a></p>
+      <table class="tq-table wide">
+        <thead><tr><th>Metric (CoreWeave, Q3 2026 or guidance)</th><th>Value</th><th>Derivation</th></tr></thead>
+        <tbody>
+          <tr><td>Revenue share of customer A / customer B</td><td>24% / 30% (54% combined)</td><td>10-Q. In Q3 2025 customer A was 67% <a class="ref" href="#ref-5">[5]</a></td></tr>
+          <tr><td>Revenue by customer address in the United States</td><td>93.9% (prior year 93.8%)</td><td>$3,437M / $3,661M <a class="ref" href="#ref-5">[5]</a></td></tr>
+          <tr><td>Operating margin</td><td>5.7%</td><td>$207M / $3,661M <a class="ref" href="#ref-5">[5]</a></td></tr>
+          <tr><td>Net interest expense / revenue</td><td>23.1%</td><td>$846M / $3,661M <a class="ref" href="#ref-5">[5]</a></td></tr>
+          <tr><td>Net loss margin</td><td>-19.4%</td><td>$709M / $3,661M <a class="ref" href="#ref-5">[5]</a></td></tr>
+          <tr><td>Debt principal / annualised Q3 revenue</td><td>3.2x</td><td>$47,505M / ($3,661M x 4). Principal due in 2027: $10,974M <a class="ref" href="#ref-5">[5]</a></td></tr>
+          <tr><td>2026 capex guidance / revenue guidance</td><td>2.9x</td><td>midpoints $38B / $13.15B <a class="ref" href="#ref-4">[4]</a></td></tr>
+          <tr><td>Contracted power / active power</td><td>2.7x</td><td>4.6 GW / 1.7 GW <a class="ref" href="#ref-4">[4]</a></td></tr>
+        </tbody>
+      </table>
+      <p class="tq-table-note">The 10-Q states that "Customer A" to "Customer D" may be different customers in different periods. It is therefore not valid to read "the largest customer fell from 67% to 30%" as the trend of one customer.</p>
+      <p>Nebius reported Q3 2026 revenue of $980.8M against $146.1M a year earlier, a 571% increase. <a class="ref" href="#ref-16">[16]</a> I could not read the release body, so I cannot say whether that figure includes one-off revenue.</p>
+      <div class="tq-highlight">
+        <h3>Implication for buyers</h3>
+        <p>These metrics do not predict supplier failure. Two points belong in the contract. First, 54% of revenue comes from two customers, so large customers' purchasing decisions can affect capacity allocation and price. Second, with interest at about 23% of revenue, clauses on data export rights, the period for returning data after termination, and notice and transition support if the supplier's finances deteriorate matter more than in a typical cloud contract.</p>
+      </div>
+
+      <h2>3. Storage architecture: what a NeoCloud sells</h2>
+      <p>SemiAnalysis's ClusterMAX rates GPU clouds on ten criteria (security, lifecycle, orchestration, storage, networking, reliability, monitoring, pricing, partnerships, availability). <a class="ref" href="#ref-26">[26]</a> Its storage criteria call for: a parallel file system (for example Weka, DDN or VAST) out of the box, managed S3-compatible object storage, ReadWriteMany volumes in Kubernetes, automated backups with retention policy, cross-region replication or backup, immutable (WORM) storage against ransomware, published durability and availability SLAs for every storage tier, customer-managed keys, and checkpoint durability guarantees. <a class="ref" href="#ref-19">[19]</a> CoreWeave states that it is the only provider to have earned a Platinum ClusterMAX rating three times in a row. <a class="ref" href="#ref-4">[4]</a></p>
+      <div class="tq-chain">
+        <div class="tq-chain-item"><span class="tq-chain-num">Layer 1</span><div class="tq-chain-content"><h4>Local NVMe cache on the GPU node</h4><p>CoreWeave's LOTA caches frequently read objects on node-local NVMe, and caches the whole object once any part of it is read. <a class="ref" href="#ref-10">[10]</a> CoreWeave's benchmark post says that performance for cached data is driven entirely by the GPU node's local storage.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">Layer 2</span><div class="tq-chain-content"><h4>Managed object storage (S3-compatible)</h4><p>CoreWeave AI Object Storage and Nebius Object Storage sit here. Both offer S3-compatible APIs. <a class="ref" href="#ref-8">[8]</a><a class="ref" href="#ref-14">[14]</a> Pricing splits into automatic access-based tiers (CoreWeave Hot/Warm/Cold, Nebius Intelligent Warm/Cold) and fixed classes (Nebius Standard, Enhanced Throughput). <a class="ref" href="#ref-7">[7]</a><a class="ref" href="#ref-13">[13]</a></p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">Layer 3</span><div class="tq-chain-content"><h4>Shared and parallel file systems</h4><p>CoreWeave Distributed File Storage is $0.070/GB-month and Nebius Shared Filesystem SSD is $0.08/GiB-month. <a class="ref" href="#ref-7">[7]</a><a class="ref" href="#ref-15">[15]</a> CoreWeave signed a $1.17B commercial agreement with VAST Data <a class="ref" href="#ref-20">[20]</a> and VAST Data is in the CoreWeave Partner Network. <a class="ref" href="#ref-4">[4]</a> I found no public list prices for parallel file system software (VAST, Weka, DDN).</p></div></div>
+      </div>
+
+      <h2>4. Price list on a common basis</h2>
+      <table class="tq-table wide">
+        <thead><tr><th>Service / class</th><th>Storage price (per month)</th><th>Egress</th><th>Request fees</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>CoreWeave AI Object Storage Hot</td><td>$0.06/GB</td><td>Free</td><td>None</td><td><a class="ref" href="#ref-7">[7]</a><a class="ref" href="#ref-9">[9]</a></td></tr>
+          <tr><td>CoreWeave AI Object Storage Warm</td><td>$0.03/GB</td><td>Free</td><td>None</td><td><a class="ref" href="#ref-7">[7]</a><a class="ref" href="#ref-9">[9]</a></td></tr>
+          <tr><td>CoreWeave AI Object Storage Cold</td><td>$0.015/GB</td><td>Free</td><td>None</td><td><a class="ref" href="#ref-7">[7]</a><a class="ref" href="#ref-9">[9]</a></td></tr>
+          <tr><td>CoreWeave AI Object Storage Archive (limited availability)</td><td>$0.0125/GB</td><td>Free</td><td>None</td><td><a class="ref" href="#ref-7">[7]</a><a class="ref" href="#ref-8">[8]</a></td></tr>
+          <tr><td>CoreWeave Distributed File Storage</td><td>$0.070/GB</td><td>Free</td><td>Not found</td><td><a class="ref" href="#ref-7">[7]</a></td></tr>
+          <tr><td>Nebius Object Storage Standard</td><td>$0.0147/GiB</td><td>$0.015/GiB (internet or other region)</td><td>Write-type $0.0034 per 1,000; read-type $0.00028 per 1,000</td><td><a class="ref" href="#ref-13">[13]</a></td></tr>
+          <tr><td>Nebius Intelligent (Warm / Cold)</td><td>$0.03 / $0.01/GiB</td><td>Free up to 3x monthly average stored capacity; $0.05/GiB above</td><td>Free</td><td><a class="ref" href="#ref-13">[13]</a></td></tr>
+          <tr><td>Nebius Enhanced Throughput</td><td>$0.11/GiB</td><td>Free</td><td>Free</td><td><a class="ref" href="#ref-13">[13]</a><a class="ref" href="#ref-14">[14]</a></td></tr>
+          <tr><td>Nebius Shared Filesystem SSD</td><td>$0.08/GiB</td><td>Not found</td><td>Not found</td><td><a class="ref" href="#ref-15">[15]</a></td></tr>
+          <tr><td>AWS S3 Standard (us-east-1)</td><td>$0.023 / $0.022 / $0.021/GB<br>(first 50 TB / next 450 TB / over 500 TB)</td><td>$0.09 / $0.085 / $0.07 / $0.05 per GB (first 10 TB / next 40 TB / next 100 TB / over 150 TB). The price data mentions a "global free tier" without stating its size, so it is not applied (effect at most about $9)</td><td>Not collected in this report</td><td><a class="ref" href="#ref-17">[17]</a><a class="ref" href="#ref-18">[18]</a></td></tr>
+        </tbody>
+      </table>
+      <p class="tq-table-note">Units: CoreWeave and AWS price lists say GB; Nebius says GiB. One GiB is about 1.074 GB, so the unit difference is at most about 7% and is too small to change the rankings below. All prices are list prices; no committed-use or negotiated discount is applied. I found no storage price row on Lambda's pricing page. <a class="ref" href="#ref-25">[25]</a></p>
+      <p>Two structural features stand out. CoreWeave's Hot price is 4x its Cold price, and Nebius's Enhanced Throughput is 7.5x its Standard price. Within one supplier, the class choice moves the unit price by a single-digit multiple. CoreWeave's Hot price is 2.6x the first tier of AWS S3 Standard and its Cold price is 0.7x. List prices alone cannot say which is cheaper; the answer depends on how long data stays in each tier.</p>
+      <p>CoreWeave classifies tiers by last access. An object accessed in the last 7 days is Hot, 7 to 30 days is Warm, and one not read for 30 days or more is Cold. Billing changes, but the data does not move and performance does not change. Upload, read and copy all count as access and return the object to Hot. <a class="ref" href="#ref-8">[8]</a><a class="ref" href="#ref-12">[12]</a> A workload that reads all of its data at least once every 7 days therefore pays the Hot price on all of it.</p>
+
+      <h2>5. Cost model: what 1 PB costs for a month</h2>
+      <p>The table shows the cost of holding 1 PB (1,000,000 GB or GiB) for a month under three usage patterns (share of data per tier) and three monthly egress volumes (0%, 10% and 100% of stored capacity). Egress means data leaving the provider to the internet, another cloud or another region. Request fees and other AWS storage classes are excluded. The pattern shares are the author's illustrative assumptions, not measurements.</p>
+      <table class="tq-table"><tr><th>Usage pattern</th><th>Monthly egress<br>(share of stored)</th><th>CoreWeave<br>AI Object Storage</th><th>Nebius<br>Standard</th><th>Nebius<br>Intelligent</th><th>Nebius<br>Enhanced Throughput</th><th>AWS S3<br>Standard</th></tr><tr><td>Cold-heavy (Hot 5% / Warm 5% / Cold 90%)</td><td>0%</td><td>$18,000</td><td>$14,700</td><td>$12,000</td><td>$110,000</td><td>$21,563</td></tr><tr><td></td><td>10%</td><td>$18,000</td><td>$16,200</td><td>$12,000</td><td>$110,000</td><td>$29,382</td></tr><tr><td></td><td>100%</td><td>$18,000</td><td>$29,700</td><td>$12,000</td><td>$110,000</td><td>$75,454</td></tr><tr><td>Balanced (Hot 20% / Warm 10% / Cold 70%)</td><td>0%</td><td>$25,500</td><td>$14,700</td><td>$16,000</td><td>$110,000</td><td>$21,563</td></tr><tr><td></td><td>10%</td><td>$25,500</td><td>$16,200</td><td>$16,000</td><td>$110,000</td><td>$29,382</td></tr><tr><td></td><td>100%</td><td>$25,500</td><td>$29,700</td><td>$16,000</td><td>$110,000</td><td>$75,454</td></tr><tr><td>Active (Hot 60% / Warm 20% / Cold 20%)</td><td>0%</td><td>$45,000</td><td>$14,700</td><td>$26,000</td><td>$110,000</td><td>$21,563</td></tr><tr><td></td><td>10%</td><td>$45,000</td><td>$16,200</td><td>$26,000</td><td>$110,000</td><td>$29,382</td></tr><tr><td></td><td>100%</td><td>$45,000</td><td>$29,700</td><td>$26,000</td><td>$110,000</td><td>$75,454</td></tr></table>
+      <p class="tq-table-note">Rules: CoreWeave is the per-tier price times share (egress free). Nebius Standard is 0.0147 x capacity plus 0.015 x egress. Nebius Intelligent prices Hot and Warm shares at the Warm rate (0.03) and Cold at 0.01, with egress free because it stays within 3x stored capacity. Nebius Enhanced Throughput is 0.11 x capacity (egress and requests free). AWS S3 Standard uses the three storage tiers and four internet egress tiers; the free tier is not applied.</p>
+      <div class="tq-chain">
+        <div class="tq-chain-item"><span class="tq-chain-num">Finding 1</span><div class="tq-chain-content"><h4>Without egress, AWS S3 Standard storage can cost less than CoreWeave; with egress, it flips</h4><p>For the balanced pattern, storage alone is $21,563 on AWS and $25,500 on CoreWeave. Once monthly egress exceeds 4.6% of stored capacity, AWS costs more. For the active pattern the break-even is 39.1%. For the cold-heavy pattern CoreWeave is cheaper even without egress. This comparison applies only when compute is outside AWS and data must leave it for the internet or another cloud. Transfer charges within AWS are not covered in this report.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">Finding 2</span><div class="tq-chain-content"><h4>At 100% egress, egress is 71% of the AWS total</h4><p>Moving all 1 PB out once costs $53,891 on AWS, $15,000 on Nebius Standard, and nothing on CoreWeave or Nebius Enhanced Throughput. <a class="ref" href="#ref-7">[7]</a><a class="ref" href="#ref-13">[13]</a><a class="ref" href="#ref-18">[18]</a> For a one-off bulk move, this line item, not the storage price, is the decision variable.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">Finding 3</span><div class="tq-chain-content"><h4>CoreWeave's migration support (0EM) has a capacity cap</h4><p>0EM covers a one-time transfer of up to 4.17 GB per USD of total contract value, with a minimum two-year storage contract. To move 1 PB, total contract value must be at least $239,808 (author's calculation). <a class="ref" href="#ref-11">[11]</a> The transfer runs through a third-party provider chosen by CoreWeave. <a class="ref" href="#ref-11">[11]</a></p></div></div>
+      </div>
+
+      <h2>6. Convert performance into GPU time</h2>
+      <p>Storage cost is small next to GPU cost. CoreWeave's list price for an HGX H200 (8 GPUs) is $65.12 an hour, or $8.14 per GPU. Running 1,024 GPUs for a month (730 hours) costs $6,084,813. At Nebius's H200 price of $5.40 per GPU it is $4,036,608. <a class="ref" href="#ref-7">[7]</a><a class="ref" href="#ref-15">[15]</a> One percentage point of uptime on that cluster is worth $60,848 at CoreWeave list prices and $40,366 at Nebius. That is about the monthly cost of holding 1 PB entirely in Hot ($60,000).</p>
+      <p>This gives a rule for judging a performance tier. A premium tier is bought to cut the time GPUs wait for data, so <em>(monthly premium) / (monthly value of one percentage point of uptime)</em> is the uptime recovery needed to break even. Using Enhanced Throughput instead of Standard on Nebius costs $9,530 more a month per 100 TB, which pays back if it recovers 0.24 percentage points of uptime on the Nebius cluster above. Applied to all 1 PB it is $95,300 a month and needs 2.36 points. A high-performance tier is therefore more cost-effective on the working set that training re-reads, not on all data. <a class="ref" href="#ref-13">[13]</a><a class="ref" href="#ref-14">[14]</a></p>
+      <p class="tq-table-note">Assumptions: list prices; 1,024 GPUs and 730 hours a month are the author's illustrative choices. CoreWeave says committed use earns up to 60% off list prices; at a 60% discount one percentage point is worth $24,339. <a class="ref" href="#ref-7">[7]</a></p>
+      <p>For scale, consider model-state size. Mixed-precision Adam training holds 16 bytes per parameter (2Ψ + 2Ψ + KΨ, K = 12). <a class="ref" href="#ref-23">[23]</a> If all of it were persisted, a 7B model is 0.11 TB, a 70B model is 1.12 TB and a 400B model is 6.4 TB (author's calculation, an upper-bound assumption since what a checkpoint contains varies). The shorter the checkpoint interval and the larger the model, the more write performance affects uptime.</p>
+
+      <h2>7. How to read performance claims</h2>
+      <p>CoreWeave states 7 GB/s per GPU of throughput for AI Object Storage, <a class="ref" href="#ref-9">[9]</a><a class="ref" href="#ref-11">[11]</a> while a benchmark post from the same company is headlined "2+ GB/s per GPU". <a class="ref" href="#ref-10">[10]</a> I found no measurement conditions for the 7 GB/s figure, and it differs from the measured value the benchmark post reports (2.3 GiB/s per GPU). The benchmark's design and results were as follows. <a class="ref" href="#ref-10">[10]</a></p>
+      <ul>
+        <li>20 H200 GPU nodes (160 GPUs), each with a 1 TiB local cache, for a 20 TiB global cache. The Warp tool wrote 10,000 random-data objects of 50 MiB per node.</li>
+        <li>In the first minute, while the cache filled, the total was about 24 GiB/s (1.2 per node). After the cache filled it was 368 GiB/s (18.4 per node, 2.3 per GPU), a 15.3x difference.</li>
+        <li>The data set was about 9.5 TiB, or 48% of the 20 TiB cache (author's calculation from the post's stated design). The whole data set fits in cache. If your working set is larger than the cache, this figure should not be expected.</li>
+        <li>Only reads were measured, I/O was done by the CPU rather than read directly by the GPU, and the post says write performance, which matters for checkpoints, is a later step.</li>
+      </ul>
+      <p>Nebius likewise states that Enhanced Throughput gives 2x lower latency (on larger objects) and up to 10x more throughput per GiB stored than Standard and Intelligent when bucket and client are in the same region, but its documentation gives no measurement method or results. Standard and Intelligent classes are capped at 20 GBps per tenant per region. <a class="ref" href="#ref-14">[14]</a> I found no independent cross-vendor benchmark, so this report does not rank performance. Before buying, run a proof of concept with your own object sizes, access pattern and working-set size.</p>
+
+      <h2>8. Risks to check before signing</h2>
+      <table class="tq-table wide">
+        <thead><tr><th>Item</th><th>What the documentation says</th><th>What a buyer should ask</th></tr></thead>
+        <tbody>
+          <tr><td>Scope of durability</td><td>CoreWeave AI Object Storage is designed to lose fewer than one object in 100 billion a year, but this is "a design target, not a service commitment". The SLA covers availability only. A bucket is protected within the chosen AZ, with no automatic replication or backup to another AZ or off site. The Archive class may be stored outside the data center. <a class="ref" href="#ref-8">[8]</a></td><td>Where will the system of record live? Does the supplier support a multi-AZ design, and at what cost? Compare with the ClusterMAX storage items on backup and cross-region replication.</td></tr>
+          <tr><td>Encryption</td><td>Data at rest is encrypted with AES-256 by default. Object metadata (bucket names, object keys, tags) is not encrypted by default. Customer-supplied keys (SSE-C) are supported at no extra cost. Communication inside LOTA nodes is not encrypted by default and relies on network segmentation. <a class="ref" href="#ref-8">[8]</a></td><td>A rule against putting sensitive information in object names and tags. The key-management responsibility boundary. Evidence of network segmentation around LOTA.</td></tr>
+          <tr><td>Egress limits</td><td>Nebius Intelligent's free egress is capped at 3x monthly average stored capacity, above which bandwidth may be limited or charges applied. <a class="ref" href="#ref-13">[13]</a> CoreWeave's 0EM requires a two-year contract and has a capacity cap. <a class="ref" href="#ref-11">[11]</a></td><td>Compare estimated monthly egress with the limits. Exit cost at termination.</td></tr>
+          <tr><td>Customer concentration</td><td>54% of CoreWeave revenue comes from two customers. <a class="ref" href="#ref-5">[5]</a></td><td>Priority rules when capacity is short; price-increase clauses.</td></tr>
+          <tr><td>Financial structure</td><td>Debt principal $47.5B, with $10.97B due in 2027. <a class="ref" href="#ref-5">[5]</a></td><td>Notice if finances deteriorate; data return and transition-support period.</td></tr>
+          <tr><td>Storage input cost</td><td>In 3Q26 the combined revenue of the top five enterprise SSD suppliers was $55.69B, up 48.2% quarter on quarter, with contract prices up about 20%. <a class="ref" href="#ref-21">[21]</a> TrendForce has lowered its forecast for quarterly contract price increases to 8% to 13% and expects NAND contract prices to fall 0% to 5% in 1Q27. <a class="ref" href="#ref-22">[22]</a> CoreWeave signed a multi-year agreement with Solidigm for priority access to enterprise SSD capacity. <a class="ref" href="#ref-4">[4]</a></td><td>How long unit prices are fixed and the conditions for repricing. Whether prices follow input costs down as well as up.</td></tr>
+        </tbody>
+      </table>
+      <p class="tq-table-note">The price outlook concerns quarterly contract prices. I did not verify that suppliers' customer-facing storage prices follow them.</p>
+
+      <h2>9. Recommendations: decision rules by situation</h2>
+      <div class="tq-highlight">
+        <h3>Rules from the analysis (the author's judgement under the illustrative assumptions)</h3>
+        <p><em>1. Separate the system of record from the working copy.</em> Keep the system of record for regulated or durability-critical data where multi-AZ durability is documented, and put a working copy for training and inference on the NeoCloud. The basis is CoreWeave's own AZ-scope statement. <a class="ref" href="#ref-8">[8]</a></p>
+        <p><em>2. Estimate the monthly egress share before signing.</em> If compute is outside AWS and the data of record is in AWS, compare your estimate with the break-evens above (4.6% to 39.1%). If your estimate is far below them, egress is not the deciding factor.</p>
+        <p><em>3. Judge performance tiers by break-even recovery.</em> Divide the monthly premium by the monthly value of one percentage point of uptime, and check whether the uptime gain measured in your own proof of concept exceeds that figure.</p>
+        <p><em>4. Measure your access pattern first.</em> CoreWeave's tiers follow access history, so you need your current share of data accessed within 7 and 30 days before you can forecast the monthly bill.</p>
+        <p><em>5. Contract items.</em> Data export rights and cost, the period for returning data after termination, written durability and backup responsibilities, the period for which unit prices are fixed and repricing conditions, capacity priority, and notice if the supplier's finances deteriorate.</p>
+      </div>
+      <p>One survey gives an impression that adoption is already broad. In a July 2025 HostingAdvice survey cited by CIO.com, 25% of respondents used neoclouds extensively, 34% were testing and 21% planned to adopt within six months. The article gives neither the number of respondents nor the sampling method, and the survey comes from a hosting review site, so it cannot be read as an enterprise-wide adoption rate. <a class="ref" href="#ref-24">[24]</a></p>
+
+      <h2>10. What I could not verify</h2>
+      <ul>
+        <li>Neocloud providers' storage revenue and its share of revenue. CoreWeave's filings do not report storage revenue separately. <a class="ref" href="#ref-5">[5]</a></li>
+        <li>The share of neocloud revenue from ordinary enterprise customers. The filing shows only the two largest customers combined at 54%.</li>
+        <li>The bodies of the Gartner and ABI Research publications (search-result summaries only), the Nebius release body (page returned 403), and Synergy's growth-rate formula. <a class="ref" href="#ref-2">[2]</a><a class="ref" href="#ref-3">[3]</a><a class="ref" href="#ref-16">[16]</a></li>
+        <li>Public prices for VAST, Weka and DDN; storage prices for Lambda and Crusoe; request fees and performance for CoreWeave Distributed File Storage. <a class="ref" href="#ref-25">[25]</a></li>
+        <li>The measurement basis for CoreWeave's "7 GB/s per GPU". <a class="ref" href="#ref-9">[9]</a><a class="ref" href="#ref-11">[11]</a></li>
+        <li>Independent performance comparison across suppliers. For that reason I give no performance ranking.</li>
+        <li>AWS request fees and storage classes other than S3 Standard. The AWS column uses the single S3 Standard class and is not an optimised AWS configuration.</li>
+        <li>The exact unit definition (GB or GiB) in CoreWeave's price list. Possible error of up to about 7%.</li>
+        <li>Any survey of enterprise buyers that addresses neocloud storage purchasing directly. I did not find one.</li>
+      </ul>
+
+      <div class="tq-highlight">
+        <h3>Method</h3>
+        <p>On 11 December 2026 I opened the suppliers' official price lists and documentation, SEC filings, analyst releases and the AWS Price List API and transcribed the figures. Every derived figure (ratios, costs, break-evens, GPU-time conversions) was computed by script and read from the results file. No number was typed by hand. Sources read only as search-result summaries are marked in the source table below. Notation: a value with a source number was transcribed from an external source; "author's calculation" means computed from those external values; the usage-pattern shares, cluster size (1,024 GPUs), 730 hours a month and the 1 PB size are scenario assumptions I chose (not external data); recommendations are my judgement. This is not investment or procurement advice. The scenario assumptions (usage-pattern shares, cluster size) are the author's choices and should be replaced with your own values.</p>
+      </div>
+
+      <h2>Sources</h2>
+      <table class="tq-table refs"><tr><th>No.</th><th>Document and location</th><th>Type</th><th>Scope read (checked 2026-12-11) / what was used</th></tr><tr id="ref-1"><td>[1]</td><td>Neoclouds Currently Growing by Over 200% per Year; Will Reach $180 Billion in Revenues by 2030 (2025-10-13)<br><span class="src-pub">Synergy Research Group · <a href="https://www.srgresearch.com/articles/neoclouds-currently-growing-by-over-200-per-year-will-reach-180-billion-in-revenues-by-2030" rel="noopener nofollow">https://www.srgresearch.com/articles/neoclouds-currently-growing-by-over-200-per-year-will-reach-180-billion-in-revenues-by-2030</a></span></td><td>primary (analyst press release)</td><td>full text read<br><span class="src-pub">definition, 2025 estimate, 2030 forecast, average-growth statement</span></td></tr><tr id="ref-2"><td>[2]</td><td>Profiling Seven Leading Neocloud Companies<br><span class="src-pub">ABI Research · <a href="https://www.abiresearch.com/blog/leading-neocloud-companies" rel="noopener nofollow">https://www.abiresearch.com/blog/leading-neocloud-companies</a></span></td><td>primary (analyst blog)</td><td>search-result summary only<br><span class="src-pub">GPUaaS $42B (2025), above $250B (2030). Body and definition not read</span></td></tr><tr id="ref-3"><td>[3]</td><td>Gartner Predicts Neocloud Providers Will Capture 20% of the $267 Billion AI Cloud Market by 2030 (2026-06-23)<br><span class="src-pub">Gartner · <a href="https://www.gartner.com/en/newsroom/press-releases/2026-06-23-gartner-predicts-neocloud-providers-will-capture-20-percent-of-the-267-billion-dollar-ai-cloud-market-by-2030" rel="noopener nofollow">https://www.gartner.com/en/newsroom/press-releases/2026-06-23-gartner-predicts-neocloud-providers-will-capture-20-percent-of-the-267-billion-dollar-ai-cloud-market-by-2030</a></span></td><td>primary (analyst press release)</td><td>search-result summary only (page returned 403)<br><span class="src-pub">20%, $267B, definition sentence. Body not read</span></td></tr><tr id="ref-4"><td>[4]</td><td>CoreWeave Reports Strong Third Quarter 2026 Results (2026-11-10)<br><span class="src-pub">CoreWeave, Inc. (Business Wire) · <a href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/default.aspx" rel="noopener nofollow">https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/default.aspx</a></span></td><td>primary (company press release)</td><td>full text read<br><span class="src-pub">revenue, backlog, power, guidance, ClusterMAX, Solidigm agreement</span></td></tr><tr id="ref-5"><td>[5]</td><td>CoreWeave Form 10-Q, quarter ended 2026-09-30 (accession 0001769628-26-000465)<br><span class="src-pub">U.S. SEC EDGAR · <a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm" rel="noopener nofollow">https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm</a></span></td><td>primary (SEC filing)</td><td>income statement, significant customers, geographic revenue, debt tables read<br><span class="src-pub">customer A/B shares, geographic revenue, debt principal and maturities</span></td></tr><tr id="ref-6"><td>[6]</td><td>CoreWeave Form 10-K, fiscal year 2025 (accession 0001769628-26-000104)<br><span class="src-pub">U.S. SEC EDGAR · <a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm" rel="noopener nofollow">https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm</a></span></td><td>primary (SEC filing)</td><td>income statement read<br><span class="src-pub">revenue 2023 to 2025</span></td></tr><tr id="ref-7"><td>[7]</td><td>CoreWeave Pricing<br><span class="src-pub">CoreWeave · <a href="https://wf.coreweave.com/pricing" rel="noopener nofollow">https://wf.coreweave.com/pricing</a></span></td><td>primary (official price list)</td><td>storage and HGX H200 rows read (2026-12-11)<br><span class="src-pub">AI Object Storage Hot/Warm/Cold/Archive, Distributed File Storage, egress, HGX H200 8-GPU hourly price, committed-use discount text</span></td></tr><tr id="ref-8"><td>[8]</td><td>About CoreWeave AI Object Storage<br><span class="src-pub">CoreWeave docs · <a href="https://docs.coreweave.com/products/storage/object-storage/about" rel="noopener nofollow">https://docs.coreweave.com/products/storage/object-storage/about</a></span></td><td>primary (official documentation)</td><td>full text read<br><span class="src-pub">durability scope, availability SLA scope, encryption, tier billing rules</span></td></tr><tr id="ref-9"><td>[9]</td><td>CoreWeave Unveils AI Object Storage (2025-10-16)<br><span class="src-pub">CoreWeave · <a href="https://coreweave.com/news/coreweave-unveils-ai-object-storage-redefining-how-ai-workloads-access-and-scale-data" rel="noopener nofollow">https://coreweave.com/news/coreweave-unveils-ai-object-storage-redefining-how-ai-workloads-access-and-scale-data</a></span></td><td>primary (company press release)</td><td>full text read<br><span class="src-pub">no egress or request fees, 75% cost-reduction claim; page description mentions 7 GB/s throughput</span></td></tr><tr id="ref-10"><td>[10]</td><td>Benchmark Results: CoreWeave AI Object Storage Delivers 2+ GB/s per GPU<br><span class="src-pub">CoreWeave blog · <a href="https://coreweave.com/blog/benchmark-results-coreweave-ai-object-storage-delivers-2-gb-s-per-gpu-throughput-across-any-number-of-gpus" rel="noopener nofollow">https://coreweave.com/blog/benchmark-results-coreweave-ai-object-storage-delivers-2-gb-s-per-gpu-throughput-across-any-number-of-gpus</a></span></td><td>primary (vendor benchmark)</td><td>full text read<br><span class="src-pub">benchmark design and results. Not independently verified</span></td></tr><tr id="ref-11"><td>[11]</td><td>CoreWeave Zero Egress Migration (0EM) Program<br><span class="src-pub">CoreWeave · <a href="https://coreweave.com/products/storage/zero-egress-migration-program" rel="noopener nofollow">https://coreweave.com/products/storage/zero-egress-migration-program</a></span></td><td>primary (official program page)</td><td>footnote conditions read<br><span class="src-pub">two-year minimum storage contract, 4.17 GB per USD of contract value cap; states 7 GB/s per GPU throughput</span></td></tr><tr id="ref-12"><td>[12]</td><td>CoreWeave AI Object Storage Usage-Based Billing (release note 2025-10-31)<br><span class="src-pub">CoreWeave docs · <a href="https://docs.coreweave.com/release-notes/ai-object-storage-usage-based-billing" rel="noopener nofollow">https://docs.coreweave.com/release-notes/ai-object-storage-usage-based-billing</a></span></td><td>primary (official documentation)</td><td>full text read<br><span class="src-pub">Hot/Warm/Cold classification rule</span></td></tr><tr id="ref-13"><td>[13]</td><td>Pricing in Object Storage<br><span class="src-pub">Nebius docs · <a href="https://docs.nebius.com/object-storage/resources/pricing" rel="noopener nofollow">https://docs.nebius.com/object-storage/resources/pricing</a></span></td><td>primary (official price document)</td><td>full text read (2026-12-11)<br><span class="src-pub">per-class storage price, requests, egress</span></td></tr><tr id="ref-14"><td>[14]</td><td>Storage classes in Object Storage<br><span class="src-pub">Nebius docs · <a href="https://docs.nebius.com/object-storage/storage-classes" rel="noopener nofollow">https://docs.nebius.com/object-storage/storage-classes</a></span></td><td>primary (official documentation)</td><td>full text read<br><span class="src-pub">throughput limits, Enhanced Throughput description</span></td></tr><tr id="ref-15"><td>[15]</td><td>Compute pricing in Nebius AI Cloud<br><span class="src-pub">Nebius docs · <a href="https://docs.nebius.com/compute/resources/pricing" rel="noopener nofollow">https://docs.nebius.com/compute/resources/pricing</a></span></td><td>primary (official price document)</td><td>H200 and Shared Filesystem rows read<br><span class="src-pub">H200 hourly price, Shared Filesystem SSD price</span></td></tr><tr id="ref-16"><td>[16]</td><td>Nebius reports third quarter 2026 financial results (2026-11-12)<br><span class="src-pub">Nebius Group N.V. (Business Wire) · <a href="https://www.businesswire.com/news/home/20261112208769/en/Nebius-reports-third-quarter-2026-financial-results" rel="noopener nofollow">https://www.businesswire.com/news/home/20261112208769/en/Nebius-reports-third-quarter-2026-financial-results</a></span></td><td>primary (company press release)</td><td>search-result summary only (page returned 403)<br><span class="src-pub">Q3 revenue $980.8M vs $146.1M a year earlier</span></td></tr><tr id="ref-17"><td>[17]</td><td>AWS Price List API, Amazon S3, us-east-1 (publicationDate 2026-12-10T17:55:31Z)<br><span class="src-pub">Amazon Web Services · <a href="https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/us-east-1/index.json" rel="noopener nofollow">https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/us-east-1/index.json</a></span></td><td>primary (official price data)</td><td>S3 Standard storage tiers parsed<br><span class="src-pub">$0.023 / $0.022 / $0.021 per GB-month</span></td></tr><tr id="ref-18"><td>[18]</td><td>AWS Price List API, AWS Data Transfer, us-east-1 (publicationDate 2026-12-10T23:28:59Z)<br><span class="src-pub">Amazon Web Services · <a href="https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSDataTransfer/current/us-east-1/index.json" rel="noopener nofollow">https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSDataTransfer/current/us-east-1/index.json</a></span></td><td>primary (official price data)</td><td>internet egress tiers parsed<br><span class="src-pub">$0.09 / $0.085 / $0.07 / $0.05 per GB; 100 GB free tier</span></td></tr><tr id="ref-19"><td>[19]</td><td>Storage, ClusterMAX Evaluation Criteria<br><span class="src-pub">SemiAnalysis ClusterMAX · <a href="https://clustermax.semianalysis.com/criteria/storage" rel="noopener nofollow">https://clustermax.semianalysis.com/criteria/storage</a></span></td><td>primary (published rating criteria)</td><td>full text read<br><span class="src-pub">storage evaluation items</span></td></tr><tr id="ref-20"><td>[20]</td><td>VAST Data Secures Commercial Partnership Deal with CoreWeave for $1.17 Billion (2025-11-06)<br><span class="src-pub">VAST Data (GlobeNewswire) · <a href="https://www.globenewswire.com/news-release/2025/11/06/3182647/0/en/vast-data-secures-commercial-partnership-deal-with-coreweave-for-1-17-billion-to-power-the-next-generation-of-ai.html" rel="noopener nofollow">https://www.globenewswire.com/news-release/2025/11/06/3182647/0/en/vast-data-secures-commercial-partnership-deal-with-coreweave-for-1-17-billion-to-power-the-next-generation-of-ai.html</a></span></td><td>primary (company press release)</td><td>search-result summary only<br><span class="src-pub">$1.17 billion commercial agreement</span></td></tr><tr id="ref-21"><td>[21]</td><td>Combined Revenue of the Global Top Five Enterprise SSD Brands Grew by 48.2% QoQ in 3Q26 (2026-12-07)<br><span class="src-pub">TrendForce · <a href="https://www.trendforce.com/presscenter/news/20261207-13341.html" rel="noopener nofollow">https://www.trendforce.com/presscenter/news/20261207-13341.html</a></span></td><td>primary (analyst press release)</td><td>full text read<br><span class="src-pub">3Q26 enterprise SSD revenue and price change</span></td></tr><tr id="ref-22"><td>[22]</td><td>SanDisk Flags Softer Consumer Demand ... (news, 2026-12-11)<br><span class="src-pub">TrendForce · <a href="https://www.trendforce.com/news/2026/12/11/news-sandisk-flags-softer-consumer-demand-over-past-2-3-months-sees-flat-to-slightly-lower-bit-demand-in-2027/" rel="noopener nofollow">https://www.trendforce.com/news/2026/12/11/news-sandisk-flags-softer-consumer-demand-over-past-2-3-months-sees-flat-to-slightly-lower-bit-demand-in-2027/</a></span></td><td>primary (analyst news)</td><td>full text read<br><span class="src-pub">lowered 4Q26 price-increase forecast; 1Q27 NAND price outlook</span></td></tr><tr id="ref-23"><td>[23]</td><td>ZeRO: Memory Optimizations Toward Training Trillion Parameter Models (arXiv:1910.02054)<br><span class="src-pub">Rajbhandari et al. · <a href="https://arxiv.org/abs/1910.02054" rel="noopener nofollow">https://arxiv.org/abs/1910.02054</a></span></td><td>primary (paper)</td><td>PDF full text read<br><span class="src-pub">mixed-precision Adam model states 16 bytes per parameter (2+2+K, K=12)</span></td></tr><tr id="ref-24"><td>[24]</td><td>Neoclouds gain market traction by providing GPUs on demand (CIO.com)<br><span class="src-pub">CIO.com (cites a 2025-07 HostingAdvice survey) · <a href="https://www.cio.com/article/4042394/neoclouds-gain-market-traction-by-providing-gpus-on-demand.html" rel="noopener nofollow">https://www.cio.com/article/4042394/neoclouds-gain-market-traction-by-providing-gpus-on-demand.html</a></span></td><td>secondary (press citing a survey)</td><td>article read<br><span class="src-pub">respondent count and sampling method are not stated in the article</span></td></tr><tr id="ref-25"><td>[25]</td><td>Lambda Pricing<br><span class="src-pub">Lambda · <a href="https://lambda.com/pricing" rel="noopener nofollow">https://lambda.com/pricing</a></span></td><td>primary (official price list)</td><td>searched for a storage row<br><span class="src-pub">GPU prices only; no storage price row found</span></td></tr><tr id="ref-26"><td>[26]</td><td>ClusterMAX Overview, GPU Cloud Rating Methodology<br><span class="src-pub">SemiAnalysis ClusterMAX · <a href="https://www.clustermax.ai/overview" rel="noopener nofollow">https://www.clustermax.ai/overview</a></span></td><td>primary (published rating methodology)</td><td>search-result summary only<br><span class="src-pub">ten evaluation criteria list</span></td></tr></table>
+
+      <div class="tq-tags">
+        <span class="tq-tag">NeoCloud</span>
+        <span class="tq-tag">AI storage</span>
+        <span class="tq-tag">CoreWeave</span>
+        <span class="tq-tag">Nebius</span>
+        <span class="tq-tag">Object storage</span>
+        <span class="tq-tag">Egress cost</span>
+        <span class="tq-tag">Industry Report</span>
+      </div>
+
+      <div style="margin:2.5rem 0 1rem;padding:2rem;background:linear-gradient(135deg,var(--ai-bg),var(--strategy-bg));border:1px solid var(--ai-border);border-radius:12px;text-align:center;">
+        <h3 style="font-size:1.05rem;margin:0 0 .6rem;color:var(--text);">Need a talk, article, or advisory on this topic?</h3>
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:0 0 1.2rem;">I deliver executive talks, contribute industry reports, and advise on technology strategy.</p>
+        <a href="mailto:jihwan.woo@gmail.com" onclick="gtag('event','contact_click',{link_location:'insight_cta_en',page_path:location.pathname})" style="display:inline-block;color:#fff;background:var(--ai);text-decoration:none;font-size:.92rem;font-weight:600;border-radius:8px;padding:.7rem 1.6rem;">Get in touch</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>© 2026 Jihwan Woo</p>
+  <p style="margin-top:.4rem;">Based on public information. The views are the author's own and do not represent any affiliated organization.</p>
+  </footer>
+</body>
+</html>

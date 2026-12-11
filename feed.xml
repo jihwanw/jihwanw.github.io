@@ -7,6 +7,13 @@
   <language>ko</language>
   <atom:link href="https://jihwanw.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>NeoCloud 엔터프라이즈 데이터 스토리지 — 시장 구조, 비용 모델, 도입 판단 기준</title>
+    <link>https://jihwanw.github.io/insights/neocloud-data-storage/</link>
+    <guid>https://jihwanw.github.io/insights/neocloud-data-storage/</guid>
+    <pubDate>Fri, 11 Dec 2026 15:50:00 +0900</pubDate>
+    <description>CoreWeave·Nebius의 공개 가격표와 공시를 근거로 1 PB 비용, 송신 분기점, GPU 시간 환산, 계약 전 위험을 계산한 분석. 모든 수치에 출처 번호.</description>
+  </item>
+  <item>
     <title>피지컬 AI 적용 사례로 보는 표준의 필요성</title>
     <link>https://jihwanw.github.io/insights/physical-ai-standards/</link>
     <guid>https://jihwanw.github.io/insights/physical-ai-standards/</guid>

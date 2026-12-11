@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XW0TCQDB5V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XW0TCQDB5V');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeoCloud 엔터프라이즈 데이터 스토리지 — 시장 구조, 비용 모델, 도입 판단 기준 | Jihwan Woo</title>
+  <meta name="description" content="NeoCloud(CoreWeave, Nebius 등)에 엔터프라이즈 데이터를 둘 때의 스토리지 구조, 1 PB 비용 모델, 송신 분기점, GPU 시간 환산, 계약 위험을 공개 1차 자료로 정리한 분석 보고서.">
+  <meta property="og:title" content="NeoCloud 엔터프라이즈 데이터 스토리지 — 시장 구조, 비용 모델, 도입 판단 기준">
+  <meta property="og:description" content="NeoCloud 스토리지의 가격·송신·내구성·성능 근거를 1차 자료와 계산으로 정리했습니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://jihwanw.github.io/assets/images/og-default.png">
+  <link rel="canonical" href="https://jihwanw.github.io/insights/neocloud-data-storage/">
+  <link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/insights/neocloud-data-storage/">
+  <link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/insights/neocloud-data-storage/">
+  <link rel="alternate" hreflang="x-default" href="https://jihwanw.github.io/insights/neocloud-data-storage/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%236c63ff'/><text x='50' y='68' font-size='52' font-weight='700' fill='white' text-anchor='middle' font-family='system-ui'>JW</text></svg>">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "NeoCloud 엔터프라이즈 데이터 스토리지 — 시장 구조, 비용 모델, 도입 판단 기준",
+    "description": "NeoCloud 스토리지의 가격·송신·내구성·성능 근거를 1차 자료와 계산으로 정리했습니다.",
+    "author": {"@type": "Person", "name": "Jihwan Woo", "url": "https://jihwanw.github.io/"},
+    "datePublished": "2026-12-11",
+    "inLanguage": "ko",
+    "image": "https://jihwanw.github.io/assets/images/og-default.png",
+    "mainEntityOfPage": "https://jihwanw.github.io/insights/neocloud-data-storage/"
+  }
+  </script>
+  <style>
+    html { scroll-padding-top: 4rem; }
+    .tq-hero { min-height: 60vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6rem 1.5rem 3rem; position: relative; }
+    .tq-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, rgba(108,99,255,0.10) 0%, transparent 70%); pointer-events: none; }
+    .tq-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--ai); border: 1px solid var(--ai-border); background: var(--ai-bg); padding: 0.3rem 1rem; border-radius: 20px; margin-bottom: 1.2rem; }
+    .tq-hero h1 { font-size: 2.2rem; letter-spacing: -0.03em; margin-bottom: 0.6rem; line-height: 1.3; }
+    .tq-hero h1 span { color: var(--ai); }
+    .tq-subtitle { color: var(--muted); font-size: 1.05rem; max-width: 640px; margin: 0 auto 1rem; line-height: 1.7; }
+    .tq-meta { color: var(--muted); font-size: 0.82rem; opacity: 0.6; }
+    .tq-article { max-width: 760px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+    .tq-article h2 { font-size: 1.35rem; margin: 3rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--ai-border); color: var(--text); }
+    .tq-article h3 { font-size: 1.1rem; margin: 2rem 0 0.8rem; color: var(--text); }
+    .tq-article p { color: var(--muted); font-size: 0.94rem; line-height: 1.9; margin-bottom: 1.2rem; }
+    .tq-article em { color: var(--text); font-style: normal; font-weight: 600; }
+    .tq-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0; }
+    .tq-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; text-align: center; transition: border-color 0.3s, transform 0.2s; }
+    .tq-stat:hover { transform: translateY(-2px); border-color: var(--ai-border); }
+    .tq-stat-number { font-size: 1.8rem; font-weight: 800; color: var(--ai); display: block; }
+    .tq-stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; display: block; }
+    .tq-highlight { background: linear-gradient(135deg, var(--ai-bg), var(--strategy-bg)); border: 1px solid var(--border); border-radius: 12px; padding: 1.8rem; margin: 2rem 0; }
+    .tq-highlight h3 { font-size: 1.05rem; margin: 0 0 0.8rem; color: var(--text); }
+    .tq-highlight p { color: var(--muted); font-size: 0.92rem; line-height: 1.8; margin-bottom: 0.8rem; }
+    .tq-highlight p:last-child { margin-bottom: 0; }
+    .tq-chain { display: flex; flex-direction: column; gap: 0.8rem; margin: 1.5rem 0; }
+    .tq-chain-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem 1.5rem; display: flex; gap: 1rem; align-items: flex-start; transition: border-color 0.3s; }
+    .tq-chain-item:hover { border-color: var(--ai-border); }
+    .tq-chain-num { font-size: 0.75rem; font-weight: 700; color: var(--ai); background: var(--ai-bg); border: 1px solid var(--ai-border); border-radius: 6px; padding: 0.3rem 0.6rem; flex-shrink: 0; margin-top: 0.1rem; white-space: nowrap; }
+    .tq-chain-content h4 { font-size: 0.95rem; margin-bottom: 0.3rem; color: var(--text); }
+    .tq-chain-content p { color: var(--muted); font-size: 0.85rem; line-height: 1.7; margin: 0; }
+    .tq-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.83rem; }
+    .tq-table th { text-align: left; padding: 0.7rem 0.7rem; border-bottom: 2px solid var(--ai-border); color: var(--text); font-size: 0.78rem; }
+    .tq-table td { padding: 0.7rem 0.7rem; border-bottom: 1px solid var(--border); color: var(--muted); line-height: 1.6; vertical-align: top; }
+    .tq-table td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
+    .tq-table-note { font-size: 0.75rem; color: var(--muted); opacity: 0.7; line-height: 1.6; margin-top: -0.8rem; margin-bottom: 1.5rem; }
+    .tq-sources { font-size: 0.78rem; color: var(--muted); opacity: 0.75; line-height: 1.8; margin: 2rem 0; padding: 1.2rem 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+    .tq-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 2rem 0 1rem; }
+    .tq-tag { font-size: 0.72rem; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 0.25rem 0.8rem; }
+    .back-home { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--ai); text-decoration: none; font-size: 0.88rem; margin-bottom: 2rem; transition: opacity 0.2s; }
+    .back-home:hover { opacity: 0.7; }
+    @media (max-width: 600px) {
+      .tq-hero h1 { font-size: 1.6rem; }
+      .tq-stats { grid-template-columns: 1fr; }
+      .tq-table { font-size: 0.72rem; }
+      .tq-table th, .tq-table td { padding: 0.5rem 0.35rem; }
+    }
+  
+    .ref { font-size: 0.72rem; vertical-align: super; text-decoration: none; color: var(--ai); margin-left: 1px; }
+    .src-pub { font-size: 0.72rem; opacity: 0.8; word-break: break-all; }
+    .refs td { font-size: 0.78rem; }
+    .refs td:first-child { white-space: nowrap; }
+    .refs a { color: var(--ai); }
+    .tq-table.wide { font-size: 0.78rem; }
+    .tq-note-box { border-left: 3px solid var(--ai-border); padding: 0.4rem 1rem; margin: 1.2rem 0; color: var(--muted); font-size: 0.85rem; line-height: 1.8; }
+    .tq-article ul { color: var(--muted); font-size: 0.92rem; line-height: 1.85; margin: 0 0 1.2rem 1.2rem; }
+    .tq-article li { margin-bottom: 0.4rem; }
+    @media (max-width: 600px) { .tq-table.wide, .refs { display: block; overflow-x: auto; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="../../index.html" class="nav-link">Home</a>
+      <a href="../../index.html#insights" class="nav-link">Insights</a>
+      <span class="nav-divider"></span>
+      <a href="../../en/insights/neocloud-data-storage/index.html" class="nav-link nav-lang">EN</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="tq-hero">
+      <div>
+        <span class="tq-badge">Industry Report · AI Infrastructure</span>
+        <h1><span>NeoCloud 엔터프라이즈 데이터 스토리지</span><br>— 시장 구조, 비용 모델, 도입 판단 기준</h1>
+        <p class="tq-subtitle">CoreWeave와 Nebius의 공개 가격표·문서·공시를 직접 읽고, 1 PB 비용과 송신 분기점, GPU 가동 시간 환산, 계약 전 위험을 계산해 정리했습니다. 모든 수치에 출처 번호를 붙였습니다.</p>
+        <p class="tq-meta">우지환 · 2026년 12월</p>
+      </div>
+    </section>
+
+    <article class="tq-article">
+      <a href="../../index.html#insights" class="back-home">← 홈으로</a>
+
+      <h2>한 장 요약</h2>
+      <p>이 보고서는 NeoCloud(GPU 중심 AI 전문 클라우드)에 엔터프라이즈 데이터를 두려는 기술·구매 책임자가 스토리지 구조와 비용, 계약 위험을 판단할 때 쓰는 근거를 정리합니다. 모든 수치는 2026년 12월 11일에 확인한 공개 1차 자료에서 가져왔고, 계산은 가정을 밝힌 필자 계산입니다. 확인하지 못한 항목은 마지막 절에 따로 적었습니다.</p>
+      <div class="tq-stats">
+        <div class="tq-stat"><span class="tq-stat-number">4.7배</span><span class="tq-stat-label">2030년 NeoCloud 시장 전망 최대·최소 격차 ($53.4B ~ $250B) <a class="ref" href="#ref-1">[1]</a><a class="ref" href="#ref-2">[2]</a><a class="ref" href="#ref-3">[3]</a></span></div>
+        <div class="tq-stat"><span class="tq-stat-number">54%</span><span class="tq-stat-label">CoreWeave 2026년 3분기 매출 중 고객 A·B 두 곳의 비중 <a class="ref" href="#ref-5">[5]</a></span></div>
+        <div class="tq-stat"><span class="tq-stat-number">1.01배</span><span class="tq-stat-label">GPU 1,024장의 가동 시간 1%포인트 가치 ÷ 1 PB Hot 스토리지 월 비용 (CoreWeave 정가 기준) <a class="ref" href="#ref-7">[7]</a></span></div>
+      </div>
+      <ul>
+        <li><em>시장 규모는 점이 아니라 범위로 써야 합니다.</em> 2030년 전망은 $53.4B(Gartner의 AI 클라우드 시장 $267B 중 20%)에서 $250B 초과(ABI Research)까지 4.7배 벌어집니다. 세 기관의 시장 정의가 서로 같은지는 본문을 읽지 못해 확인하지 못했습니다. <a class="ref" href="#ref-1">[1]</a><a class="ref" href="#ref-2">[2]</a><a class="ref" href="#ref-3">[3]</a></li>
+        <li><em>공급자는 빠르게 크지만 재무 구조가 얇습니다.</em> CoreWeave의 2026년 3분기 매출은 $3.661B로 전년 동기 대비 168% 늘었고 수주잔고는 $132.5B입니다. 같은 분기 영업이익률은 5.7%, 순이자비용은 매출의 23.1%, 부채 원금은 $47.5B입니다. <a class="ref" href="#ref-4">[4]</a><a class="ref" href="#ref-5">[5]</a></li>
+        <li><em>보관 단가보다 송신(egress)과 계층 구조가 총비용을 가릅니다.</em> 1 PB를 두고 월 송신이 저장량의 4.6%를 넘으면 AWS S3 Standard 총비용이 CoreWeave AI Object Storage를 넘어섭니다(균형 이용 패턴, 요청 수수료 제외, 필자 계산). 송신 규모가 이보다 작거나 컴퓨트가 같은 클라우드 안에 있으면 결론이 달라질 수 있습니다. <a class="ref" href="#ref-7">[7]</a><a class="ref" href="#ref-17">[17]</a><a class="ref" href="#ref-18">[18]</a></li>
+        <li><em>성능 프리미엄은 GPU 시간으로 환산해 평가해야 합니다.</em> Nebius Enhanced Throughput의 100 TB 프리미엄은 월 $9,530이고, H200 1,024장 클러스터 가동 시간 0.24%포인트를 되찾으면 본전입니다(필자 계산). <a class="ref" href="#ref-13">[13]</a><a class="ref" href="#ref-15">[15]</a></li>
+        <li><em>내구성 책임의 범위를 문서로 확인해야 합니다.</em> CoreWeave 문서는 내구성 99.999999999%를 설계 목표이지 서비스 약속이 아니라고 적고, 버킷은 선택한 가용 영역(AZ) 안에서만 보호되며 다른 AZ나 외부로 자동 복제·백업하지 않는다고 밝힙니다. <a class="ref" href="#ref-8">[8]</a></li>
+        <li><em>사업자가 내놓은 성능 수치는 조건부입니다.</em> CoreWeave 자체 벤치마크의 GPU당 2.3 GiB/s는 캐시가 채워진 뒤 읽기 구간 값이고, 쓰기는 측정하지 않았습니다. 사업자 간 독립 비교 벤치마크는 찾지 못했습니다. <a class="ref" href="#ref-10">[10]</a></li>
+      </ul>
+
+      <h2>1. 시장: 무엇이 얼마나 큰가</h2>
+      <p>Synergy Research는 NeoCloud를 GPU 중심의 고성능 인프라를 AI 워크로드용으로 제공하는 신생·특화 클라우드 플랫폼으로 정의하고, 현재 의미 있는 매출을 내는 곳으로 CoreWeave, Crusoe, Lambda, Nebius, OpenAI를 꼽습니다. <a class="ref" href="#ref-1">[1]</a> 같은 보도자료에서 2025년 2분기 NeoCloud 매출은 $5B를 넘어 전년 동기 대비 205% 늘었고, 2025년 연간 $23B 이상이 될 것으로 전망됩니다.</p>
+      <table class="tq-table wide">
+        <thead><tr><th>기관</th><th>2025년</th><th>2030년</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td>Synergy Research <a class="ref" href="#ref-1">[1]</a></td><td>$23B 이상 (전망)</td><td>약 $180B</td><td>2025→2030 단순 연평균 복리 성장률 50.9% (필자 계산)</td></tr>
+          <tr><td>ABI Research <a class="ref" href="#ref-2">[2]</a></td><td>$42B (GPUaaS)</td><td>$250B 초과</td><td>2025년 값이 Synergy의 1.83배. 연평균 42.9% (필자 계산)</td></tr>
+          <tr><td>Gartner <a class="ref" href="#ref-3">[3]</a></td><td>확인하지 못함</td><td>$267B × 20% = $53.4B</td><td>분모는 Gartner의 'AI 클라우드 시장'. NeoCloud 매출과 같은 범위인지 확인하지 못함</td></tr>
+        </tbody>
+      </table>
+      <p class="tq-table-note">Synergy는 연평균 69% 성장을 제시하지만, 2025년 $23B에서 2030년 $180B로 가는 복리 성장률은 50.9%입니다. 차이가 나는 이유(연도별 성장률의 산술평균인지 등)는 유료 보고서 본문을 읽지 못해 확인하지 못했습니다.</p>
+      <p>이 격차의 의미는 단순합니다. 시장 규모 숫자는 공급자 선택의 근거가 될 수 없고, 한 기관의 숫자를 단일 값으로 인용하면 틀릴 수 있다는 것입니다. 구매 결정에는 시장 전망보다 아래의 공급자 재무와 계약 조건이 더 직접적인 근거가 됩니다.</p>
+
+      <h2>2. 공급자 재무 구조가 구매자에게 뜻하는 것</h2>
+      <p>CoreWeave 매출은 2023년 $229M, 2024년 $1,915M, 2025년 $5,131M으로 커졌습니다(전년 대비 8.4배, 2.7배). <a class="ref" href="#ref-6">[6]</a> 2026년 3분기 매출은 $3,661M로 168% 증가했고 연간 매출 가이던스는 $13.0B ~ $13.3B입니다. 수주잔고 $132.5B는 가이던스 중간값의 10.1배입니다. 가동 전력은 1.7 GW 이상, 계약 전력은 4.6 GW 이상입니다. <a class="ref" href="#ref-4">[4]</a></p>
+      <table class="tq-table wide">
+        <thead><tr><th>지표 (CoreWeave, 2026년 3분기 또는 가이던스)</th><th>값</th><th>산출</th></tr></thead>
+        <tbody>
+          <tr><td>고객 A / 고객 B 매출 비중</td><td>24% / 30% (합계 54%)</td><td>10-Q 공시. 2025년 3분기에는 고객 A가 67% <a class="ref" href="#ref-5">[5]</a></td></tr>
+          <tr><td>미국 고객 주소지 매출 비중</td><td>93.9% (전년 동기 93.8%)</td><td>$3,437M ÷ $3,661M <a class="ref" href="#ref-5">[5]</a></td></tr>
+          <tr><td>영업이익률</td><td>5.7%</td><td>$207M ÷ $3,661M <a class="ref" href="#ref-5">[5]</a></td></tr>
+          <tr><td>순이자비용 / 매출</td><td>23.1%</td><td>$846M ÷ $3,661M <a class="ref" href="#ref-5">[5]</a></td></tr>
+          <tr><td>순손실률</td><td>-19.4%</td><td>$709M ÷ $3,661M <a class="ref" href="#ref-5">[5]</a></td></tr>
+          <tr><td>부채 원금 / 3분기 연환산 매출</td><td>3.2배</td><td>$47,505M ÷ ($3,661M × 4). 2027년 만기 도래 원금 $10,974M <a class="ref" href="#ref-5">[5]</a></td></tr>
+          <tr><td>2026년 설비투자 가이던스 / 매출 가이던스</td><td>2.9배</td><td>중간값 $38B ÷ $13.15B <a class="ref" href="#ref-4">[4]</a></td></tr>
+          <tr><td>계약 전력 / 가동 전력</td><td>2.7배</td><td>4.6 GW ÷ 1.7 GW <a class="ref" href="#ref-4">[4]</a></td></tr>
+        </tbody>
+      </table>
+      <p class="tq-table-note">10-Q는 고객 A~D 표기가 기간마다 다른 고객일 수 있다고 밝힙니다. 따라서 "2025년 3분기 67%였던 최대 고객이 30%로 줄었다"는 식으로 같은 고객의 추이로 읽을 수 없습니다.</p>
+      <p>Nebius의 2026년 3분기 매출은 $980.8M로 전년 동기 $146.1M의 571%입니다. <a class="ref" href="#ref-16">[16]</a> 이 숫자의 내역(일회성 매출 포함 여부)은 보도자료 본문을 읽지 못해 확인하지 못했습니다.</p>
+      <div class="tq-highlight">
+        <h3>구매자에게 주는 시사점</h3>
+        <p>이 지표들이 공급자의 부실을 예측하지는 않습니다. 다만 두 가지는 계약서에 반영해야 합니다. 첫째, 매출의 54%가 고객 두 곳에서 나오므로 대형 고객의 조달 결정이 용량 배분과 가격에 영향을 줄 수 있습니다. 둘째, 이자 부담이 매출의 23% 수준이므로 장기 계약에서 데이터 반출 권리, 종료 후 데이터 반환 기간, 사업자 재무 악화 시의 통지·이전 지원 조항이 일반 클라우드 계약보다 더 중요합니다.</p>
+      </div>
+
+      <h2>3. 스토리지 구조: NeoCloud는 무엇을 파는가</h2>
+      <p>SemiAnalysis의 ClusterMAX는 GPU 클라우드를 열 가지 기준(보안, 수명주기, 오케스트레이션, 스토리지, 네트워킹, 신뢰성, 모니터링, 가격, 파트너십, 가용성)으로 평가합니다. <a class="ref" href="#ref-26">[26]</a> 스토리지 기준의 내용은 다음과 같습니다. <a class="ref" href="#ref-19">[19]</a> 스토리지 기준이 요구하는 핵심: 병렬 파일시스템(예: Weka, DDN, VAST) 기본 제공, 관리형 S3 호환 객체 스토리지, Kubernetes의 ReadWriteMany 볼륨, 자동 백업과 보존 정책, 리전 간 복제나 백업, 랜섬웨어 대비 불변(WORM) 저장, 스토리지 계층별 내구성·가용성 SLA 공개, 고객 관리 키(CMK) 암호화, 체크포인트 내구성 보장. <a class="ref" href="#ref-19">[19]</a> CoreWeave는 ClusterMAX Platinum을 세 차례 연속 받은 유일한 사업자라고 밝힙니다. <a class="ref" href="#ref-4">[4]</a></p>
+      <div class="tq-chain">
+        <div class="tq-chain-item"><span class="tq-chain-num">계층 1</span><div class="tq-chain-content"><h4>GPU 노드의 로컬 NVMe 캐시</h4><p>CoreWeave의 LOTA는 GPU 노드 로컬 NVMe에 자주 읽는 객체를 캐시하고, 객체의 일부만 읽어도 객체 전체를 캐시합니다. <a class="ref" href="#ref-10">[10]</a> CoreWeave의 벤치마크 글은 캐시에 올라온 데이터를 읽을 때의 성능이 전적으로 GPU 노드 로컬 스토리지 성능에 달려 있다고 설명합니다.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">계층 2</span><div class="tq-chain-content"><h4>관리형 객체 스토리지 (S3 호환)</h4><p>CoreWeave AI Object Storage와 Nebius Object Storage가 여기에 해당합니다. 둘 다 S3 호환 API를 제공합니다. <a class="ref" href="#ref-8">[8]</a><a class="ref" href="#ref-14">[14]</a> 가격은 접근 빈도 기반 자동 계층(CoreWeave Hot/Warm/Cold, Nebius Intelligent Warm/Cold)과 고정 클래스(Nebius Standard, Enhanced Throughput)로 나뉩니다. <a class="ref" href="#ref-7">[7]</a><a class="ref" href="#ref-13">[13]</a></p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">계층 3</span><div class="tq-chain-content"><h4>공유 파일시스템·병렬 파일시스템</h4><p>CoreWeave Distributed File Storage는 $0.070/GB·월, Nebius Shared Filesystem SSD는 $0.08/GiB·월입니다. <a class="ref" href="#ref-7">[7]</a><a class="ref" href="#ref-15">[15]</a> CoreWeave는 VAST Data와 $1.17B 규모의 상업 계약을 맺었고 <a class="ref" href="#ref-20">[20]</a> CoreWeave Partner Network에 VAST Data가 포함됩니다. <a class="ref" href="#ref-4">[4]</a> 병렬 파일시스템 소프트웨어(VAST, Weka, DDN)의 공개 단가는 찾지 못했습니다.</p></div></div>
+      </div>
+
+      <h2>4. 가격표: 같은 단위로 맞추기</h2>
+      <table class="tq-table wide">
+        <thead><tr><th>서비스·클래스</th><th>보관 단가 (월)</th><th>송신</th><th>요청 수수료</th><th>출처</th></tr></thead>
+        <tbody>
+          <tr><td>CoreWeave AI Object Storage Hot</td><td>$0.06/GB</td><td>무료</td><td>없음</td><td><a class="ref" href="#ref-7">[7]</a><a class="ref" href="#ref-9">[9]</a></td></tr>
+          <tr><td>CoreWeave AI Object Storage Warm</td><td>$0.03/GB</td><td>무료</td><td>없음</td><td><a class="ref" href="#ref-7">[7]</a><a class="ref" href="#ref-9">[9]</a></td></tr>
+          <tr><td>CoreWeave AI Object Storage Cold</td><td>$0.015/GB</td><td>무료</td><td>없음</td><td><a class="ref" href="#ref-7">[7]</a><a class="ref" href="#ref-9">[9]</a></td></tr>
+          <tr><td>CoreWeave AI Object Storage Archive (제한적 제공)</td><td>$0.0125/GB</td><td>무료</td><td>없음</td><td><a class="ref" href="#ref-7">[7]</a><a class="ref" href="#ref-8">[8]</a></td></tr>
+          <tr><td>CoreWeave Distributed File Storage</td><td>$0.070/GB</td><td>무료</td><td>확인하지 못함</td><td><a class="ref" href="#ref-7">[7]</a></td></tr>
+          <tr><td>Nebius Object Storage Standard</td><td>$0.0147/GiB</td><td>$0.015/GiB (인터넷·타 리전)</td><td>쓰기류 $0.0034/천 건, 읽기류 $0.00028/천 건</td><td><a class="ref" href="#ref-13">[13]</a></td></tr>
+          <tr><td>Nebius Intelligent (Warm / Cold)</td><td>$0.03 / $0.01/GiB</td><td>월평균 저장량의 3배까지 무료, 초과 시 $0.05/GiB</td><td>무료</td><td><a class="ref" href="#ref-13">[13]</a></td></tr>
+          <tr><td>Nebius Enhanced Throughput</td><td>$0.11/GiB</td><td>무료</td><td>무료</td><td><a class="ref" href="#ref-13">[13]</a><a class="ref" href="#ref-14">[14]</a></td></tr>
+          <tr><td>Nebius Shared Filesystem SSD</td><td>$0.08/GiB</td><td>확인하지 못함</td><td>확인하지 못함</td><td><a class="ref" href="#ref-15">[15]</a></td></tr>
+          <tr><td>AWS S3 Standard (us-east-1)</td><td>$0.023 / $0.022 / $0.021/GB<br>(첫 50 TB / 다음 450 TB / 500 TB 초과)</td><td>$0.09 / $0.085 / $0.07 / $0.05/GB (첫 10 TB / 다음 40 TB / 다음 100 TB / 150 TB 초과). 가격 데이터가 언급하는 '글로벌 무료 구간'은 크기가 적혀 있지 않아 계산에 넣지 않음(영향 최대 약 $9)</td><td>이 보고서에서 수집하지 않음</td><td><a class="ref" href="#ref-17">[17]</a><a class="ref" href="#ref-18">[18]</a></td></tr>
+        </tbody>
+      </table>
+      <p class="tq-table-note">단위: CoreWeave와 AWS는 가격표에 GB, Nebius는 GiB로 표기합니다. 1 GiB는 약 1.074 GB이므로 단위 차이로 생기는 오차는 최대 약 7%이며 아래 비교의 순위를 바꾸지 않는 크기입니다. 가격은 모두 정가이며 약정·협상 할인은 반영하지 않았습니다. Lambda의 가격 페이지에서는 스토리지 단가 항목을 찾지 못했습니다. <a class="ref" href="#ref-25">[25]</a></p>
+      <p>눈에 띄는 구조 두 가지가 있습니다. CoreWeave의 Hot 단가는 Cold의 4배이고, Nebius의 Enhanced Throughput는 Standard의 7.5배입니다. 같은 사업자 안에서도 클래스 선택이 단가를 한 자릿수 배수로 바꿉니다. CoreWeave의 Hot 단가는 AWS S3 Standard 첫 구간의 2.6배, Cold는 0.7배입니다. 단가만 보면 어느 쪽이 싸다고 말할 수 없고, 데이터가 어느 계층에 얼마나 머무는지가 결정합니다.</p>
+      <p>CoreWeave의 계층은 마지막 접근 시점으로 자동 분류됩니다. 최근 7일 이내 접근한 객체는 Hot, 7~30일은 Warm, 30일 이상 읽지 않은 객체는 Cold이며, 데이터를 옮기거나 성능을 바꾸지 않고 과금만 달라집니다. 업로드·읽기·복사는 모두 접근으로 계산되어 객체를 Hot으로 되돌립니다. <a class="ref" href="#ref-8">[8]</a><a class="ref" href="#ref-12">[12]</a> 따라서 7일 안에 모든 데이터를 한 번 이상 읽는 워크로드는 전부 Hot 단가를 냅니다.</p>
+
+      <h2>5. 비용 모델: 1 PB를 한 달 두면 얼마인가</h2>
+      <p>아래 표는 1 PB(1,000,000 GB 또는 GiB)를 한 달 보관할 때의 비용입니다. 세 가지 이용 패턴(계층별 데이터 비중)과 세 가지 월 송신 규모(저장량 대비 0%, 10%, 100%)를 곱했습니다. 송신은 데이터가 해당 사업자 밖(인터넷, 다른 클라우드, 다른 리전)으로 나가는 양입니다. 요청 수수료와 다른 AWS 스토리지 클래스는 넣지 않았습니다. 비율은 필자가 가정한 예시이며 실측이 아닙니다.</p>
+      <table class="tq-table"><tr><th>이용 패턴</th><th>월 송신<br>(저장량 대비)</th><th>CoreWeave<br>AI Object Storage</th><th>Nebius<br>Standard</th><th>Nebius<br>Intelligent</th><th>Nebius<br>Enhanced Throughput</th><th>AWS S3<br>Standard</th></tr><tr><td>콜드 중심 (Hot 5% / Warm 5% / Cold 90%)</td><td>0%</td><td>$18,000</td><td>$14,700</td><td>$12,000</td><td>$110,000</td><td>$21,563</td></tr><tr><td></td><td>10%</td><td>$18,000</td><td>$16,200</td><td>$12,000</td><td>$110,000</td><td>$29,382</td></tr><tr><td></td><td>100%</td><td>$18,000</td><td>$29,700</td><td>$12,000</td><td>$110,000</td><td>$75,454</td></tr><tr><td>균형 (Hot 20% / Warm 10% / Cold 70%)</td><td>0%</td><td>$25,500</td><td>$14,700</td><td>$16,000</td><td>$110,000</td><td>$21,563</td></tr><tr><td></td><td>10%</td><td>$25,500</td><td>$16,200</td><td>$16,000</td><td>$110,000</td><td>$29,382</td></tr><tr><td></td><td>100%</td><td>$25,500</td><td>$29,700</td><td>$16,000</td><td>$110,000</td><td>$75,454</td></tr><tr><td>활성 중심 (Hot 60% / Warm 20% / Cold 20%)</td><td>0%</td><td>$45,000</td><td>$14,700</td><td>$26,000</td><td>$110,000</td><td>$21,563</td></tr><tr><td></td><td>10%</td><td>$45,000</td><td>$16,200</td><td>$26,000</td><td>$110,000</td><td>$29,382</td></tr><tr><td></td><td>100%</td><td>$45,000</td><td>$29,700</td><td>$26,000</td><td>$110,000</td><td>$75,454</td></tr></table>
+      <p class="tq-table-note">계산 규칙: CoreWeave는 계층별 단가 × 비중(송신 무료). Nebius Standard는 0.0147 × 용량 + 송신 0.015 × 송신량. Nebius Intelligent는 Hot과 Warm 비중을 모두 Warm(0.03)으로, Cold는 0.01로 계산하고 송신은 저장량의 3배 이내이므로 무료. Nebius Enhanced Throughput는 0.11 × 용량(송신·요청 무료). AWS S3 Standard는 3구간 저장 단가와 4구간 인터넷 송신 단가를 적용했고 무료 구간은 넣지 않았습니다.</p>
+      <div class="tq-chain">
+        <div class="tq-chain-item"><span class="tq-chain-num">발견 1</span><div class="tq-chain-content"><h4>송신이 없으면 AWS S3 Standard 보관은 CoreWeave보다 낮을 수 있고, 송신이 생기면 뒤집힙니다</h4><p>균형 패턴에서 보관만 보면 AWS $21,563, CoreWeave $25,500입니다. 월 송신이 저장량의 4.6%를 넘으면 AWS가 더 비쌉니다. 활성 중심 패턴에서는 이 분기점이 39.1%입니다. 콜드 중심 패턴은 CoreWeave가 송신 없이도 더 쌉니다. 이 비교는 컴퓨트가 AWS 밖에 있어 데이터를 인터넷·다른 클라우드로 내보내야 하는 경우에만 해당합니다. 같은 AWS 안에서의 전송 요금은 이 보고서에서 다루지 않았습니다.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">발견 2</span><div class="tq-chain-content"><h4>송신 100%에서는 송신이 AWS 총비용의 71%입니다</h4><p>1 PB를 한 번 전부 내보내는 데 AWS는 $53,891, Nebius Standard는 $15,000, CoreWeave와 Nebius Enhanced Throughput는 0원입니다. <a class="ref" href="#ref-7">[7]</a><a class="ref" href="#ref-13">[13]</a><a class="ref" href="#ref-18">[18]</a> 대용량 데이터를 한 번에 옮길 때는 보관 단가가 아니라 이 항목이 의사결정 변수입니다.</p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">발견 3</span><div class="tq-chain-content"><h4>CoreWeave의 반입 지원(0EM)에는 용량 상한이 있습니다</h4><p>0EM은 새 스토리지 계약을 최소 2년 맺을 때 계약 총액 1달러당 4.17 GB까지 일회성 이전을 무료로 지원합니다. 1 PB를 옮기려면 계약 총액이 $239,808 이상이어야 합니다(필자 계산). <a class="ref" href="#ref-11">[11]</a> 전송은 CoreWeave가 고른 제3자 업체를 통해 이뤄집니다. <a class="ref" href="#ref-11">[11]</a></p></div></div>
+      </div>
+
+      <h2>6. 성능은 GPU 시간으로 환산해야 합니다</h2>
+      <p>스토리지 비용은 GPU 비용 옆에서 작습니다. CoreWeave HGX H200(8 GPU) 정가 시간당 $65.12를 GPU당 $8.14로 나누면, 1,024 GPU를 한 달(730시간) 쓰는 비용은 $6,084,813입니다. Nebius H200은 GPU당 $5.40로 $4,036,608입니다. <a class="ref" href="#ref-7">[7]</a><a class="ref" href="#ref-15">[15]</a> 이 클러스터에서 가동 시간 1%포인트의 가치는 CoreWeave 정가로 $60,848, Nebius로 $40,366입니다. 1 PB를 전부 Hot으로 두는 월 비용($60,000)과 비슷한 크기입니다.</p>
+      <p>이 환산은 성능 티어의 값을 판단하는 규칙을 줍니다. 프리미엄 티어를 쓰는 이유는 데이터 대기로 GPU가 노는 시간을 줄이기 위해서이므로 <em>(프리미엄 월 비용) ÷ (가동 시간 1%포인트의 월 가치)</em>가 본전이 되는 회복 폭입니다. Nebius Enhanced Throughput를 Standard 대신 쓰는 프리미엄은 100 TB에서 월 $9,530로, 위 Nebius 클러스터 가동 시간 0.24%포인트를 되찾으면 본전입니다. 1 PB 전체에 적용하면 월 $95,300로 2.36%포인트가 필요합니다. 그래서 고성능 티어는 전체 데이터가 아니라 학습 중 반복해서 읽는 작업 집합(working set)에만 쓰는 편이 비용 효율적입니다. <a class="ref" href="#ref-13">[13]</a><a class="ref" href="#ref-14">[14]</a></p>
+      <p class="tq-table-note">전제: 정가 기준, 클러스터 크기 1,024 GPU와 월 730시간은 필자의 예시 가정입니다. CoreWeave는 약정 사용 시 정가 대비 최대 60% 할인이 있다고 밝히며, 60% 할인을 적용하면 1%포인트의 가치는 $24,339로 내려갑니다. <a class="ref" href="#ref-7">[7]</a></p>
+      <p>규모 감각을 위해 모델 상태 크기를 덧붙입니다. 혼합정밀도 Adam 학습의 모델 상태는 파라미터당 16바이트입니다(2Ψ+2Ψ+KΨ, K=12). <a class="ref" href="#ref-23">[23]</a> 이를 전부 저장한다고 가정하면 7B 모델은 0.11 TB, 70B는 1.12 TB, 400B는 6.4 TB입니다(필자 계산, 실제 체크포인트에 무엇을 담는지에 따라 달라지는 상한 가정). 체크포인트 주기가 짧고 모델이 클수록 쓰기 성능이 GPU 가동 시간에 직접 영향을 줍니다.</p>
+
+      <h2>7. 성능 주장을 읽는 법</h2>
+      <p>CoreWeave는 AI Object Storage가 GPU당 7 GB/s 처리량을 낸다고 밝혔고 <a class="ref" href="#ref-9">[9]</a><a class="ref" href="#ref-11">[11]</a> 같은 회사의 벤치마크 글은 GPU당 2 GB/s 이상을 제목으로 씁니다. <a class="ref" href="#ref-10">[10]</a> 7 GB/s의 측정 조건은 찾지 못했고, 벤치마크 글이 보고한 실측값(GPU당 2.3 GiB/s)과도 다릅니다. 벤치마크의 실제 설계와 결과는 다음과 같습니다. <a class="ref" href="#ref-10">[10]</a></p>
+      <ul>
+        <li>H200 GPU 노드 20대(GPU 160장), 노드당 1 TiB 로컬 캐시로 전체 캐시 20 TiB. Warp 도구가 무작위 데이터로 객체 50 MiB를 노드당 10,000개 썼습니다.</li>
+        <li>캐시가 채워지는 첫 1분은 합계 약 24 GiB/s(노드당 1.2), 캐시가 찬 뒤는 368 GiB/s(노드당 18.4, GPU당 2.3)로 15.3배 차이가 납니다.</li>
+        <li>데이터 총량은 약 9.5 TiB로 캐시 20 TiB의 48%입니다(글의 설계값에서 필자가 계산). 즉 데이터 전체가 캐시에 들어가는 조건입니다. 작업 집합이 캐시보다 크면 이 값이 나온다고 볼 수 없습니다.</li>
+        <li>측정은 읽기만 했고, GPU가 직접 읽지 않고 CPU가 I/O를 했으며, 쓰기 성능(체크포인트에 중요)은 다음 단계로 미뤘다고 글에 적혀 있습니다.</li>
+      </ul>
+      <p>Nebius도 Enhanced Throughput가 Standard·Intelligent 대비 (큰 객체에서) 지연 2배 개선, 저장 용량당 처리량 최대 10배 개선이라고 밝히며 버킷과 클라이언트가 같은 리전일 때라는 조건만 적었을 뿐 측정 방법과 결과는 문서에 없습니다. Standard·Intelligent 클래스는 테넌트당 리전별 20 GBps로 제한됩니다. <a class="ref" href="#ref-14">[14]</a> 사업자 간 독립 비교 벤치마크는 찾지 못했으므로 이 보고서는 성능 순위를 매기지 않습니다. 구매 전에는 자사 객체 크기, 접근 패턴, 작업 집합 크기로 개념검증(PoC)을 해야 합니다.</p>
+
+      <h2>8. 계약 전에 확인할 위험</h2>
+      <table class="tq-table wide">
+        <thead><tr><th>항목</th><th>문서에 적힌 내용</th><th>구매자가 물을 것</th></tr></thead>
+        <tbody>
+          <tr><td>내구성의 범위</td><td>CoreWeave AI Object Storage는 연간 객체 손실을 1천억 개당 1개 미만으로 설계했으나 "설계 목표이며 서비스 약속이 아니다". SLA는 가용성만 다룬다. 버킷은 선택한 AZ 안에서만 보호되고 다른 AZ·외부로 자동 복제나 백업이 없다. Archive 클래스는 데이터센터 밖에 저장될 수 있다. <a class="ref" href="#ref-8">[8]</a></td><td>원본(system of record)을 어디에 둘 것인가. 다중 AZ 설계를 사업자가 지원하는지, 그 비용은 얼마인지. ClusterMAX 스토리지 기준의 백업·리전 간 복제 항목과 대조.</td></tr>
+          <tr><td>암호화</td><td>저장 데이터는 AES-256 기본 암호화. 객체 메타데이터(버킷 이름, 객체 키, 태그)는 기본적으로 암호화하지 않음. 고객 제공 키(SSE-C)는 추가 비용 없이 지원. LOTA 노드 내부 통신은 기본 암호화되지 않고 네트워크 분리에 의존. <a class="ref" href="#ref-8">[8]</a></td><td>객체 이름과 태그에 민감 정보를 쓰지 않는 규칙. 키 관리 책임 경계. LOTA 구간의 네트워크 분리 증빙.</td></tr>
+          <tr><td>송신 한도</td><td>Nebius Intelligent의 무료 송신은 월평균 저장량의 3배까지이며 초과하면 대역폭 제한이나 과금이 있을 수 있다. <a class="ref" href="#ref-13">[13]</a> CoreWeave 0EM은 2년 계약과 용량 상한이 붙는다. <a class="ref" href="#ref-11">[11]</a></td><td>실제 월 송신량 추정치와 한도의 비교. 종료 시 반출 비용.</td></tr>
+          <tr><td>고객 집중</td><td>CoreWeave 매출의 54%가 고객 두 곳. <a class="ref" href="#ref-5">[5]</a></td><td>용량 부족 시 우선순위 규칙, 가격 인상 조항.</td></tr>
+          <tr><td>재무 구조</td><td>부채 원금 $47.5B, 2027년 만기 도래 $10.97B. <a class="ref" href="#ref-5">[5]</a></td><td>재무 악화 시 통지, 데이터 반환·이전 지원 기간.</td></tr>
+          <tr><td>스토리지 원가 변동</td><td>2026년 3분기 상위 5개 기업용 SSD 업체 합산 매출은 $55.69B로 전 분기 대비 48.2% 증가했고 계약 가격은 약 20% 올랐다. <a class="ref" href="#ref-21">[21]</a> TrendForce는 분기별 계약 가격 인상 전망을 8~13%로 낮췄고 2027년 1분기 NAND 계약 가격이 0~5% 내릴 것으로 본다. <a class="ref" href="#ref-22">[22]</a> CoreWeave는 Solidigm과 기업용 SSD 용량의 우선 공급 다년 계약을 맺었다. <a class="ref" href="#ref-4">[4]</a></td><td>저장 단가의 고정 기간과 재조정 조건. 원가가 내려갈 때 단가가 따라 내려가는 조항이 있는지.</td></tr>
+        </tbody>
+      </table>
+      <p class="tq-table-note">가격 전망은 분기 계약 가격의 방향에 관한 것이며, 사업자의 스토리지 소비자 가격이 이를 따라간다는 근거는 이 보고서에서 확인하지 못했습니다.</p>
+
+      <h2>9. 권고: 상황별 판단 규칙</h2>
+      <div class="tq-highlight">
+        <h3>분석에서 나온 규칙 (예시 가정 아래의 필자 판단)</h3>
+        <p><em>1. 원본과 작업 사본을 나눕니다.</em> 규제나 내구성 요구가 있는 데이터의 원본은 다중 AZ 내구성이 문서로 보장된 곳에 두고, NeoCloud에는 학습·추론용 작업 사본을 둡니다. CoreWeave 문서의 AZ 범위 설명이 근거입니다. <a class="ref" href="#ref-8">[8]</a></p>
+        <p><em>2. 월 송신 비율을 계약 전에 추정합니다.</em> 컴퓨트가 AWS 밖에 있고 데이터 원본이 AWS에 있다면, 위 표의 분기점(4.6%~39.1%)과 자사 추정치를 비교합니다. 추정치가 분기점보다 훨씬 작으면 송신 요금은 결정 요인이 아닙니다.</p>
+        <p><em>3. 성능 티어는 본전 회복 폭으로 평가합니다.</em> 프리미엄 월 비용을 가동 시간 1%포인트의 월 가치로 나누어, 자사 PoC에서 측정한 가동 시간 개선이 그 값보다 큰지 봅니다.</p>
+        <p><em>4. 이용 패턴을 먼저 측정합니다.</em> CoreWeave의 계층은 접근 이력으로 정해지므로, 현재 데이터의 7일·30일 접근 비중을 알아야 월 비용을 예측할 수 있습니다.</p>
+        <p><em>5. 계약에 반영할 항목.</em> 데이터 반출 권리와 비용, 종료 후 데이터 반환 기간, 내구성·백업 책임의 문서화, 저장 단가 고정 기간과 재조정 조건, 용량 우선순위, 사업자 재무 악화 시 통지.</p>
+      </div>
+      <p>시장 조사 설문 한 건은 NeoCloud 도입이 이미 넓다는 인상을 줍니다. 2025년 7월 HostingAdvice 설문(CIO.com 인용)에서 응답자의 25%가 NeoCloud를 폭넓게 쓰고 34%가 시험 중이며 21%가 6개월 안에 도입할 계획이라고 답했습니다. 다만 응답자 수와 표본 추출 방식이 기사에 없고, 호스팅 리뷰 사이트의 조사이므로 기업 전체의 도입률로 읽을 수 없습니다. <a class="ref" href="#ref-24">[24]</a></p>
+
+      <h2>10. 확인하지 못한 것</h2>
+      <ul>
+        <li>NeoCloud 사업자의 스토리지 매출과 매출 비중. CoreWeave 공시에서 스토리지 매출은 별도로 공시되지 않았습니다. <a class="ref" href="#ref-5">[5]</a></li>
+        <li>NeoCloud 매출 중 일반 기업 고객의 비중. 공시는 상위 고객 두 곳의 합 54%만 알려 줍니다.</li>
+        <li>Gartner와 ABI Research 보도·블로그의 본문(검색 결과 요약문만 열람), Nebius 보도자료 본문(페이지 403), Synergy의 연평균 성장률 산식. <a class="ref" href="#ref-2">[2]</a><a class="ref" href="#ref-3">[3]</a><a class="ref" href="#ref-16">[16]</a></li>
+        <li>VAST, Weka, DDN의 공개 단가, Lambda·Crusoe의 스토리지 단가, CoreWeave Distributed File Storage의 요청 수수료와 성능. <a class="ref" href="#ref-25">[25]</a></li>
+        <li>CoreWeave가 말한 GPU당 7 GB/s의 측정 근거. <a class="ref" href="#ref-9">[9]</a><a class="ref" href="#ref-11">[11]</a></li>
+        <li>사업자 간 독립 성능 비교. 따라서 성능 순위를 제시하지 않았습니다.</li>
+        <li>AWS의 요청 수수료와 S3 Standard 외 스토리지 클래스. 이 보고서의 AWS 열은 S3 Standard 단일 클래스 기준이며 AWS의 최적 구성이 아닙니다.</li>
+        <li>GB와 GiB의 정확한 단위 정의(CoreWeave 가격표). 최대 약 7% 오차 가능성.</li>
+        <li>NeoCloud 시장에서 스토리지 구매를 직접 다룬 기업 구매자 조사. 찾지 못했습니다.</li>
+      </ul>
+
+      <div class="tq-highlight">
+        <h3>방법</h3>
+        <p>2026년 12월 11일에 사업자 공식 가격표·문서, SEC 공시, 분석기관 보도자료, AWS Price List API를 직접 열어 수치를 옮겼고, 모든 파생 수치(비율, 비용, 분기점, GPU 시간 환산)는 스크립트로 계산해 결과 파일에서 가져왔습니다. 손으로 쓴 숫자는 없습니다. 열람 범위가 요약문뿐인 자료는 아래 출처 표에 따로 표시했습니다. 표기 규칙: 출처 번호가 붙은 값은 외부 자료에서 옮긴 것, '필자 계산'은 그 외부 값으로 계산한 것, 이용 패턴 비율·클러스터 크기(1,024 GPU)·월 730시간·1 PB는 필자가 정한 시나리오 가정(외부 자료가 아님), 권고는 필자 판단입니다. 이 글은 투자·구매 자문이 아니며, 예시 시나리오의 가정(이용 패턴 비율, 클러스터 크기)은 필자의 선택이므로 독자의 값으로 바꿔 계산해야 합니다.</p>
+      </div>
+
+      <h2>출처</h2>
+      <table class="tq-table refs"><tr><th>번호</th><th>자료와 위치</th><th>성격</th><th>열람 범위 (2026-12-11 확인) / 사용한 내용</th></tr><tr id="ref-1"><td>[1]</td><td>Neoclouds Currently Growing by Over 200% per Year; Will Reach $180 Billion in Revenues by 2030 (2025-10-13)<br><span class="src-pub">Synergy Research Group · <a href="https://www.srgresearch.com/articles/neoclouds-currently-growing-by-over-200-per-year-will-reach-180-billion-in-revenues-by-2030" rel="noopener nofollow">https://www.srgresearch.com/articles/neoclouds-currently-growing-by-over-200-per-year-will-reach-180-billion-in-revenues-by-2030</a></span></td><td>1차(분석기관 보도자료)</td><td>전문 열람<br><span class="src-pub">definition, 2025 estimate, 2030 forecast, average-growth statement</span></td></tr><tr id="ref-2"><td>[2]</td><td>Profiling Seven Leading Neocloud Companies<br><span class="src-pub">ABI Research · <a href="https://www.abiresearch.com/blog/leading-neocloud-companies" rel="noopener nofollow">https://www.abiresearch.com/blog/leading-neocloud-companies</a></span></td><td>1차(분석기관 블로그)</td><td>검색 결과 요약문만 열람<br><span class="src-pub">GPUaaS $42B (2025), above $250B (2030). Body and definition not read</span></td></tr><tr id="ref-3"><td>[3]</td><td>Gartner Predicts Neocloud Providers Will Capture 20% of the $267 Billion AI Cloud Market by 2030 (2026-06-23)<br><span class="src-pub">Gartner · <a href="https://www.gartner.com/en/newsroom/press-releases/2026-06-23-gartner-predicts-neocloud-providers-will-capture-20-percent-of-the-267-billion-dollar-ai-cloud-market-by-2030" rel="noopener nofollow">https://www.gartner.com/en/newsroom/press-releases/2026-06-23-gartner-predicts-neocloud-providers-will-capture-20-percent-of-the-267-billion-dollar-ai-cloud-market-by-2030</a></span></td><td>1차(분석기관 보도자료)</td><td>검색 결과 요약문만 열람(페이지 403)<br><span class="src-pub">20%, $267B, definition sentence. Body not read</span></td></tr><tr id="ref-4"><td>[4]</td><td>CoreWeave Reports Strong Third Quarter 2026 Results (2026-11-10)<br><span class="src-pub">CoreWeave, Inc. (Business Wire) · <a href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/default.aspx" rel="noopener nofollow">https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/default.aspx</a></span></td><td>1차(기업 보도자료)</td><td>전문 열람<br><span class="src-pub">revenue, backlog, power, guidance, ClusterMAX, Solidigm agreement</span></td></tr><tr id="ref-5"><td>[5]</td><td>CoreWeave Form 10-Q, quarter ended 2026-09-30 (accession 0001769628-26-000465)<br><span class="src-pub">U.S. SEC EDGAR · <a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm" rel="noopener nofollow">https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm</a></span></td><td>1차(공시)</td><td>income statement, significant customers, geographic revenue, debt tables read<br><span class="src-pub">customer A/B shares, geographic revenue, debt principal and maturities</span></td></tr><tr id="ref-6"><td>[6]</td><td>CoreWeave Form 10-K, fiscal year 2025 (accession 0001769628-26-000104)<br><span class="src-pub">U.S. SEC EDGAR · <a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm" rel="noopener nofollow">https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm</a></span></td><td>1차(공시)</td><td>income statement read<br><span class="src-pub">revenue 2023 to 2025</span></td></tr><tr id="ref-7"><td>[7]</td><td>CoreWeave Pricing<br><span class="src-pub">CoreWeave · <a href="https://wf.coreweave.com/pricing" rel="noopener nofollow">https://wf.coreweave.com/pricing</a></span></td><td>1차(공식 가격표)</td><td>storage and HGX H200 rows read (2026-12-11)<br><span class="src-pub">AI Object Storage Hot/Warm/Cold/Archive, Distributed File Storage, egress, HGX H200 8-GPU hourly price, committed-use discount text</span></td></tr><tr id="ref-8"><td>[8]</td><td>About CoreWeave AI Object Storage<br><span class="src-pub">CoreWeave docs · <a href="https://docs.coreweave.com/products/storage/object-storage/about" rel="noopener nofollow">https://docs.coreweave.com/products/storage/object-storage/about</a></span></td><td>1차(공식 문서)</td><td>전문 열람<br><span class="src-pub">durability scope, availability SLA scope, encryption, tier billing rules</span></td></tr><tr id="ref-9"><td>[9]</td><td>CoreWeave Unveils AI Object Storage (2025-10-16)<br><span class="src-pub">CoreWeave · <a href="https://coreweave.com/news/coreweave-unveils-ai-object-storage-redefining-how-ai-workloads-access-and-scale-data" rel="noopener nofollow">https://coreweave.com/news/coreweave-unveils-ai-object-storage-redefining-how-ai-workloads-access-and-scale-data</a></span></td><td>1차(기업 보도자료)</td><td>전문 열람<br><span class="src-pub">no egress or request fees, 75% cost-reduction claim; page description mentions 7 GB/s throughput</span></td></tr><tr id="ref-10"><td>[10]</td><td>Benchmark Results: CoreWeave AI Object Storage Delivers 2+ GB/s per GPU<br><span class="src-pub">CoreWeave blog · <a href="https://coreweave.com/blog/benchmark-results-coreweave-ai-object-storage-delivers-2-gb-s-per-gpu-throughput-across-any-number-of-gpus" rel="noopener nofollow">https://coreweave.com/blog/benchmark-results-coreweave-ai-object-storage-delivers-2-gb-s-per-gpu-throughput-across-any-number-of-gpus</a></span></td><td>1차(사업자 자체 벤치마크)</td><td>전문 열람<br><span class="src-pub">benchmark design and results. Not independently verified</span></td></tr><tr id="ref-11"><td>[11]</td><td>CoreWeave Zero Egress Migration (0EM) Program<br><span class="src-pub">CoreWeave · <a href="https://coreweave.com/products/storage/zero-egress-migration-program" rel="noopener nofollow">https://coreweave.com/products/storage/zero-egress-migration-program</a></span></td><td>1차(공식 프로그램 페이지)</td><td>footnote conditions read<br><span class="src-pub">two-year minimum storage contract, 4.17 GB per USD of contract value cap; states 7 GB/s per GPU throughput</span></td></tr><tr id="ref-12"><td>[12]</td><td>CoreWeave AI Object Storage Usage-Based Billing (release note 2025-10-31)<br><span class="src-pub">CoreWeave docs · <a href="https://docs.coreweave.com/release-notes/ai-object-storage-usage-based-billing" rel="noopener nofollow">https://docs.coreweave.com/release-notes/ai-object-storage-usage-based-billing</a></span></td><td>1차(공식 문서)</td><td>전문 열람<br><span class="src-pub">Hot/Warm/Cold classification rule</span></td></tr><tr id="ref-13"><td>[13]</td><td>Pricing in Object Storage<br><span class="src-pub">Nebius docs · <a href="https://docs.nebius.com/object-storage/resources/pricing" rel="noopener nofollow">https://docs.nebius.com/object-storage/resources/pricing</a></span></td><td>1차(공식 가격 문서)</td><td>전문 열람(2026-12-11)<br><span class="src-pub">per-class storage price, requests, egress</span></td></tr><tr id="ref-14"><td>[14]</td><td>Storage classes in Object Storage<br><span class="src-pub">Nebius docs · <a href="https://docs.nebius.com/object-storage/storage-classes" rel="noopener nofollow">https://docs.nebius.com/object-storage/storage-classes</a></span></td><td>1차(공식 문서)</td><td>전문 열람<br><span class="src-pub">throughput limits, Enhanced Throughput description</span></td></tr><tr id="ref-15"><td>[15]</td><td>Compute pricing in Nebius AI Cloud<br><span class="src-pub">Nebius docs · <a href="https://docs.nebius.com/compute/resources/pricing" rel="noopener nofollow">https://docs.nebius.com/compute/resources/pricing</a></span></td><td>1차(공식 가격 문서)</td><td>H200 and Shared Filesystem rows read<br><span class="src-pub">H200 hourly price, Shared Filesystem SSD price</span></td></tr><tr id="ref-16"><td>[16]</td><td>Nebius reports third quarter 2026 financial results (2026-11-12)<br><span class="src-pub">Nebius Group N.V. (Business Wire) · <a href="https://www.businesswire.com/news/home/20261112208769/en/Nebius-reports-third-quarter-2026-financial-results" rel="noopener nofollow">https://www.businesswire.com/news/home/20261112208769/en/Nebius-reports-third-quarter-2026-financial-results</a></span></td><td>1차(기업 보도자료)</td><td>검색 결과 요약문만 열람(페이지 403)<br><span class="src-pub">Q3 revenue $980.8M vs $146.1M a year earlier</span></td></tr><tr id="ref-17"><td>[17]</td><td>AWS Price List API, Amazon S3, us-east-1 (publicationDate 2026-12-10T17:55:31Z)<br><span class="src-pub">Amazon Web Services · <a href="https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/us-east-1/index.json" rel="noopener nofollow">https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/us-east-1/index.json</a></span></td><td>1차(공식 가격 데이터)</td><td>S3 Standard storage tiers parsed<br><span class="src-pub">$0.023 / $0.022 / $0.021 per GB-month</span></td></tr><tr id="ref-18"><td>[18]</td><td>AWS Price List API, AWS Data Transfer, us-east-1 (publicationDate 2026-12-10T23:28:59Z)<br><span class="src-pub">Amazon Web Services · <a href="https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSDataTransfer/current/us-east-1/index.json" rel="noopener nofollow">https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSDataTransfer/current/us-east-1/index.json</a></span></td><td>1차(공식 가격 데이터)</td><td>internet egress tiers parsed<br><span class="src-pub">$0.09 / $0.085 / $0.07 / $0.05 per GB; 100 GB free tier</span></td></tr><tr id="ref-19"><td>[19]</td><td>Storage, ClusterMAX Evaluation Criteria<br><span class="src-pub">SemiAnalysis ClusterMAX · <a href="https://clustermax.semianalysis.com/criteria/storage" rel="noopener nofollow">https://clustermax.semianalysis.com/criteria/storage</a></span></td><td>1차(공개 평가 기준)</td><td>전문 열람<br><span class="src-pub">storage evaluation items</span></td></tr><tr id="ref-20"><td>[20]</td><td>VAST Data Secures Commercial Partnership Deal with CoreWeave for $1.17 Billion (2025-11-06)<br><span class="src-pub">VAST Data (GlobeNewswire) · <a href="https://www.globenewswire.com/news-release/2025/11/06/3182647/0/en/vast-data-secures-commercial-partnership-deal-with-coreweave-for-1-17-billion-to-power-the-next-generation-of-ai.html" rel="noopener nofollow">https://www.globenewswire.com/news-release/2025/11/06/3182647/0/en/vast-data-secures-commercial-partnership-deal-with-coreweave-for-1-17-billion-to-power-the-next-generation-of-ai.html</a></span></td><td>1차(기업 보도자료)</td><td>검색 결과 요약문만 열람<br><span class="src-pub">$1.17 billion commercial agreement</span></td></tr><tr id="ref-21"><td>[21]</td><td>Combined Revenue of the Global Top Five Enterprise SSD Brands Grew by 48.2% QoQ in 3Q26 (2026-12-07)<br><span class="src-pub">TrendForce · <a href="https://www.trendforce.com/presscenter/news/20261207-13341.html" rel="noopener nofollow">https://www.trendforce.com/presscenter/news/20261207-13341.html</a></span></td><td>1차(분석기관 보도자료)</td><td>전문 열람<br><span class="src-pub">3Q26 enterprise SSD revenue and price change</span></td></tr><tr id="ref-22"><td>[22]</td><td>SanDisk Flags Softer Consumer Demand ... (news, 2026-12-11)<br><span class="src-pub">TrendForce · <a href="https://www.trendforce.com/news/2026/12/11/news-sandisk-flags-softer-consumer-demand-over-past-2-3-months-sees-flat-to-slightly-lower-bit-demand-in-2027/" rel="noopener nofollow">https://www.trendforce.com/news/2026/12/11/news-sandisk-flags-softer-consumer-demand-over-past-2-3-months-sees-flat-to-slightly-lower-bit-demand-in-2027/</a></span></td><td>1차(분석기관 뉴스)</td><td>전문 열람<br><span class="src-pub">lowered 4Q26 price-increase forecast; 1Q27 NAND price outlook</span></td></tr><tr id="ref-23"><td>[23]</td><td>ZeRO: Memory Optimizations Toward Training Trillion Parameter Models (arXiv:1910.02054)<br><span class="src-pub">Rajbhandari et al. · <a href="https://arxiv.org/abs/1910.02054" rel="noopener nofollow">https://arxiv.org/abs/1910.02054</a></span></td><td>1차(논문)</td><td>PDF 전문 열람<br><span class="src-pub">mixed-precision Adam model states 16 bytes per parameter (2+2+K, K=12)</span></td></tr><tr id="ref-24"><td>[24]</td><td>Neoclouds gain market traction by providing GPUs on demand (CIO.com)<br><span class="src-pub">CIO.com (cites a 2025-07 HostingAdvice survey) · <a href="https://www.cio.com/article/4042394/neoclouds-gain-market-traction-by-providing-gpus-on-demand.html" rel="noopener nofollow">https://www.cio.com/article/4042394/neoclouds-gain-market-traction-by-providing-gpus-on-demand.html</a></span></td><td>2차(언론이 인용한 설문)</td><td>기사 열람<br><span class="src-pub">respondent count and sampling method are not stated in the article</span></td></tr><tr id="ref-25"><td>[25]</td><td>Lambda Pricing<br><span class="src-pub">Lambda · <a href="https://lambda.com/pricing" rel="noopener nofollow">https://lambda.com/pricing</a></span></td><td>1차(공식 가격표)</td><td>searched for a storage row<br><span class="src-pub">GPU prices only; no storage price row found</span></td></tr><tr id="ref-26"><td>[26]</td><td>ClusterMAX Overview, GPU Cloud Rating Methodology<br><span class="src-pub">SemiAnalysis ClusterMAX · <a href="https://www.clustermax.ai/overview" rel="noopener nofollow">https://www.clustermax.ai/overview</a></span></td><td>1차(공개 평가 방법론)</td><td>검색 결과 요약문만 열람<br><span class="src-pub">ten evaluation criteria list</span></td></tr></table>
+
+      <div class="tq-tags">
+        <span class="tq-tag">NeoCloud</span>
+        <span class="tq-tag">AI 스토리지</span>
+        <span class="tq-tag">CoreWeave</span>
+        <span class="tq-tag">Nebius</span>
+        <span class="tq-tag">객체 스토리지</span>
+        <span class="tq-tag">송신 비용</span>
+        <span class="tq-tag">Industry Report</span>
+      </div>
+
+      <div style="margin:2.5rem 0 1rem;padding:2rem;background:linear-gradient(135deg,var(--ai-bg),var(--strategy-bg));border:1px solid var(--ai-border);border-radius:12px;text-align:center;">
+        <h3 style="font-size:1.05rem;margin:0 0 .6rem;color:var(--text);">이 주제로 강연·기고·자문이 필요하시다면</h3>
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:0 0 1.2rem;">기업 임원 대상 강연, 산업 보고서 기고, 기술 전략 자문을 진행합니다.</p>
+        <a href="mailto:jihwan.woo@gmail.com" onclick="gtag('event','contact_click',{link_location:'insight_cta_kr',page_path:location.pathname})" style="display:inline-block;color:#fff;background:var(--ai);text-decoration:none;font-size:.92rem;font-weight:600;border-radius:8px;padding:.7rem 1.6rem;">연락하기</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>© 2026 Jihwan Woo</p>
+  <p style="margin-top:.4rem;">공개 정보를 바탕으로 쓴 필자 개인의 견해이며 소속 기관의 공식 입장과 무관합니다.</p>
+  </footer>
+</body>
+</html>
