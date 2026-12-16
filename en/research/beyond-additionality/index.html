@@ -72,6 +72,15 @@
     .tq-sources { font-size: 0.78rem; color: var(--muted); opacity: 0.75; line-height: 1.8; margin: 2rem 0; padding: 1.2rem 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
     .tq-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 2rem 0 1rem; }
     .tq-tag { font-size: 0.72rem; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 0.25rem 0.8rem; }
+    .rs-ga { margin:1.5rem 0 2rem; width:min(1040px,calc(100vw - 2rem)); position:relative; left:50%; transform:translateX(-50%); }
+    .rs-ga-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:#0b0b0f; -webkit-overflow-scrolling:touch; }
+    .rs-ga-wrap img { display:block; width:100%; min-width:760px; height:auto; }
+    .rs-ga figcaption { color:var(--muted); font-size:.76rem; line-height:1.65; margin-top:.6rem; opacity:.8; }
+    .rs-hl { background:var(--surface); border:1px solid var(--ai-border); border-radius:12px; padding:1.3rem 1.5rem; margin:1.5rem 0; }
+    .rs-hl h3 { color:var(--text); font-size:1rem; margin:0 0 .6rem; }
+    .rs-hl ul { margin:0; padding-left:1.2rem; }
+    .rs-hl li { color:var(--muted); font-size:.9rem; line-height:1.75; margin-bottom:.35rem; }
+    .rs-hl li::marker { color:var(--ai); }
     .back-home { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--ai); text-decoration: none; font-size: 0.88rem; margin-bottom: 2rem; transition: opacity 0.2s; }
     .back-home:hover { opacity: 0.7; }
     @media (max-width: 600px) {
@@ -129,6 +138,20 @@
 
       <p class="rp-q">For more than thirty years researchers have asked, "Does public support increase firm innovation?" This study changes the question: <em>"Does it matter whether the type of support a firm receives fits its strategy?"</em></p>
       <div class="rp-btns"><a class="primary" href="https://www.sciencedirect.com/science/article/pii/S0160791X26003507" target="_blank" rel="noopener" onclick="gtag('event','paper_click',{link_type:'sciencedirect',page_path:location.pathname})">Read the article (ScienceDirect)</a><a href="https://doi.org/10.1016/j.techsoc.2026.103561" target="_blank" rel="noopener" onclick="gtag('event','paper_click',{link_type:'doi',page_path:location.pathname})">DOI</a><a href="https://github.com/jihwanw/policy-strategy-alignment-kis2024" target="_blank" rel="noopener" onclick="gtag('event','paper_click',{link_type:'github',page_path:location.pathname})">Replication code (GitHub)</a></div>
+
+      <h2>At a glance: the research framework</h2>
+      <div class="rs-hl"><h3>Highlights</h3>
+        <ul>
+          <li>The study asks whether the type of support fits a firm’s strategy (alignment), not how much support it received.</li>
+          <li>Aligned firms had a 6.2 percentage point higher probability of business-process innovation (preferred model, p = 0.022).</li>
+          <li>Product innovation showed no difference; the link was stronger for firms facing more uncertainty.</li>
+          <li>The result is an association, not a causal effect, from one cross-section of Korean manufacturing.</li>
+        </ul>
+      </div>
+      <figure class="rs-ga">
+        <div class="rs-ga-wrap"><a href="../../../assets/images/research/beyond-additionality-framework-en.svg"><img src="../../../assets/images/research/beyond-additionality-framework-en.svg" alt="Graphical abstract: four firm strategy types and seven government support tools define alignment; aligned firms had a 6.2 percentage point higher probability of business-process innovation, no difference for product innovation, and the result is an association rather than a causal effect." width="1200" height="800" loading="lazy"></a></div>
+        <figcaption>Figure. Research framework. Click the figure for the original; on narrow screens, scroll sideways.</figcaption>
+      </figure>
 
       <h2>1. Why this question</h2>
       <p>Governments support firm innovation through R&amp;D grants, tax credits, technology support, workforce training, certification and public procurement. The dominant research tradition, the additionality literature, has treated support as a question of <em>how much</em>, and its results are mixed: some studies find large effects, others almost none.</p>

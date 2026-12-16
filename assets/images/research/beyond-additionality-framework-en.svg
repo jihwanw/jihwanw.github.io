@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" lang="en" font-family="'Segoe UI','Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR',system-ui,sans-serif">
+<title>Framework: does support that fits a firm&#x27;s strategy change innovation?</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9999aa"/></marker></defs>
+<rect width="1200" height="800" rx="16" fill="#0b0b0f"/>
+<text x="40" y="52.0" font-size="25" fill="#e8e8ec" font-weight="700" text-anchor="start">Framework: does support that fits a firm&#x27;s strategy change innovation?</text>
+<text x="40" y="84.0" font-size="15" fill="#9999aa" font-weight="400" text-anchor="start">Not how much support a firm received, but whether the support fit its strategy</text>
+<rect x="40" y="112" width="340" height="196" rx="12" fill="#13131e" stroke="#252538"/>
+<text x="58" y="144.0" font-size="16" fill="#e8e8ec" font-weight="700" text-anchor="start">Four firm strategy types</text>
+<circle cx="66" cy="169" r="6" fill="#6c63ff"/>
+<text x="82" y="174.0" font-size="14" fill="#e8e8ec" font-weight="700" text-anchor="start">Explorer</text>
+<text x="202" y="174.0" font-size="12" fill="#9999aa" font-weight="400" text-anchor="start">New products and</text>
+<text x="202" y="188.4" font-size="12" fill="#9999aa" font-weight="400" text-anchor="start">customers</text>
+<text x="364" y="174" font-size="13" fill="#6c63ff" font-weight="700" text-anchor="end">13.2%</text>
+<circle cx="66" cy="203" r="6" fill="#00c9a7"/>
+<text x="82" y="208.0" font-size="14" fill="#e8e8ec" font-weight="700" text-anchor="start">Exploiter</text>
+<text x="202" y="208.0" font-size="12" fill="#9999aa" font-weight="400" text-anchor="start">Existing products</text>
+<text x="202" y="222.4" font-size="12" fill="#9999aa" font-weight="400" text-anchor="start">and customers</text>
+<text x="364" y="208" font-size="13" fill="#00c9a7" font-weight="700" text-anchor="end">18.8%</text>
+<circle cx="66" cy="237" r="6" fill="#f7b731"/>
+<text x="82" y="242.0" font-size="14" fill="#e8e8ec" font-weight="700" text-anchor="start">Ambidextrous</text>
+<text x="202" y="242.0" font-size="12" fill="#9999aa" font-weight="400" text-anchor="start">Both scores high</text>
+<text x="364" y="242" font-size="13" fill="#f7b731" font-weight="700" text-anchor="end">38.3%</text>
+<circle cx="66" cy="271" r="6" fill="#7a7a90"/>
+<text x="82" y="276.0" font-size="14" fill="#e8e8ec" font-weight="700" text-anchor="start">Reactive</text>
+<text x="202" y="276.0" font-size="12" fill="#9999aa" font-weight="400" text-anchor="start">Both scores low</text>
+<text x="364" y="276" font-size="13" fill="#7a7a90" font-weight="700" text-anchor="end">29.8%</text>
+<rect x="820" y="112" width="340" height="196" rx="12" fill="#13131e" stroke="#252538"/>
+<text x="838" y="144.0" font-size="16" fill="#e8e8ec" font-weight="700" text-anchor="start">Seven government support tools</text>
+<circle cx="846" cy="173" r="6" fill="#6c63ff"/>
+<text x="862" y="178.0" font-size="14" fill="#6c63ff" font-weight="700" text-anchor="start">Exploration-oriented</text>
+<text x="862" y="200.0" font-size="13" fill="#e8e8ec" font-weight="400" text-anchor="start">R&amp;D subsidy · technical support ·</text>
+<text x="862" y="218.2" font-size="13" fill="#e8e8ec" font-weight="400" text-anchor="start">financial guarantee</text>
+<circle cx="846" cy="253.39999999999998" r="6" fill="#00c9a7"/>
+<text x="862" y="258.4" font-size="14" fill="#00c9a7" font-weight="700" text-anchor="start">Exploitation-oriented</text>
+<text x="862" y="280.4" font-size="13" fill="#e8e8ec" font-weight="400" text-anchor="start">Tax credit · workforce training ·</text>
+<text x="862" y="298.6" font-size="13" fill="#e8e8ec" font-weight="400" text-anchor="start">certification · public procurement</text>
+<rect x="420" y="112" width="360" height="196" rx="12" fill="rgba(108,99,255,.12)" stroke="#6c63ff" stroke-width="2"/>
+<text x="600" y="146.0" font-size="17" fill="#c9c5ff" font-weight="700" text-anchor="middle">Alignment (policy–strategy)</text>
+<rect x="440" y="170" width="320" height="30" rx="8" fill="#13131e" stroke="#6c63ff" stroke-opacity=".6"/>
+<text x="600" y="190" font-size="13.5" fill="#e8e8ec" font-weight="600" text-anchor="middle">Explorer + exploration-oriented support</text>
+<rect x="440" y="206" width="320" height="30" rx="8" fill="#13131e" stroke="#6c63ff" stroke-opacity=".6"/>
+<text x="600" y="226" font-size="13.5" fill="#e8e8ec" font-weight="600" text-anchor="middle">Exploiter + exploitation-oriented support</text>
+<rect x="440" y="242" width="320" height="30" rx="8" fill="#13131e" stroke="#6c63ff" stroke-opacity=".6"/>
+<text x="600" y="262" font-size="13.5" fill="#e8e8ec" font-weight="600" text-anchor="middle">Ambidextrous + both kinds</text>
+<text x="600" y="292" font-size="13" fill="#9999aa" text-anchor="middle">Otherwise: misaligned</text>
+<line x1="384" y1="210.0" x2="416" y2="210.0" stroke="#9999aa" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="816" y1="210.0" x2="784" y2="210.0" stroke="#9999aa" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="40" y="336" width="250" height="86" rx="10" fill="#13131e" stroke="#252538" stroke-width="1"/>
+<text x="56" y="370" font-size="22" font-weight="800" fill="#e8e8ec">4,595</text>
+<text x="56" y="392.0" font-size="12" fill="#9999aa" font-weight="400" text-anchor="start">All manufacturing firms (2024</text>
+<text x="56" y="407.6" font-size="12" fill="#9999aa" font-weight="400" text-anchor="start">Korean Innovation Survey, STEPI)</text>
+<line x1="296" y1="379" x2="324" y2="379" stroke="#9999aa" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="330" y="336" width="250" height="86" rx="10" fill="#13131e" stroke="#252538" stroke-width="1"/>
+<text x="346" y="370" font-size="22" font-weight="800" fill="#e8e8ec">1,676</text>
+<text x="346" y="392.0" font-size="12" fill="#9999aa" font-weight="400" text-anchor="start">Firms receiving government support</text>
+<text x="346" y="407.6" font-size="12" fill="#9999aa" font-weight="400" text-anchor="start">(36.5%)</text>
+<line x1="586" y1="379" x2="614" y2="379" stroke="#9999aa" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="620" y="336" width="250" height="86" rx="10" fill="#13131e" stroke="#252538" stroke-width="1"/>
+<text x="636" y="370" font-size="22" font-weight="800" fill="#e8e8ec">1,365</text>
+<text x="636" y="392.0" font-size="12" fill="#9999aa" font-weight="400" text-anchor="start">Supported firms with a clear</text>
+<text x="636" y="407.6" font-size="12" fill="#9999aa" font-weight="400" text-anchor="start">strategy (Reactive excluded)</text>
+<line x1="876" y1="379" x2="904" y2="379" stroke="#9999aa" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="910" y="336" width="250" height="86" rx="10" fill="#13131e" stroke="#00c9a7" stroke-width="1.6"/>
+<text x="926" y="370" font-size="22" font-weight="800" fill="#00c9a7">1,021 / 344</text>
+<text x="926" y="392.0" font-size="12" fill="#9999aa" font-weight="400" text-anchor="start">Aligned / misaligned</text>
+<text x="40" y="452.0" font-size="13" fill="#9999aa" font-weight="400" text-anchor="start">Selection bias handled with a Heckman two-step model; robustness tested with propensity-score matching, an instrument, Oster analysis and reclassification</text>
+<rect x="40" y="490" width="360" height="200" rx="12" fill="#13131e" stroke="#00c9a7" stroke-width="1.6"/>
+<text x="60" y="526.0" font-size="15" fill="#00c9a7" font-weight="700" text-anchor="start">Business-process innovation</text>
+<text x="60" y="580" font-size="38" font-weight="800" fill="#e8e8ec">+6.2 pp</text>
+<text x="60" y="616.0" font-size="13.5" fill="#9999aa" font-weight="400" text-anchor="start">Higher probability for aligned firms</text>
+<text x="60" y="635.6" font-size="13.5" fill="#9999aa" font-weight="400" text-anchor="start">(preferred model, p = 0.022, N = 1,365). Base</text>
+<text x="60" y="655.1" font-size="13.5" fill="#9999aa" font-weight="400" text-anchor="start">model +8.4 pp</text>
+<rect x="420" y="490" width="360" height="200" rx="12" fill="#13131e" stroke="#7a7a90" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="440" y="526.0" font-size="15" fill="#7a7a90" font-weight="700" text-anchor="start">Product innovation</text>
+<text x="440" y="580" font-size="38" font-weight="800" fill="#e8e8ec">No difference</text>
+<text x="440" y="616.0" font-size="13.5" fill="#9999aa" font-weight="400" text-anchor="start">Not statistically significant</text>
+<rect x="800" y="490" width="360" height="200" rx="12" fill="#13131e" stroke="#f7b731" stroke-width="1.6"/>
+<text x="820" y="526.0" font-size="15" fill="#f7b731" font-weight="700" text-anchor="start">Under high uncertainty</text>
+<text x="820" y="580" font-size="38" font-weight="800" fill="#e8e8ec">Stronger link</text>
+<text x="820" y="616.0" font-size="13.5" fill="#9999aa" font-weight="400" text-anchor="start">Alignment and business-process innovation,</text>
+<text x="820" y="635.6" font-size="13.5" fill="#9999aa" font-weight="400" text-anchor="start">β = +0.087, p = 0.003</text>
+<rect x="40" y="710" width="1120" height="44" rx="10" fill="none" stroke="#f7b731" stroke-dasharray="6 5"/>
+<text x="600" y="737.0" font-size="14" fill="#e8e8ec" font-weight="600" text-anchor="middle">An association, not a causal effect. Matching (+2.7 pp, p = 0.519) and reclassifying the tax credit (−1.2 pp, p = 0.724) leave the result uncertain.</text>
+<text x="600" y="782.0" font-size="11.5" fill="#9999aa" font-weight="400" text-anchor="middle">Woo (2027), Technology in Society 90, 103561. Cross-section, self-reported measures, Korean manufacturing.</text>
+</svg>
