@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" lang="en" font-family="'Segoe UI','Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR',system-ui,sans-serif">
+<title>Framework: separate four questions before interpreting a score</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9999aa"/></marker></defs>
+<rect width="1200" height="760" rx="16" fill="#0b0b0f"/>
+<text x="40" y="52.0" font-size="25" fill="#e8e8ec" font-weight="700" text-anchor="start">Framework: separate four questions before interpreting a score</text>
+<text x="40" y="84.0" font-size="15" fill="#9999aa" font-weight="400" text-anchor="start">Inspect the request the model actually received before reading any output</text>
+<rect x="40" y="112" width="230" height="150" rx="12" fill="#13131e" stroke="#252538"/>
+<text x="56" y="146.0" font-size="16" fill="#e8e8ec" font-weight="700" text-anchor="start">Researcher&#x27;s design</text>
+<text x="56" y="168.4" font-size="16" fill="#e8e8ec" font-weight="700" text-anchor="start">table</text>
+<text x="56" y="200.8" font-size="13" fill="#9999aa" font-weight="400" text-anchor="start">Property to test: source and</text>
+<text x="56" y="219.0" font-size="13" fill="#9999aa" font-weight="400" text-anchor="start">ownership of an inserted</text>
+<text x="56" y="237.2" font-size="13" fill="#9999aa" font-weight="400" text-anchor="start">paragraph</text>
+<rect x="320" y="112" width="360" height="150" rx="12" fill="rgba(108,99,255,.12)" stroke="#6c63ff" stroke-width="2"/>
+<text x="500" y="146.0" font-size="16" fill="#c9c5ff" font-weight="700" text-anchor="middle">Request-side check (response-blind)</text>
+<rect x="337" y="174" width="74" height="64" rx="8" fill="#13131e" stroke="#6c63ff" stroke-opacity=".6"/>
+<text x="374" y="192" font-size="11" fill="#6c63ff" font-weight="700" text-anchor="middle">01</text>
+<text x="374" y="214.0" font-size="13" fill="#e8e8ec" font-weight="600" text-anchor="middle">Literal</text>
+<rect x="421" y="174" width="74" height="64" rx="8" fill="#13131e" stroke="#6c63ff" stroke-opacity=".6"/>
+<text x="458" y="192" font-size="11" fill="#6c63ff" font-weight="700" text-anchor="middle">02</text>
+<text x="458" y="214.0" font-size="13" fill="#e8e8ec" font-weight="600" text-anchor="middle">Identity</text>
+<rect x="505" y="174" width="74" height="64" rx="8" fill="#13131e" stroke="#6c63ff" stroke-opacity=".6"/>
+<text x="542" y="192" font-size="11" fill="#6c63ff" font-weight="700" text-anchor="middle">03</text>
+<text x="542" y="214.0" font-size="13" fill="#e8e8ec" font-weight="600" text-anchor="middle">Linkage</text>
+<rect x="589" y="174" width="74" height="64" rx="8" fill="#13131e" stroke="#6c63ff" stroke-opacity=".6"/>
+<text x="626" y="192" font-size="11" fill="#6c63ff" font-weight="700" text-anchor="middle">04</text>
+<text x="626" y="214.0" font-size="13" fill="#e8e8ec" font-weight="600" text-anchor="middle">Evidence</text>
+<rect x="730" y="112" width="230" height="150" rx="12" fill="#13131e" stroke="#252538"/>
+<text x="746" y="146.0" font-size="16" fill="#e8e8ec" font-weight="700" text-anchor="start">Exact request sent to</text>
+<text x="746" y="168.4" font-size="16" fill="#e8e8ec" font-weight="700" text-anchor="start">the model</text>
+<text x="746" y="200.8" font-size="13" fill="#9999aa" font-weight="400" text-anchor="start">Stored serialized string</text>
+<rect x="1010" y="112" width="150" height="150" rx="12" fill="#13131e" stroke="#252538"/>
+<text x="1085" y="146.0" font-size="16" fill="#e8e8ec" font-weight="700" text-anchor="middle">Score</text>
+<text x="1026" y="174.0" font-size="13" fill="#9999aa" font-weight="400" text-anchor="start">Integer</text>
+<text x="1026" y="192.2" font-size="13" fill="#9999aa" font-weight="400" text-anchor="start">exploration and</text>
+<text x="1026" y="210.4" font-size="13" fill="#9999aa" font-weight="400" text-anchor="start">exploitation</text>
+<text x="1026" y="228.6" font-size="13" fill="#9999aa" font-weight="400" text-anchor="start">scores</text>
+<line x1="274" y1="187.0" x2="316" y2="187.0" stroke="#9999aa" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="684" y1="187.0" x2="726" y2="187.0" stroke="#9999aa" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="964" y1="187.0" x2="1006" y2="187.0" stroke="#9999aa" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="40" y="300" width="265" height="380" rx="12" fill="#13131e" stroke="#6c63ff" stroke-width="1.6"/>
+<circle cx="70" cy="332" r="16" fill="#6c63ff"/><text x="70" y="338" font-size="16" font-weight="700" fill="#0b0b0f" text-anchor="middle">1</text>
+<text x="96" y="339" font-size="20" font-weight="700" fill="#e8e8ec">Delivery</text>
+<text x="58" y="380.0" font-size="15" fill="#6c63ff" font-weight="700" text-anchor="start">Was the intended property in</text>
+<text x="58" y="401.0" font-size="15" fill="#6c63ff" font-weight="700" text-anchor="start">the request?</text>
+<text x="58" y="432.0" font-size="11" fill="#9999aa" font-weight="700" text-anchor="start">Evidence needed</text>
+<text x="58" y="452.0" font-size="13" fill="#e8e8ec" font-weight="400" text-anchor="start">Request-side check</text>
+<line x1="58" y1="474.2" x2="287" y2="474.2" stroke="#252538"/>
+<text x="58" y="492.2" font-size="11" fill="#9999aa" font-weight="700" text-anchor="start">This study</text>
+<circle cx="62" cy="509.20000000000005" r="3" fill="#6c63ff"/>
+<text x="74" y="514.2" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">Unmarked requests 40/40: no</text>
+<text x="74" y="532.8" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">‘other firm’ assignment</text>
+<circle cx="62" cy="554.46" r="3" fill="#6c63ff"/>
+<text x="74" y="559.5" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">Explicit requests 280/280:</text>
+<text x="74" y="578.1" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">passed</text>
+<circle cx="62" cy="599.72" r="3" fill="#6c63ff"/>
+<text x="74" y="604.7" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">Requests linked to call</text>
+<text x="74" y="623.4" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">records 5,280/5,280</text>
+<rect x="325" y="300" width="265" height="380" rx="12" fill="#13131e" stroke="#00c9a7" stroke-width="1.6"/>
+<circle cx="355" cy="332" r="16" fill="#00c9a7"/><text x="355" y="338" font-size="16" font-weight="700" fill="#0b0b0f" text-anchor="middle">2</text>
+<text x="381" y="339" font-size="20" font-weight="700" fill="#e8e8ec">Response</text>
+<text x="343" y="380.0" font-size="15" fill="#00c9a7" font-weight="700" text-anchor="start">Did the score respond to that</text>
+<text x="343" y="401.0" font-size="15" fill="#00c9a7" font-weight="700" text-anchor="start">input?</text>
+<text x="343" y="432.0" font-size="11" fill="#9999aa" font-weight="700" text-anchor="start">Evidence needed</text>
+<text x="343" y="452.0" font-size="13" fill="#e8e8ec" font-weight="400" text-anchor="start">Score contrast, original vs.</text>
+<text x="343" y="470.2" font-size="13" fill="#e8e8ec" font-weight="400" text-anchor="start">edited</text>
+<line x1="343" y1="492.4" x2="572" y2="492.4" stroke="#252538"/>
+<text x="343" y="510.4" font-size="11" fill="#9999aa" font-weight="700" text-anchor="start">This study</text>
+<circle cx="347" cy="527.4" r="3" fill="#00c9a7"/>
+<text x="359" y="532.4" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">Unmarked insertion +4.53</text>
+<text x="359" y="551.0" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">(GPT-5.6-sol)</text>
+<circle cx="347" cy="572.66" r="3" fill="#00c9a7"/>
+<text x="359" y="577.7" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">Explicit ‘other firm’ label</text>
+<text x="359" y="596.3" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">−0.24</text>
+<circle cx="347" cy="617.92" r="3" fill="#00c9a7"/>
+<text x="359" y="622.9" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">A response, not evidence of</text>
+<text x="359" y="641.5" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">understanding</text>
+<rect x="610" y="300" width="265" height="380" rx="12" fill="#13131e" stroke="#f7b731" stroke-width="1.6"/>
+<circle cx="640" cy="332" r="16" fill="#f7b731"/><text x="640" y="338" font-size="16" font-weight="700" fill="#0b0b0f" text-anchor="middle">3</text>
+<text x="666" y="339" font-size="20" font-weight="700" fill="#e8e8ec">Repeatability</text>
+<text x="628" y="380.0" font-size="15" fill="#f7b731" font-weight="700" text-anchor="start">Same setup, same result?</text>
+<text x="628" y="411.0" font-size="11" fill="#9999aa" font-weight="700" text-anchor="start">Evidence needed</text>
+<text x="628" y="431.0" font-size="13" fill="#e8e8ec" font-weight="400" text-anchor="start">Repeated calls, dates, settings</text>
+<line x1="628" y1="453.2" x2="857" y2="453.2" stroke="#252538"/>
+<text x="628" y="471.2" font-size="11" fill="#9999aa" font-weight="700" text-anchor="start">This study</text>
+<circle cx="632" cy="488.2" r="3" fill="#f7b731"/>
+<text x="644" y="493.2" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">fable-5 July vs. December</text>
+<text x="644" y="511.8" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">exact match 52.6%</text>
+<circle cx="632" cy="533.46" r="3" fill="#f7b731"/>
+<text x="644" y="538.5" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">A model name does not fix the</text>
+<text x="644" y="557.1" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">instrument</text>
+<rect x="895" y="300" width="265" height="380" rx="12" fill="#13131e" stroke="#7a7a90" stroke-width="1.6" stroke-dasharray="6 5"/>
+<circle cx="925" cy="332" r="16" fill="#7a7a90"/><text x="925" y="338" font-size="16" font-weight="700" fill="#0b0b0f" text-anchor="middle">4</text>
+<text x="951" y="339" font-size="20" font-weight="700" fill="#e8e8ec">Accuracy</text>
+<text x="913" y="380.0" font-size="15" fill="#7a7a90" font-weight="700" text-anchor="start">Does it agree with an</text>
+<text x="913" y="401.0" font-size="15" fill="#7a7a90" font-weight="700" text-anchor="start">external criterion?</text>
+<text x="913" y="432.0" font-size="11" fill="#9999aa" font-weight="700" text-anchor="start">Evidence needed</text>
+<text x="913" y="452.0" font-size="13" fill="#e8e8ec" font-weight="400" text-anchor="start">Independently built reference</text>
+<text x="913" y="470.2" font-size="13" fill="#e8e8ec" font-weight="400" text-anchor="start">labels</text>
+<line x1="913" y1="492.4" x2="1142" y2="492.4" stroke="#252538"/>
+<text x="913" y="510.4" font-size="11" fill="#9999aa" font-weight="700" text-anchor="start">Untested</text>
+<circle cx="917" cy="527.4" r="3" fill="#7a7a90"/>
+<text x="929" y="532.4" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">Not collected in this study</text>
+<circle cx="917" cy="554.03" r="3" fill="#7a7a90"/>
+<text x="929" y="559.0" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">No accuracy or error-rate</text>
+<text x="929" y="577.7" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">claim</text>
+<text x="600" y="712.0" font-size="16" fill="#e8e8ec" font-weight="700" text-anchor="middle">However far a score moves, a missing input is still missing. Claim only as far as the evidence reaches.</text>
+<text x="600" y="740.0" font-size="11.5" fill="#9999aa" font-weight="400" text-anchor="middle">Overview of a submitted manuscript (Behavior Research Methods). Not yet peer reviewed; not a final conclusion.</text>
+</svg>

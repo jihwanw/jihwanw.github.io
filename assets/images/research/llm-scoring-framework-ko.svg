@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" lang="ko" font-family="'Segoe UI','Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR',system-ui,sans-serif">
+<title>연구 프레임워크: 점수를 해석하기 전에 네 가지 질문을 분리한다</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9999aa"/></marker></defs>
+<rect width="1200" height="760" rx="16" fill="#0b0b0f"/>
+<text x="40" y="52.0" font-size="25" fill="#e8e8ec" font-weight="700" text-anchor="start">연구 프레임워크: 점수를 해석하기 전에 네 가지 질문을 분리한다</text>
+<text x="40" y="84.0" font-size="15" fill="#9999aa" font-weight="400" text-anchor="start">모델 출력을 보기 전에, 모델이 실제로 받은 요청부터 검사합니다</text>
+<rect x="40" y="112" width="230" height="150" rx="12" fill="#13131e" stroke="#252538"/>
+<text x="56" y="146.0" font-size="16" fill="#e8e8ec" font-weight="700" text-anchor="start">연구자의 설계표</text>
+<text x="56" y="178.4" font-size="13" fill="#9999aa" font-weight="400" text-anchor="start">시험하려는 속성: 삽입 문단의</text>
+<text x="56" y="196.6" font-size="13" fill="#9999aa" font-weight="400" text-anchor="start">출처와 소유 관계</text>
+<rect x="320" y="112" width="360" height="150" rx="12" fill="rgba(108,99,255,.12)" stroke="#6c63ff" stroke-width="2"/>
+<text x="500" y="146.0" font-size="16" fill="#c9c5ff" font-weight="700" text-anchor="middle">요청 단계 검사 (점수 비열람)</text>
+<rect x="337" y="174" width="74" height="64" rx="8" fill="#13131e" stroke="#6c63ff" stroke-opacity=".6"/>
+<text x="374" y="192" font-size="11" fill="#6c63ff" font-weight="700" text-anchor="middle">01</text>
+<text x="374" y="214.0" font-size="13" fill="#e8e8ec" font-weight="600" text-anchor="middle">문구 일치</text>
+<rect x="421" y="174" width="74" height="64" rx="8" fill="#13131e" stroke="#6c63ff" stroke-opacity=".6"/>
+<text x="458" y="192" font-size="11" fill="#6c63ff" font-weight="700" text-anchor="middle">02</text>
+<text x="458" y="214.0" font-size="13" fill="#e8e8ec" font-weight="600" text-anchor="middle">문단</text>
+<text x="458" y="230.2" font-size="13" fill="#e8e8ec" font-weight="600" text-anchor="middle">동일성</text>
+<rect x="505" y="174" width="74" height="64" rx="8" fill="#13131e" stroke="#6c63ff" stroke-opacity=".6"/>
+<text x="542" y="192" font-size="11" fill="#6c63ff" font-weight="700" text-anchor="middle">03</text>
+<text x="542" y="214.0" font-size="13" fill="#e8e8ec" font-weight="600" text-anchor="middle">호출 기록</text>
+<text x="542" y="230.2" font-size="13" fill="#e8e8ec" font-weight="600" text-anchor="middle">연결</text>
+<rect x="589" y="174" width="74" height="64" rx="8" fill="#13131e" stroke="#6c63ff" stroke-opacity=".6"/>
+<text x="626" y="192" font-size="11" fill="#6c63ff" font-weight="700" text-anchor="middle">04</text>
+<text x="626" y="214.0" font-size="13" fill="#e8e8ec" font-weight="600" text-anchor="middle">증거 묶음</text>
+<rect x="730" y="112" width="230" height="150" rx="12" fill="#13131e" stroke="#252538"/>
+<text x="746" y="146.0" font-size="16" fill="#e8e8ec" font-weight="700" text-anchor="start">모델이 실제로 받은 요청</text>
+<text x="746" y="178.4" font-size="13" fill="#9999aa" font-weight="400" text-anchor="start">저장된 직렬화 문자열</text>
+<rect x="1010" y="112" width="150" height="150" rx="12" fill="#13131e" stroke="#252538"/>
+<text x="1085" y="146.0" font-size="16" fill="#e8e8ec" font-weight="700" text-anchor="middle">점수</text>
+<text x="1026" y="174.0" font-size="13" fill="#9999aa" font-weight="400" text-anchor="start">탐색·활용 정수 점수</text>
+<line x1="274" y1="187.0" x2="316" y2="187.0" stroke="#9999aa" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="684" y1="187.0" x2="726" y2="187.0" stroke="#9999aa" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="964" y1="187.0" x2="1006" y2="187.0" stroke="#9999aa" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="40" y="300" width="265" height="380" rx="12" fill="#13131e" stroke="#6c63ff" stroke-width="1.6"/>
+<circle cx="70" cy="332" r="16" fill="#6c63ff"/><text x="70" y="338" font-size="16" font-weight="700" fill="#0b0b0f" text-anchor="middle">1</text>
+<text x="96" y="339" font-size="20" font-weight="700" fill="#e8e8ec">전달</text>
+<text x="58" y="380.0" font-size="15" fill="#6c63ff" font-weight="700" text-anchor="start">의도한 속성이 요청에 있었나?</text>
+<text x="58" y="411.0" font-size="11" fill="#9999aa" font-weight="700" text-anchor="start">증거 질문</text>
+<text x="58" y="431.0" font-size="13" fill="#e8e8ec" font-weight="400" text-anchor="start">요청 단계 검사</text>
+<line x1="58" y1="453.2" x2="287" y2="453.2" stroke="#252538"/>
+<text x="58" y="471.2" font-size="11" fill="#9999aa" font-weight="700" text-anchor="start">이번 결과</text>
+<circle cx="62" cy="488.2" r="3" fill="#6c63ff"/>
+<text x="74" y="493.2" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">표시 없는 요청 40/40: ‘다른 기업’</text>
+<text x="74" y="511.8" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">문구 없음</text>
+<circle cx="62" cy="533.46" r="3" fill="#6c63ff"/>
+<text x="74" y="538.5" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">명시 요청 280/280: 검사 통과</text>
+<circle cx="62" cy="560.09" r="3" fill="#6c63ff"/>
+<text x="74" y="565.1" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">요청·호출 연결 5,280/5,280</text>
+<rect x="325" y="300" width="265" height="380" rx="12" fill="#13131e" stroke="#00c9a7" stroke-width="1.6"/>
+<circle cx="355" cy="332" r="16" fill="#00c9a7"/><text x="355" y="338" font-size="16" font-weight="700" fill="#0b0b0f" text-anchor="middle">2</text>
+<text x="381" y="339" font-size="20" font-weight="700" fill="#e8e8ec">반응</text>
+<text x="343" y="380.0" font-size="15" fill="#00c9a7" font-weight="700" text-anchor="start">점수가 그 입력에 반응했나?</text>
+<text x="343" y="411.0" font-size="11" fill="#9999aa" font-weight="700" text-anchor="start">증거 질문</text>
+<text x="343" y="431.0" font-size="13" fill="#e8e8ec" font-weight="400" text-anchor="start">원문과 변형의 점수 대비</text>
+<line x1="343" y1="453.2" x2="572" y2="453.2" stroke="#252538"/>
+<text x="343" y="471.2" font-size="11" fill="#9999aa" font-weight="700" text-anchor="start">이번 결과</text>
+<circle cx="347" cy="488.2" r="3" fill="#00c9a7"/>
+<text x="359" y="493.2" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">표시 없는 삽입 +4.53</text>
+<text x="359" y="511.8" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">(GPT-5.6-sol)</text>
+<circle cx="347" cy="533.46" r="3" fill="#00c9a7"/>
+<text x="359" y="538.5" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">‘다른 기업’ 명시 −0.24</text>
+<circle cx="347" cy="560.09" r="3" fill="#00c9a7"/>
+<text x="359" y="565.1" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">반응이지 이해의 증거가 아님</text>
+<rect x="610" y="300" width="265" height="380" rx="12" fill="#13131e" stroke="#f7b731" stroke-width="1.6"/>
+<circle cx="640" cy="332" r="16" fill="#f7b731"/><text x="640" y="338" font-size="16" font-weight="700" fill="#0b0b0f" text-anchor="middle">3</text>
+<text x="666" y="339" font-size="20" font-weight="700" fill="#e8e8ec">반복성</text>
+<text x="628" y="380.0" font-size="15" fill="#f7b731" font-weight="700" text-anchor="start">같은 설정이면 같은 결과인가?</text>
+<text x="628" y="411.0" font-size="11" fill="#9999aa" font-weight="700" text-anchor="start">증거 질문</text>
+<text x="628" y="431.0" font-size="13" fill="#e8e8ec" font-weight="400" text-anchor="start">반복 호출·시점·설정 비교</text>
+<line x1="628" y1="453.2" x2="857" y2="453.2" stroke="#252538"/>
+<text x="628" y="471.2" font-size="11" fill="#9999aa" font-weight="700" text-anchor="start">이번 결과</text>
+<circle cx="632" cy="488.2" r="3" fill="#f7b731"/>
+<text x="644" y="493.2" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">fable-5의 7월·12월 완전 일치</text>
+<text x="644" y="511.8" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">52.6%</text>
+<circle cx="632" cy="533.46" r="3" fill="#f7b731"/>
+<text x="644" y="538.5" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">모델 이름만으로 같은 도구라 할 수</text>
+<text x="644" y="557.1" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">없음</text>
+<rect x="895" y="300" width="265" height="380" rx="12" fill="#13131e" stroke="#7a7a90" stroke-width="1.6" stroke-dasharray="6 5"/>
+<circle cx="925" cy="332" r="16" fill="#7a7a90"/><text x="925" y="338" font-size="16" font-weight="700" fill="#0b0b0f" text-anchor="middle">4</text>
+<text x="951" y="339" font-size="20" font-weight="700" fill="#e8e8ec">정확도</text>
+<text x="913" y="380.0" font-size="15" fill="#7a7a90" font-weight="700" text-anchor="start">외부 기준과 맞는가?</text>
+<text x="913" y="411.0" font-size="11" fill="#9999aa" font-weight="700" text-anchor="start">증거 질문</text>
+<text x="913" y="431.0" font-size="13" fill="#e8e8ec" font-weight="400" text-anchor="start">독립적으로 만든 기준 라벨</text>
+<line x1="913" y1="453.2" x2="1142" y2="453.2" stroke="#252538"/>
+<text x="913" y="471.2" font-size="11" fill="#9999aa" font-weight="700" text-anchor="start">미검증</text>
+<circle cx="917" cy="488.2" r="3" fill="#7a7a90"/>
+<text x="929" y="493.2" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">이번 연구는 수집하지 않음</text>
+<circle cx="917" cy="514.83" r="3" fill="#7a7a90"/>
+<text x="929" y="519.8" font-size="13.5" fill="#e8e8ec" font-weight="400" text-anchor="start">정확도·오류율 주장 없음</text>
+<text x="600" y="712.0" font-size="16" fill="#e8e8ec" font-weight="700" text-anchor="middle">점수가 크게 움직여도, 빠진 입력은 여전히 빠져 있습니다. 증거가 있는 단계까지만 주장합니다.</text>
+<text x="600" y="740.0" font-size="11.5" fill="#9999aa" font-weight="400" text-anchor="middle">제출 원고(Behavior Research Methods)의 개요도. 동료 심사 전이며 확정 결론이 아닙니다.</text>
+</svg>
