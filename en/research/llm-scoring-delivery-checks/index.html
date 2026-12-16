@@ -146,10 +146,10 @@
       </div>
       <p>The scores did move. In one Atmos Energy example, the GPT configuration's mean exploration score rose from 1.00 on the base request to 8.00 after an untagged insertion, then returned to 1.00 when the same passages were explicitly identified as material from another company. The study treats this as an instructive case, not as a universal mechanism or an error-rate estimate.</p>
       <table class="rs-table">
-        <thead><tr><th>Mean response across 40 documents</th><th>GPT-5.6-sol</th><th>fable-5</th><th>Licensed interpretation</th></tr></thead>
+        <thead><tr><th>Mean response across 40 documents</th><th>GPT-5.6-sol</th><th>fable-5</th><th>Claim scope</th></tr></thead>
         <tbody>
-          <tr><td>Untagged insertion minus base</td><td>+4.53<br>(3.87 to 5.22)</td><td>+1.70<br>(1.20 to 2.24)</td><td>score response to the complete untagged input</td></tr>
-          <tr><td>Explicit other-company assignment minus base</td><td>−0.24<br>(−0.43 to −0.08)</td><td>+0.04<br>(−0.06 to 0.15)</td><td>score response to the complete input containing assignment wording</td></tr>
+          <tr><td>Untagged insertion minus base</td><td>+4.53<br>(3.87 to 5.22)</td><td>+1.70<br>(1.20 to 2.24)</td><td>response to complete untagged input</td></tr>
+          <tr><td>Explicit other-company assignment minus base</td><td>−0.24<br>(−0.43 to −0.08)</td><td>+0.04<br>(−0.06 to 0.15)</td><td>response to complete input with assignment wording</td></tr>
         </tbody>
       </table>
       <p class="rs-note">Parentheses are 2.5th-to-97.5th percentile locations for the fixed documents, passages and retained calls. The calibration exercise did not justify reading every range as a significance, equivalence, pass or fail decision.</p>
