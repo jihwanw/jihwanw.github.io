@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XW0TCQDB5V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XW0TCQDB5V');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>점수는 움직였다. 의도한 입력은 모델에 도착했을까? | LLM 자동 채점 검증 연구 | Jihwan Woo</title>
+  <meta name="description" content="언어모델 자동 채점에서 점수 변화보다 먼저 확인해야 할 것은 무엇인가. 실제 모델 요청, 입력 전달, 점수 반응, 반복성, 외부 정확도를 분리하는 검증 절차를 쉽게 설명합니다.">
+  <meta property="og:title" content="점수는 움직였다. 의도한 입력은 모델에 도착했을까?">
+  <meta property="og:description" content="LLM 자동 채점에서 실제 요청을 검증하고, 입력 전달과 점수 반응, 정확도를 구분하는 연구 이야기.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://jihwanw.github.io/assets/images/og-default.png">
+  <link rel="canonical" href="https://jihwanw.github.io/research/llm-scoring-delivery-checks/">
+  <link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/research/llm-scoring-delivery-checks/">
+  <link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/research/llm-scoring-delivery-checks/">
+  <link rel="alternate" hreflang="x-default" href="https://jihwanw.github.io/research/llm-scoring-delivery-checks/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%236c63ff'/><text x='50' y='68' font-size='52' font-weight='700' fill='white' text-anchor='middle' font-family='system-ui'>JW</text></svg>">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Delivery Checks and Score Responses for Language-Model Text Scoring with Altered Inputs",
+    "author": [
+      {"@type": "Person", "name": "Nari Kim", "sameAs": "https://orcid.org/0009-0008-9667-622X"},
+      {"@type": "Person", "name": "Jihwan Woo", "url": "https://jihwanw.github.io/", "sameAs": "https://orcid.org/0000-0002-0424-0242"}
+    ],
+    "dateCreated": "2026-12-16",
+    "creativeWorkStatus": "Submitted manuscript",
+    "url": "https://jihwanw.github.io/research/llm-scoring-delivery-checks/",
+    "inLanguage": "ko"
+  }
+  </script>
+  <style>
+    html { scroll-padding-top: 4rem; }
+    .rs-hero { min-height: 58vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:6rem 1.5rem 3rem; position:relative; }
+    .rs-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 28%, rgba(108,99,255,.12) 0%, transparent 70%); pointer-events:none; }
+    .rs-badge { display:inline-block; font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.14em; color:var(--ai); border:1px solid var(--ai-border); background:var(--ai-bg); padding:.3rem 1rem; border-radius:20px; margin-bottom:1.2rem; }
+    .rs-hero h1 { font-size:2.25rem; letter-spacing:-.03em; line-height:1.3; margin-bottom:.8rem; }
+    .rs-hero h1 span { color:var(--ai); }
+    .rs-subtitle { color:var(--muted); font-size:1.05rem; max-width:690px; margin:0 auto 1rem; line-height:1.75; }
+    .rs-meta { color:var(--muted); font-size:.82rem; opacity:.7; }
+    .rs-article { max-width:800px; margin:0 auto; padding:0 1.5rem 4rem; }
+    .rs-article h2 { font-size:1.35rem; margin:3rem 0 1rem; padding-bottom:.5rem; border-bottom:2px solid var(--ai-border); color:var(--text); }
+    .rs-article p { color:var(--muted); font-size:.95rem; line-height:1.9; margin-bottom:1.15rem; }
+    .rs-article em { color:var(--text); font-style:normal; font-weight:650; }
+    .rs-question { font-size:1.25rem; line-height:1.65; color:var(--text); font-weight:750; text-align:center; margin:2rem auto; max-width:680px; }
+    .rs-status { padding:1rem 1.25rem; border:1px solid var(--border); background:var(--surface); border-radius:10px; color:var(--muted); font-size:.84rem; line-height:1.65; margin:1.5rem 0 2rem; }
+    .rs-status strong { color:var(--text); }
+    .rs-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:.8rem; margin:1.8rem 0; }
+    .rs-stat { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.25rem .8rem; text-align:center; }
+    .rs-stat b { display:block; color:var(--ai); font-size:1.55rem; margin-bottom:.3rem; }
+    .rs-stat span { color:var(--muted); font-size:.75rem; line-height:1.45; display:block; }
+    .rs-flow { display:flex; flex-wrap:wrap; gap:.65rem; margin:1.5rem 0; }
+    .rs-flow-item { flex:1 1 150px; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1.1rem; }
+    .rs-flow-item b { color:var(--ai); font-size:.78rem; letter-spacing:.06em; display:block; margin-bottom:.4rem; }
+    .rs-flow-item span { color:var(--muted); font-size:.84rem; line-height:1.65; display:block; }
+    .rs-table { width:100%; border-collapse:collapse; margin:1.5rem 0 .5rem; font-size:.84rem; }
+    .rs-table th { text-align:left; padding:.75rem; border-bottom:2px solid var(--ai-border); color:var(--text); }
+    .rs-table td { padding:.75rem; border-bottom:1px solid var(--border); color:var(--muted); line-height:1.6; vertical-align:top; }
+    .rs-note { font-size:.76rem !important; opacity:.72; line-height:1.65 !important; }
+    .rs-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:1.5rem 0; }
+    .rs-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.35rem; }
+    .rs-card .label { display:inline-block; font-size:.69rem; color:var(--ai); font-weight:750; letter-spacing:.08em; text-transform:uppercase; margin-bottom:.5rem; }
+    .rs-card h3 { color:var(--text); font-size:1rem; line-height:1.45; margin:0 0 .55rem; }
+    .rs-card p { margin:0; font-size:.84rem; line-height:1.72; }
+    .rs-apps { display:grid; grid-template-columns:repeat(2,1fr); gap:.8rem; margin:1.5rem 0; }
+    .rs-app { border-left:3px solid var(--ai); background:var(--surface); border-radius:0 10px 10px 0; padding:1rem 1.15rem; }
+    .rs-app h3 { color:var(--text); font-size:.92rem; margin:0 0 .35rem; }
+    .rs-app p { margin:0; font-size:.82rem; line-height:1.65; }
+    .rs-highlight { background:linear-gradient(135deg,var(--ai-bg),var(--strategy-bg)); border:1px solid var(--border); border-radius:12px; padding:1.6rem; margin:2rem 0; }
+    .rs-highlight h3 { color:var(--text); font-size:1.02rem; margin:0 0 .7rem; }
+    .rs-highlight p:last-child { margin-bottom:0; }
+    .rs-tags { display:flex; flex-wrap:wrap; gap:.4rem; margin:2rem 0 1rem; }
+    .rs-tag { font-size:.72rem; color:var(--muted); background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:.25rem .8rem; }
+    .back-home { display:inline-flex; color:var(--ai); text-decoration:none; font-size:.88rem; margin-bottom:1.5rem; }
+    @media (max-width:700px) {
+      .rs-hero { padding:5rem 0 2rem; }
+      .rs-hero h1 { font-size:1.5rem; overflow-wrap:anywhere; }
+      .rs-badge { max-width:100%; white-space:normal; font-size:.58rem; letter-spacing:.08em; line-height:1.5; padding:.25rem .6rem; }
+      .rs-subtitle { font-size:.92rem; overflow-wrap:anywhere; }
+      .rs-meta { font-size:.74rem; overflow-wrap:anywhere; }
+      .rs-article { padding:0 0 3rem; }
+      .rs-question { font-size:1.04rem; }
+      .rs-stats { grid-template-columns:repeat(2,1fr); }
+      .rs-cards { grid-template-columns:1fr; }
+      .rs-apps { grid-template-columns:1fr; }
+      .rs-table { font-size:.72rem; table-layout:fixed; }
+      .rs-table th, .rs-table td { padding:.5rem .3rem; overflow-wrap:anywhere; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="../../index.html" class="nav-link">Home</a>
+      <a href="../../index.html#publications" class="nav-link">Publications</a>
+      <span class="nav-divider"></span>
+      <a href="../../en/research/llm-scoring-delivery-checks/index.html" class="nav-link nav-lang">EN</a>
+    </nav>
+  </header>
+  <main>
+    <section class="rs-hero">
+      <div>
+        <span class="rs-badge">Research · Submitted Manuscript (2026)</span>
+        <h1>점수는 움직였다.<br><span>의도한 입력은 모델에 도착했을까?</span></h1>
+        <p class="rs-subtitle">언어모델 자동 채점에서 가장 먼저 던져야 할 질문은 “점수가 얼마나 변했나”가 아닙니다. 모델이 실제로 받은 요청에 우리가 시험하려던 속성이 있었는지부터 확인해야 합니다.</p>
+        <p class="rs-meta">Nari Kim · Jihwan Woo · <i>Behavior Research Methods</i> 제출 원고</p>
+      </div>
+    </section>
+
+    <article class="rs-article">
+      <a href="../../index.html#publications" class="back-home">← 논문 목록으로</a>
+      <div class="rs-status"><strong>연구 상태.</strong> 이 페이지는 <i>Behavior Research Methods</i>에 제출한 원고의 내용을 대중적으로 풀어 쓴 소개입니다. 원고와 심사 자료는 공개하지 않으며, 아래 결과는 아직 동료 심사를 거친 확정 결론이 아닙니다.</div>
+
+      <p class="rs-question">자동 채점 결과가 크게 바뀌었다면, 모델이 의도한 조작을 이해한 것일까요? <em>그보다 먼저 실제 요청에 그 조작이 들어 있었는지 확인해야 합니다.</em></p>
+
+      <h2>1. 보이지 않는 실패: 설계표에는 있지만 모델 요청에는 없다</h2>
+      <p>자동 채점 연구는 보통 원문을 바꾼 뒤 점수가 예상한 방향으로 움직이는지 봅니다. 이 단순한 기준은 매력적입니다. 점수가 변하면 측정 도구가 내용 차이를 읽었다고 해석하기 쉽기 때문입니다. 그러나 연구자가 만든 설계표와 모델이 실제로 받은 문자열은 서로 다른 기록입니다.</p>
+      <p>이 연구의 장문 문서 사례에서 삽입 문단은 다른 기업의 공시에서 가져왔습니다. 연구자의 구성 기록에는 그 출처가 남아 있었지만, 초기 모델 요청은 삽입 문단이 “다른 기업”을 설명한다고 말하지 않았습니다. 일부 문단에는 “we”와 “our”도 남아 있었습니다. 이 상태에서 점수가 크게 움직여도 확인되는 것은 <em>표시 없는 문단 묶음에 대한 반응</em>뿐입니다. 모델 출력이 요청에 없던 소유 관계를 뒤늦게 만들어 줄 수는 없습니다.</p>
+      <div class="rs-highlight"><h3>핵심 진단</h3><p>점수 변화만 비교하는 순진한 기준은 입력 전달, 점수 반응, 반복성, 외부 정확도를 한꺼번에 취급합니다. 그래서 “모델이 반응했다”는 관찰이 “의도한 조작이 전달됐다” 또는 “채점이 정확하다”는 주장으로 커집니다.</p></div>
+
+      <h2>2. 해결책: 출력을 보기 전에 요청부터 검사한다</h2>
+      <p>연구는 모델 점수를 읽지 않고도 작동하는 <em>response-blind delivery check</em>를 만들었습니다. 이 절차는 특정 모델의 내부 작동을 추측하지 않습니다. 대신 저장된 실제 요청을 검사하고, 그 요청이 허용하는 주장만 남깁니다.</p>
+      <div class="rs-flow">
+        <div class="rs-flow-item"><b>01 · LITERAL</b><span>필요한 시작·종료 문구가 있고 올바른 순서로 짝을 이루는지 확인합니다.</span></div>
+        <div class="rs-flow-item"><b>02 · IDENTITY</b><span>각 쌍 안의 문단 해시를 예상한 원문 문단과 순서대로 대조합니다. 중복과 순서 변경도 잡습니다.</span></div>
+        <div class="rs-flow-item"><b>03 · LINKAGE</b><span>정렬된 JSON 직렬화와 SHA-256 해시로 검사한 요청을 실제 호출 기록에 연결합니다.</span></div>
+        <div class="rs-flow-item"><b>04 · EVIDENCE</b><span>설정, 변경 내용, 함께 바뀐 속성, 호출·의존성, 판정 규칙, 외부 기준을 한 기록에 묶습니다.</span></div>
+      </div>
+      <p>이 형식이 중요한 이유는 간단합니다. 프롬프트, 파서, 모델 설정, 출력 예산, 실행 시점 중 하나라도 달라지면 같은 모델 이름 아래에서도 다른 채점 설정입니다. 따라서 점수 하나는 반드시 자신을 만든 요청과 설정으로 돌아갈 수 있어야 합니다.</p>
+
+      <h2>3. 무엇을 발견했나</h2>
+      <div class="rs-stats">
+        <div class="rs-stat"><b>40 / 40</b><span>표시 없는 요청에 다른 기업이라는 할당 문구가 없었습니다.</span></div>
+        <div class="rs-stat"><b>280 / 280</b><span>명시적으로 할당한 요청이 문구·순서·문단 해시 검사를 통과했습니다.</span></div>
+        <div class="rs-stat"><b>5,280 / 5,280</b><span>저장 입력·프롬프트·직렬화 요청이 호출 기록과 연결됐습니다.</span></div>
+        <div class="rs-stat"><b>7 / 16</b><span>보정 셀이 사전 범위를 벗어나 결과에 합격·실패 꼬리표를 붙이지 않았습니다.</span></div>
+      </div>
+      <p>점수는 실제로 크게 움직였습니다. 한 Atmos Energy 사례에서 GPT 설정의 탐색 점수 평균은 원문 1.00에서 표시 없는 문단 삽입 뒤 8.00으로 올랐고, 같은 문단을 “다른 기업” 자료라고 명시하자 1.00으로 돌아왔습니다. 그러나 이 한 사례를 모델의 이해나 오류율로 해석하지 않았습니다.</p>
+      <table class="rs-table">
+        <thead><tr><th>40개 문서의 평균 반응</th><th>GPT-5.6-sol</th><th>fable-5</th><th>허용되는 해석</th></tr></thead>
+        <tbody>
+          <tr><td>표시 없는 문단 삽입 − 원문</td><td>+4.53<br>(3.87~5.22)</td><td>+1.70<br>(1.20~2.24)</td><td>표시 없는 완전 입력에 대한 점수 반응</td></tr>
+          <tr><td>다른 기업이라고 명시한 삽입 − 원문</td><td>−0.24<br>(−0.43~−0.08)</td><td>+0.04<br>(−0.06~0.15)</td><td>명시적 할당 문구가 포함된 완전 입력에 대한 점수 반응</td></tr>
+        </tbody>
+      </table>
+      <p class="rs-note">괄호는 고정된 문서·문단·호출에서 계산한 2.5~97.5 백분위 범위입니다. 보정 실험이 모든 범위를 뒷받침하지 못했으므로 유의성, 동등성, 합격·실패 판정으로 읽지 않습니다.</p>
+      <p>문단은 그대로 두고 “다른 기업”과 “공시 기업”을 설명하는 두 완전 문구를 비교했을 때도 설정별 반응은 달랐습니다. GPT-5.6-sol은 2.18 대 7.28(차이 −5.10), fable-5는 1.88 대 2.87(차이 −0.99)이었지만 두 Haiku 설정의 범위는 0을 포함했습니다. 두 문구는 글자 수와 공백 기준 단어 수가 같았지만 세 표현이 함께 바뀌었기 때문에 어느 표현이나 내부 기제가 차이를 만들었다고 주장하지 않습니다.</p>
+      <p>같은 모델 이름도 같은 도구를 보장하지 않았습니다. fable-5의 7월과 12월 실행은 출력 예산과 시기가 함께 달랐고, 탐색·활용 정수 점수의 완전 일치는 52.6%였습니다. 버전 관리는 모델 이름에서 끝나지 않습니다.</p>
+
+      <h2>4. 왜 중요한가: 학술·전략·행정의 세 가지 의미</h2>
+      <div class="rs-cards">
+        <div class="rs-card"><span class="label">학술적 시사점</span><h3>타당도를 하나의 숫자가 아니라 증거 단계로 봅니다</h3><p>입력 전달, 특정 편집에 대한 반응, 반복성과 의존성, 외부 정확도는 서로 다른 질문입니다. 이 구분은 조작 점검을 LLM 채점에 맞게 실행 가능한 절차로 바꾸고, 점수 변화가 정확도 주장으로 넘어가기 전에 필요한 증거를 명시합니다.</p></div>
+        <div class="rs-card"><span class="label">전략적 시사점</span><h3>모델보다 요청과 설정의 계보를 관리해야 합니다</h3><p>기업의 문서 AI나 고객·직원 의견 분석 시스템은 최종 점수만 저장해서는 재현과 감사가 어렵습니다. 실제 직렬화 요청, 프롬프트, 파서, 출력 예산, 실행 시점, 반복 호출을 함께 버전으로 남겨야 변경 원인과 운영 위험을 분리할 수 있습니다.</p></div>
+        <div class="rs-card"><span class="label">행정적 시사점</span><h3>공공부문의 자동 분류에는 이의 제기 가능한 기록이 필요합니다</h3><p>공모·조달·민원·정책 의견을 AI로 분류한다면, 기관은 “모델을 사용했다”는 설명보다 어떤 입력과 규칙으로 어떤 판정이 나왔는지 재검토할 수 있어야 합니다. 의미 정확도를 주장하려면 독립적으로 만든 기준 라벨과 점수의 운영 규칙도 별도로 필요합니다.</p></div>
+      </div>
+
+      <h2>5. 어디에 적용할 수 있나</h2>
+      <div class="rs-apps">
+        <div class="rs-app"><h3>심리·행동 연구</h3><p>자유응답, 기억 서술, 면담 기록을 자동 채점할 때 편집된 응답마다 새로운 사람 기준과 실제 요청을 연결합니다.</p></div>
+        <div class="rs-app"><h3>교육·평가</h3><p>서술형 답안과 에세이 채점에서 프롬프트 변경, 모델 교체, 반복 호출을 구분하고 독립 채점 기준과 비교합니다.</p></div>
+        <div class="rs-app"><h3>설문·공공 의견 분석</h3><p>개방형 설문, 정책 의견, 민원 분류에서 어떤 문구가 실제 입력됐는지와 범주 기준을 감사할 수 있습니다.</p></div>
+        <div class="rs-app"><h3>기업 문서·컴플라이언스</h3><p>공시, 계약, 보고서, 고객 의견을 점수화할 때 문서 전처리와 소유 관계, 문맥 표시가 결과에 미친 영향을 분리합니다.</p></div>
+        <div class="rs-app"><h3>공모·조달·지원사업</h3><p>제안서나 신청서 분류를 보조할 때 자동 점수의 근거를 남기고, 고위험 판정에는 사람 검토와 이의 제기 절차를 붙입니다.</p></div>
+        <div class="rs-app"><h3>모델 모니터링</h3><p>같은 고정 입력을 기간별로 다시 실행해 공급자·예산·프롬프트 변화에 따른 회귀와 드리프트를 추적합니다.</p></div>
+      </div>
+
+      <h2>6. 이 연구가 말하지 않는 것</h2>
+      <p>이 논문은 행동 텍스트를 직접 채점하지 않았고, 변경한 문단에 독립적인 의미 라벨도 수집하지 않았습니다. 따라서 기업의 실제 탐색 활동, 모델의 내부 이해, 운영 정확도나 오류율을 추정하지 않습니다. 정확한 해시는 동일한 문자열만 묶고, 완전 문구 비교는 세 표현을 함께 바꾸며, 보정은 한 가지 14개 구성요소 절차에만 적용됩니다.</p>
+      <p>이 한계는 연구의 결론이기도 합니다. <em>문자 그대로 확인할 수 있는 속성은 요청에서 검사하고, 의미 범주는 새 단위에 대해 독립적으로 다시 판단해야 합니다.</em> 자동 점수가 아무리 크게 움직여도 빠진 입력은 여전히 빠져 있습니다.</p>
+
+      <div class="rs-tags"><span class="rs-tag">Automated Text Scoring</span><span class="rs-tag">LLM Evaluation</span><span class="rs-tag">Measurement Validity</span><span class="rs-tag">AI Governance</span><span class="rs-tag">Open Practices</span></div>
+
+      <div style="margin:2.5rem 0 1rem;padding:2rem;background:linear-gradient(135deg,var(--ai-bg),var(--strategy-bg));border:1px solid var(--ai-border);border-radius:12px;text-align:center;">
+        <h3 style="font-size:1.05rem;margin:0 0 .6rem;color:var(--text);">자동 채점과 AI 측정의 신뢰성을 함께 설계합니다</h3>
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:0 0 1.2rem;">LLM 평가, 문서 AI 감사, 공공·기업의 자동 분류 거버넌스를 주제로 강연, 자문, 공동 연구를 진행합니다.</p>
+        <a href="mailto:jihwan.woo@gmail.com" onclick="gtag('event','contact_click',{link_location:'research_llm_scoring_ko',page_path:location.pathname})" style="display:inline-block;color:#fff;background:var(--ai);text-decoration:none;font-size:.92rem;font-weight:600;border-radius:8px;padding:.7rem 1.6rem;">연락하기</a>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <p>© 2026 Jihwan Woo</p>
+    <p style="margin-top:.4rem;">제출한 연구를 쉽게 풀어 쓴 개인 홈페이지의 소개 글이며 소속 기관이나 투고 저널의 공식 입장이 아닙니다. 원고는 공개하지 않습니다.</p>
+  </footer>
+</body>
+</html>
