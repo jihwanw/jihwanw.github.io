@@ -10,6 +10,7 @@
     gtag('config', 'G-XW0TCQDB5V');
   </script>
   <meta charset="UTF-8">
+  <script>(function(){var a=['jihwan.woo','gmail.com'].join('@');window.__mailAddr=a;document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-mail]'):null;if(t){e.preventDefault();var s=t.getAttribute('data-mail');location.href='mailto:'+a+(s?'?subject='+s:'');return;}var c=e.target.closest?e.target.closest('[data-copy-mail]'):null;if(!c)return;var o=c.getAttribute('data-label-orig')||c.textContent;c.setAttribute('data-label-orig',o);var f=function(ok){c.textContent=ok?(c.getAttribute('data-label-done')||'OK'):a;setTimeout(function(){c.textContent=o;},ok?2000:6000);};if(typeof gtag==='function')gtag('event','contact_click',{link_location:c.getAttribute('data-link-location')||'copy'});if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(a).then(function(){f(true);},function(){f(false);});}else{f(false);}});})();</script>
   <script>(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('.theme-toggle'):null;if(!b)return;var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}if(typeof gtag==='function')gtag('event','theme_toggle',{theme:n});});})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI 시대, 시험은 무엇을 재야 하나? — AI 금지형과 허용형, 두 트랙으로 가야 하는 이유 | Jihwan Woo</title>
@@ -237,7 +238,7 @@
       <div style="margin:2.5rem 0 1rem;padding:2rem;background:linear-gradient(135deg,var(--ai-bg),var(--strategy-bg));border:1px solid var(--ai-border);border-radius:12px;text-align:center;">
         <h3 style="font-size:1.05rem;margin:0 0 .6rem;color:var(--text);">강연·자문 주제: AI 시대의 평가와 인재 검증</h3>
         <p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:0 0 1.2rem;">교육기관, 시험·자격 운영기관, 기업 인사·교육 부서를 대상으로 「AI 시대, 무엇을 AI 없이 검증해야 하는가」를 주제로 강연과 자문을 합니다.</p>
-        <a href="mailto:jihwan.woo@gmail.com" onclick="gtag('event','contact_click',{link_location:'insight_cta_kr',page_path:location.pathname})" style="display:inline-block;color:#fff;background:var(--ai);text-decoration:none;font-size:.92rem;font-weight:600;border-radius:8px;padding:.7rem 1.6rem;">연락하기</a>
+        <a href="#contact" data-mail="" onclick="gtag('event','contact_click',{link_location:'insight_cta_kr',page_path:location.pathname})" style="display:inline-block;color:#fff;background:var(--ai);text-decoration:none;font-size:.92rem;font-weight:600;border-radius:8px;padding:.7rem 1.6rem;">연락하기</a>
       </div>
     </article>
   </main>

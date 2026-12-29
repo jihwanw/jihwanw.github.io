@@ -10,6 +10,7 @@
     gtag('config', 'G-XW0TCQDB5V');
   </script>
   <meta charset="UTF-8">
+  <script>(function(){var a=['jihwan.woo','gmail.com'].join('@');window.__mailAddr=a;document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-mail]'):null;if(t){e.preventDefault();var s=t.getAttribute('data-mail');location.href='mailto:'+a+(s?'?subject='+s:'');return;}var c=e.target.closest?e.target.closest('[data-copy-mail]'):null;if(!c)return;var o=c.getAttribute('data-label-orig')||c.textContent;c.setAttribute('data-label-orig',o);var f=function(ok){c.textContent=ok?(c.getAttribute('data-label-done')||'OK'):a;setTimeout(function(){c.textContent=o;},ok?2000:6000);};if(typeof gtag==='function')gtag('event','contact_click',{link_location:c.getAttribute('data-link-location')||'copy'});if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(a).then(function(){f(true);},function(){f(false);});}else{f(false);}});})();</script>
   <script>(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('.theme-toggle'):null;if(!b)return;var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}if(typeof gtag==='function')gtag('event','theme_toggle',{theme:n});});})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About: Profile · Career · Education | Jihwan Woo</title>
@@ -288,11 +289,9 @@
       <h2>Contact</h2>
       <p>For writing commissions, speaking invitations, technical advisory, or research collaboration, please reach out.</p>
       <div class="contact-primary">
-        <a class="contact-btn contact-btn-main" href="mailto:jihwan.woo@gmail.com" aria-label="Email inquiry" onclick="gtag('event','contact_click',{link_location:'main_en'})">Get in touch by email</a>
-        <a class="contact-btn" href="mailto:jihwan.woo@gmail.com?subject=%5BSpeaking%20inquiry%5D%20" onclick="gtag('event','contact_click',{link_location:'speaking_en'})">Speaking inquiry</a>
-        <a class="contact-btn" href="mailto:jihwan.woo@gmail.com?subject=%5BWriting%20inquiry%5D%20" onclick="gtag('event','contact_click',{link_location:'writing_en'})">Writing inquiry</a>
+        <a class="contact-btn contact-btn-main" href="#contact" data-mail="%5BInquiry%5D%20" onclick="gtag('event','contact_click',{link_location:'contact_main_en'})">Email us</a>
+        <button type="button" class="contact-btn" data-copy-mail="1" data-link-location="contact_copy_en" data-label-done="Copied">Copy email address</button>
       </div>
-      <p class="contact-address">Email address: <span class="email-addr">jihwan.woo@gmail.com</span><button type="button" class="copy-btn" data-copy="jihwan.woo@gmail.com" data-link-location="contact_copy_en" data-label-done="Copied" data-label-fail="Select the address and copy it" aria-label="Copy email address">Copy address</button></p>
       <div class="contact-links">
         <a href="https://www.linkedin.com/in/jihwan-woo-87746028/" aria-label="LinkedIn">LinkedIn</a>
         <a href="https://scholar.google.com/citations?user=_fhJkvYAAAAJ&hl=ko" aria-label="Google Scholar">Google Scholar</a>
