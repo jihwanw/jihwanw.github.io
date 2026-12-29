@@ -7,6 +7,20 @@
   <language>ko</language>
   <atom:link href="https://jihwanw.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>AI 시대, 시험은 무엇을 재야 하나? — AI 금지형과 허용형, 두 트랙으로 가야 하는 이유</title>
+    <link>https://jihwanw.github.io/insights/ai-exam-future/</link>
+    <guid>https://jihwanw.github.io/insights/ai-exam-future/</guid>
+    <pubDate>Tue, 29 Dec 2026 18:00:00 +0900</pubDate>
+    <description>시험이 재야 할 역량이 둘로 나뉜 시대, 대입과 국가자격시험이 무엇을 AI 없이 검증하고 무엇을 AI와 함께 검증해야 하는지 정리했습니다.</description>
+  </item>
+  <item>
+    <title>신청하지 않아도 받는 복지, AI는 어디까지 맡아도 되나? — 유리한 처분은 자동화하고, 불리한 처분은 사람이</title>
+    <link>https://jihwanw.github.io/insights/proactive-welfare-ai/</link>
+    <guid>https://jihwanw.github.io/insights/proactive-welfare-ai/</guid>
+    <pubDate>Tue, 29 Dec 2026 18:00:00 +0900</pubDate>
+    <description>복지행정이 신청주의에서 벗어날 때 AI와 데이터 연계가 지켜야 할 원칙: 비대칭 자동화, 보이지 않는 배제, 통제 있는 데이터 연계.</description>
+  </item>
+  <item>
     <title>금융권 생성형 AI, 무엇이 구현 범위를 정하나? — 망분리·데이터 위치·가명정보·외부 AI 이용 조건과 완화 일정</title>
     <link>https://jihwanw.github.io/insights/finance-genai-regulation/</link>
     <guid>https://jihwanw.github.io/insights/finance-genai-regulation/</guid>
