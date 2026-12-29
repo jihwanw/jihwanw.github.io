@@ -431,4 +431,74 @@
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://jihwanw.github.io/about/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/about/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/about/" />
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jihwanw.github.io/en/about/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/about/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/about/" />
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jihwanw.github.io/expertise/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/expertise/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/expertise/" />
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jihwanw.github.io/en/expertise/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/expertise/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/expertise/" />
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jihwanw.github.io/speaking/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/speaking/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/speaking/" />
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jihwanw.github.io/en/speaking/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/speaking/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/speaking/" />
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jihwanw.github.io/research/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/research/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/research/" />
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jihwanw.github.io/en/research/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/research/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/research/" />
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jihwanw.github.io/en/insights/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
