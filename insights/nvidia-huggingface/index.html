@@ -10,6 +10,7 @@
     gtag('config', 'G-XW0TCQDB5V');
   </script>
   <meta charset="UTF-8">
+  <script>(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('.theme-toggle'):null;if(!b)return;var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}if(typeof gtag==='function')gtag('event','theme_toggle',{theme:n});});})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NVIDIA의 허깅페이스 인수 — "오픈소스가 AI의 미래"라는 가장 비싼 자백 | Jihwan Woo</title>
   <meta name="description" content="NVIDIA가 허깅페이스(Hugging Face)를 129억 달러에 인수했습니다. 매출의 80배가 넘는 가격의 의미를 AI 밸류체인 위에서 분석합니다 — 유통 계층의 길목, 세 가지 인수 동기, 기업이 점검할 세 가지, 그리고 커뮤니티라는 단일 변수.">
@@ -21,7 +22,7 @@
   <link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/insights/nvidia-huggingface/">
   <link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/insights/nvidia-huggingface/">
   <link rel="alternate" hreflang="x-default" href="https://jihwanw.github.io/insights/nvidia-huggingface/">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%236c63ff'/><text x='50' y='68' font-size='52' font-weight='700' fill='white' text-anchor='middle' font-family='system-ui'>JW</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='10' fill='%23a4161a'/><text x='50' y='72' font-size='64' font-weight='700' fill='white' text-anchor='middle' font-family='serif'>%E7%A6%B9</text></svg>">
   <link rel="stylesheet" href="../../assets/css/style.css">
   <script type="application/ld+json">
   {
@@ -90,6 +91,7 @@
       <a href="../../index.html#insights" class="nav-link">Insights</a>
       <span class="nav-divider"></span>
       <a href="../../en/insights/nvidia-huggingface/index.html" class="nav-link nav-lang">EN</a>
+      <button type="button" class="theme-toggle" aria-label="테마 전환" title="테마 전환"><span class="ic-moon" aria-hidden="true">☾</span><span class="ic-sun" aria-hidden="true">☀</span></button>
     </nav>
   </header>
 
@@ -183,7 +185,7 @@
   </main>
 
   <footer>
-    <p>© 2026 Jihwan Woo</p>
+    <p><span class="brand-foot">Woo &amp; Company</span> · © 2026 Jihwan Woo</p>
   </footer>
 </body>
 </html>

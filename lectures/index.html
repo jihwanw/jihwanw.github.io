@@ -10,6 +10,7 @@
     gtag('config', 'G-XW0TCQDB5V');
   </script>
   <meta charset="UTF-8">
+  <script>(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('.theme-toggle'):null;if(!b)return;var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}if(typeof gtag==='function')gtag('event','theme_toggle',{theme:n});});})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>공개 강의 자료: 대학원 연구방법론 2과정 31강 | Jihwan Woo</title>
   <meta name="description" content="우지환이 기획한 대학원 연구방법론 강의 두 과정(사회과학의 과학적 연구방법론 15강, 그래프 네트워크 연구 방법론 16강)의 슬라이드 PDF와 Python 실습 자료. 강의 요청 가능.">
@@ -22,7 +23,7 @@
   <link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/lectures/">
   <link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/lectures/">
   <link rel="alternate" hreflang="x-default" href="https://jihwanw.github.io/lectures/">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%236c63ff'/><text x='50' y='68' font-size='52' font-weight='700' fill='white' text-anchor='middle' font-family='sans-serif'>JW</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='10' fill='%23a4161a'/><text x='50' y='72' font-size='64' font-weight='700' fill='white' text-anchor='middle' font-family='serif'>%E7%A6%B9</text></svg>">
   <link rel="stylesheet" href="../assets/css/style.css">
   <style>
     html { scroll-padding-top: 4rem; }
@@ -110,12 +111,13 @@
   <header>
     <nav>
       <a href="../index.html" class="nav-link">Home</a>
-      <a href="../index.html#talks" class="nav-link">Invited Talks</a>
+      <a href="../speaking/index.html" class="nav-link">Invited Talks</a>
       <a href="#methods" class="nav-link">연구방법론</a>
       <a href="#graph" class="nav-link">그래프 네트워크</a>
       <a href="../index.html#contact" class="nav-cta">문의하기</a>
       <span class="nav-divider"></span>
       <a href="../en/lectures/index.html" class="nav-link nav-lang">EN</a>
+      <button type="button" class="theme-toggle" aria-label="테마 전환" title="테마 전환"><span class="ic-moon" aria-hidden="true">☾</span><span class="ic-sun" aria-hidden="true">☀</span></button>
     </nav>
   </header>
 
@@ -201,7 +203,7 @@
   </main>
 
   <footer>
-    <p>© 2026 Jihwan Woo</p>
+    <p><span class="brand-foot">Woo &amp; Company</span> · © 2026 Jihwan Woo</p>
   <p style="margin-top:.4rem;">공개 정보를 바탕으로 쓴 필자 개인의 견해이며 소속 기관의 공식 입장과 무관합니다.</p>
   </footer>
 </body>
