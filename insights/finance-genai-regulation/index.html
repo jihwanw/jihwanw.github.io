@@ -123,6 +123,14 @@
     <article class="tq-article">
       <a href="../../index.html#insights" class="back-home">← 홈으로</a>
 
+      <div class="tq-highlight">
+        <h3>임원용 결론</h3>
+        <p><em>지금 할 수 있는 것.</em> 개인신용정보를 쓰지 않는 연구·개발(가명정보 포함)은 규정 안의 망분리 예외로, 후선 업무용 SaaS는 2026년 4월 시행된 예외 조건을 맞추면 샌드박스 없이 시작할 수 있습니다. 고객 대상 서비스나 개인신용정보를 쓰는 서비스는 혁신금융서비스 지정이 필요하고, 심사는 원칙 30일, 보완 기간을 포함해 90일 이내이며 한 차례 30일까지 더 늘어날 수 있습니다. <a class="ref" href="#ref-3">[3]</a><a class="ref" href="#ref-5">[5]</a><a class="ref" href="#ref-7">[7]</a></p>
+        <p><em>2027년에 열릴 것.</em> 보안 역량을 갖춘 기관부터 망분리를 단계적으로 해제하는 기준이 2027년 1분기를 목표로 준비되고 있습니다(보도). 개인신용정보 동의 체계 개편도 추진 중입니다. <a class="ref" href="#ref-12">[12]</a><a class="ref" href="#ref-14">[14]</a><a class="ref" href="#ref-18">[18]</a></p>
+        <p><em>당분간 어려운 것.</em> 해외 리전에서만 제공되는 모델로 개인신용정보를 처리하는 것입니다. 클라우드로 처리하면 국내 설치가 의무이고, 완화 일정은 발표되지 않았습니다. <a class="ref" href="#ref-5">[5]</a></p>
+        <p><em>지금 시작할 준비.</em> 데이터 중요도 분류입니다. 망분리 해제와 AI에 쓸 수 있는 데이터 범위가 모두 이 분류에서 정해집니다. <a class="ref" href="#ref-14">[14]</a><a class="ref" href="#ref-20">[20]</a></p>
+      </div>
+
       <h2>한 장 요약</h2>
       <p>이 글은 은행·보험·카드·증권사에서 생성형 AI 서비스를 기획하는 사업·IT·보안 책임자를 위한 정리입니다. 조문은 국가법령정보센터의 현행 전자금융감독규정(금융위원회고시 제2026-56호, 2026-12-17 시행)과 관련 고시·법률을 직접 열어 옮겼고, 정책 일정은 금융위원회 발표를 따랐습니다. 언론 보도로만 확인한 내용은 본문에 "보도"라고 표시했습니다. 전망은 필자 판단이며 그렇게 표시했습니다.</p>
       <div class="tq-stats">
@@ -232,7 +240,17 @@
         <p>클라우드 중요도·안전성 평가와 정보보호위원회 심의, 3개월 이내 보고, 위탁 사전 보고(국외 30영업일·국내 7영업일 이전), SaaS 6개월 점검과 CISO 보고, 금융분야 AI 가이드라인 7대 원칙, 대출 심사처럼 고영향 AI에 해당하는 용도의 AI 기본법 의무를 체크리스트로 관리합니다. <a class="ref" href="#ref-3">[3]</a><a class="ref" href="#ref-5">[5]</a><a class="ref" href="#ref-6">[6]</a><a class="ref" href="#ref-8">[8]</a><a class="ref" href="#ref-12">[12]</a></p>
       </div>
 
-      <h2>7. 앞으로 지켜볼 일정</h2>
+      <h2>7. 금융권에 AI를 공급하는 기업이 갖출 것</h2>
+      <p>금융회사가 지켜야 하는 조건은 그대로 공급 기업의 제품 요건이 됩니다. 조문에서 바로 나오는 다섯 가지입니다.</p>
+      <ul>
+        <li><em>국내 리전 제공.</em> 고객사가 고유식별정보·개인신용정보를 클라우드로 처리하면 정보처리시스템을 국내에 설치해야 합니다. <a class="ref" href="#ref-5">[5]</a></li>
+        <li><em>입력 단계의 개인정보 분리·제거.</em> 고유식별정보는 국외로 이전되지 않아야 하므로, 해외에서 처리되는 기능이 있다면 그 앞에서 걸러 내는 기능이 필요합니다. <a class="ref" href="#ref-6">[6]</a></li>
+        <li><em>SaaS 보안 통제와 금융보안원 사전 점검 대응.</em> 접속 단말 인증·권한, 중요정보의 입력·처리·전송 통제, 불필요한 정보 공유 차단, 네트워크 암호화가 예외의 조건입니다. <a class="ref" href="#ref-2">[2]</a><a class="ref" href="#ref-3">[3]</a></li>
+        <li><em>고객의 클라우드 이용 절차를 돕는 자료와 계약 조항.</em> 고객사는 중요도·안전성 평가와 업무연속성 계획을 정보보호위원회에 올려야 하고, 위탁 계약에는 감독당국의 감독·검사 수용 의무와 책임 관계를 넣어야 합니다. <a class="ref" href="#ref-5">[5]</a><a class="ref" href="#ref-6">[6]</a></li>
+        <li><em>데이터 등급별 접근 통제와 기록.</em> 망분리 해제는 데이터 중요도에 따른 차등 보호와 제로 트러스트를 전제로 하므로, 등급별 권한과 접근 기록을 제품에서 제공해야 합니다. <a class="ref" href="#ref-14">[14]</a></li>
+      </ul>
+
+      <h2>8. 앞으로 지켜볼 일정</h2>
       <table class="tq-table wide">
         <tr><th>시점</th><th>무엇이 나오나</th><th>금융회사에 뜻하는 것</th></tr>
         <tr><td>2027년 1분기</td><td>망분리 전면 해제 TF의 해제 기준과 대체 보안체계(보도) <a class="ref" href="#ref-14">[14]</a><a class="ref" href="#ref-18">[18]</a></td><td>어느 기관부터, 어떤 데이터 중요도 분류와 제로 트러스트 요건으로 해제되는지가 정해집니다. 데이터 분류를 먼저 끝낸 기관이 유리합니다.</td></tr>
@@ -264,8 +282,8 @@
       </div>
 
       <div style="margin:2.5rem 0 1rem;padding:2rem;background:linear-gradient(135deg,var(--ai-bg),var(--strategy-bg));border:1px solid var(--ai-border);border-radius:12px;text-align:center;">
-        <h3 style="font-size:1.05rem;margin:0 0 .6rem;color:var(--text);">이 주제로 강연·기고·자문이 필요하시다면</h3>
-        <p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:0 0 1.2rem;">금융회사 임원 대상 강연, 산업 보고서 기고, 생성형 AI 도입 전략 자문을 진행합니다.</p>
+        <h3 style="font-size:1.05rem;margin:0 0 .6rem;color:var(--text);">강연·자문 주제: 금융권 생성형 AI 도입 전략</h3>
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:0 0 1.2rem;">「규제 안에서 지금 할 수 있는 것과 2027년에 열릴 것」을 주제로 금융회사와 금융권 AI 공급 기업의 임원 강연, 워크숍, 도입 설계 자문을 합니다.</p>
         <a href="mailto:jihwan.woo@gmail.com" onclick="gtag('event','contact_click',{link_location:'insight_cta_kr',page_path:location.pathname})" style="display:inline-block;color:#fff;background:var(--ai);text-decoration:none;font-size:.92rem;font-weight:600;border-radius:8px;padding:.7rem 1.6rem;">연락하기</a>
       </div>
     </article>

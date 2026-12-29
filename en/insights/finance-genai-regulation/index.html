@@ -123,6 +123,14 @@
     <article class="tq-article">
       <a href="../../index.html#insights" class="back-home">← Home</a>
 
+      <div class="tq-highlight">
+        <h3>Bottom line for executives</h3>
+        <p><em>What you can do now.</em> R&amp;D that does not use personal credit information (pseudonymized data included) can start under the regulation's own network separation exception, and back-office SaaS can start without the sandbox once it meets the exemption conditions in force since April 2026. Customer-facing services, and services that use personal credit information, need a sandbox designation; review takes 30 days in principle and no more than 90 days including supplements, with one possible further extension of up to 30 days. <a class="ref" href="#ref-3">[3]</a><a class="ref" href="#ref-5">[5]</a><a class="ref" href="#ref-7">[7]</a></p>
+        <p><em>What opens in 2027.</em> Criteria for phased lifting of network separation, starting with institutions that have proven security capability, are being prepared for Q1 2027 (reported). Reform of the personal credit data consent system is under way. <a class="ref" href="#ref-12">[12]</a><a class="ref" href="#ref-14">[14]</a><a class="ref" href="#ref-18">[18]</a></p>
+        <p><em>What stays hard for now.</em> Processing personal credit information with models offered only in overseas regions. Cloud processing of such data must be installed in Korea, and no easing timeline has been announced. <a class="ref" href="#ref-5">[5]</a></p>
+        <p><em>What to start preparing.</em> Data classification by importance. Both the lifting of network separation and the range of data AI can use will be set by it. <a class="ref" href="#ref-14">[14]</a><a class="ref" href="#ref-20">[20]</a></p>
+      </div>
+
       <h2>Summary</h2>
       <p>This brief is for business, IT and security leads planning generative AI services at Korean financial firms. Clauses come from the current Regulation on Supervision of Electronic Financial Transactions (FSC Notice No. 2026-56, in force 2026-12-17) and related rules and statutes, read directly on Korea's national law portal. Policy dates follow FSC announcements. Facts confirmed only in news reports are marked "reported". Outlooks are my own judgment and are labeled as such. Clause translations are mine.</p>
       <div class="tq-stats">
@@ -232,7 +240,17 @@
         <p>Manage as a checklist: cloud materiality and security assessments and committee review, reporting within three months, advance outsourcing reports (30 business days for overseas, 7 for domestic providers), six-monthly SaaS reviews reported to the CISO, the seven principles of the financial-sector AI guidelines, and AI Framework Act obligations for high-impact uses such as loan screening. <a class="ref" href="#ref-3">[3]</a><a class="ref" href="#ref-5">[5]</a><a class="ref" href="#ref-6">[6]</a><a class="ref" href="#ref-8">[8]</a><a class="ref" href="#ref-12">[12]</a></p>
       </div>
 
-      <h2>7. What to watch next</h2>
+      <h2>7. What AI suppliers to financial firms need</h2>
+      <p>The conditions financial firms must meet become product requirements for their suppliers. Five follow directly from the clauses.</p>
+      <ul>
+        <li><em>A Korean region.</em> When a customer processes unique identifiers or personal credit information through cloud services, the system must be installed in Korea. <a class="ref" href="#ref-5">[5]</a></li>
+        <li><em>Separation and removal of personal data at input.</em> Unique identifiers must not be transferred abroad, so any function processed overseas needs a filter in front of it. <a class="ref" href="#ref-6">[6]</a></li>
+        <li><em>SaaS security controls and readiness for FSI pre-screening.</em> Access-device authentication and authorization, control of input, processing and transfer of critical information, blocking of unnecessary information sharing and network encryption are conditions of the exemption. <a class="ref" href="#ref-2">[2]</a><a class="ref" href="#ref-3">[3]</a></li>
+        <li><em>Material and contract terms that support the customer's cloud procedures.</em> Customers must put materiality and security assessments and a continuity plan to their information protection committee, and outsourcing contracts must include acceptance of supervisory oversight and inspection and the allocation of liability. <a class="ref" href="#ref-5">[5]</a><a class="ref" href="#ref-6">[6]</a></li>
+        <li><em>Access control and logging by data grade.</em> Lifting network separation assumes graded protection by data importance and zero trust, so products need grade-based permissions and access records. <a class="ref" href="#ref-14">[14]</a></li>
+      </ul>
+
+      <h2>8. What to watch next</h2>
       <table class="tq-table wide">
         <tr><th>When</th><th>What is due</th><th>What it means for financial firms</th></tr>
         <tr><td>Q1 2027</td><td>Lifting criteria and replacement security framework from the network separation task force (reported) <a class="ref" href="#ref-14">[14]</a><a class="ref" href="#ref-18">[18]</a></td><td>Sets which institutions go first and under what data classification and zero-trust requirements. Firms that finish data classification early gain.</td></tr>
@@ -264,8 +282,8 @@
       </div>
 
       <div style="margin:2.5rem 0 1rem;padding:2rem;background:linear-gradient(135deg,var(--ai-bg),var(--strategy-bg));border:1px solid var(--ai-border);border-radius:12px;text-align:center;">
-        <h3 style="font-size:1.05rem;margin:0 0 .6rem;color:var(--text);">Need a talk, article or advice on this topic?</h3>
-        <p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:0 0 1.2rem;">I give talks for financial-sector executives, write industry reports and advise on generative AI adoption strategy.</p>
+        <h3 style="font-size:1.05rem;margin:0 0 .6rem;color:var(--text);">Talk and advisory topic: generative AI adoption strategy in finance</h3>
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:0 0 1.2rem;">Executive talks, workshops and adoption design advice for financial firms and their AI suppliers on "What you can do within the rules now, and what opens in 2027".</p>
         <a href="mailto:jihwan.woo@gmail.com" onclick="gtag('event','contact_click',{link_location:'insight_cta_en',page_path:location.pathname})" style="display:inline-block;color:#fff;background:var(--ai);text-decoration:none;font-size:.92rem;font-weight:600;border-radius:8px;padding:.7rem 1.6rem;">Get in touch</a>
       </div>
     </article>
