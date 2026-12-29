@@ -566,3 +566,5 @@ html[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
 
 .pub-featured-info { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 560px) { .pub-featured-row { flex-direction: column; } }
+
+.seal-img { width: 1.75rem; height: 1.75rem; display: block; border-radius: 3px; }

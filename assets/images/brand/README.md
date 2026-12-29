@@ -1,0 +1,1 @@
+禹 seal logo (2026-12-30): glyph outline of 禹 (U+79B9) from Ma Shan Zheng Regular (Google Fonts, SIL Open Font License 1.1), converted to SVG paths with fontTools. seal.svg = white glyph on #a4161a; ink.svg = #0f1b2d glyph.
