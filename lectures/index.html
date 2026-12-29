@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XW0TCQDB5V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XW0TCQDB5V');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>공개 강의 자료: 대학원 연구방법론 2과정 31강 | Jihwan Woo</title>
+  <meta name="description" content="우지환이 기획한 대학원 연구방법론 강의 두 과정(사회과학의 과학적 연구방법론 15강, 그래프 네트워크 연구 방법론 16강)의 슬라이드 PDF와 Python 실습 자료. 강의 요청 가능.">
+  <meta property="og:title" content="공개 강의 자료: 대학원 연구방법론 2과정 31강 | Jihwan Woo">
+  <meta property="og:description" content="우지환이 기획한 대학원 연구방법론 강의 두 과정(사회과학의 과학적 연구방법론 15강, 그래프 네트워크 연구 방법론 16강)의 슬라이드 PDF와 Python 실습 자료. 강의 요청 가능.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jihwanw.github.io/lectures/">
+  <meta property="og:image" content="https://jihwanw.github.io/assets/images/og-default.png">
+  <link rel="canonical" href="https://jihwanw.github.io/lectures/">
+  <link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/lectures/">
+  <link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/lectures/">
+  <link rel="alternate" hreflang="x-default" href="https://jihwanw.github.io/lectures/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%236c63ff'/><text x='50' y='68' font-size='52' font-weight='700' fill='white' text-anchor='middle' font-family='sans-serif'>JW</text></svg>">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    html { scroll-padding-top: 4rem; }
+    .lc-hero { padding: 7rem 1.5rem 1.5rem; text-align: center; }
+    .lc-hero h1 { font-size: 2.2rem; letter-spacing: -0.03em; margin-bottom: 0.6rem; }
+    .lc-hero h1 span { color: var(--ai); }
+    .lc-sub { color: var(--muted); font-size: 0.98rem; max-width: 680px; margin: 0 auto; line-height: 1.75; }
+    .lc-wrap { max-width: 980px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+    .lc-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 2rem 0 2.2rem; }
+    .lc-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem; text-align: center; }
+    .lc-stat b { display: block; font-size: 1.6rem; font-weight: 800; color: var(--ai); }
+    .lc-stat span { font-size: 0.78rem; color: var(--muted); }
+    .lc-course { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.8rem 1.8rem 1.2rem; margin-bottom: 2rem; }
+    .lc-course h2 { font-size: 1.45rem; margin: 0 0 0.2rem; letter-spacing: -0.02em; }
+    .lc-alt { color: var(--muted); font-size: 0.85rem; margin: 0 0 1rem; }
+    .lc-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.1rem; }
+    .lc-meta span { font-size: 0.74rem; border: 1px solid var(--ai-border); background: var(--ai-bg); color: var(--ai); border-radius: 20px; padding: 0.18rem 0.7rem; }
+    .lc-course p.lc-p { color: var(--muted); font-size: 0.93rem; line-height: 1.8; margin: 0 0 0.8rem; }
+    .lc-parts { margin: 0.4rem 0 0.8rem; padding-left: 1.1rem; color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
+    .lc-btns { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0 0.6rem; }
+    .lc-btns a { font-size: 0.88rem; text-decoration: none; border-radius: 8px; padding: 0.55rem 1.1rem; border: 1px solid var(--ai-border); color: var(--ai); }
+    .lc-btns a.primary { background: var(--ai); color: #fff; border-color: var(--ai); }
+    .lc-table { width: 100%; border-collapse: collapse; margin: 1rem 0 0.4rem; font-size: 0.86rem; }
+    .lc-table th { text-align: left; padding: 0.6rem 0.5rem; border-bottom: 2px solid var(--ai-border); color: var(--text); font-size: 0.8rem; white-space: nowrap; }
+    .lc-table td { padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--border); color: var(--muted); line-height: 1.55; vertical-align: top; }
+    .lc-table td.lc-t { color: var(--text); }
+    .lc-table td a { color: var(--ai); text-decoration: none; white-space: nowrap; margin-right: 0.7rem; }
+    .lc-table td a:hover { text-decoration: underline; }
+    .lc-cta { text-align: center; background: var(--surface); border: 1px solid var(--ai-border); border-radius: 14px; padding: 2rem 1.5rem; margin-top: 1rem; }
+    .lc-cta h2 { font-size: 1.3rem; margin: 0 0 0.5rem; }
+    .lc-cta p { color: var(--muted); font-size: 0.92rem; margin: 0 0 1.1rem; line-height: 1.7; }
+    .lc-cta a { display: inline-block; color: #fff; background: var(--ai); text-decoration: none; font-size: 0.92rem; font-weight: 600; border-radius: 8px; padding: 0.7rem 1.6rem; }
+    @media (max-width: 700px) {
+      .lc-hero h1 { font-size: 1.8rem; }
+      .lc-stats { grid-template-columns: repeat(2, 1fr); }
+      .lc-course { padding: 1.3rem 1.1rem 0.8rem; }
+      .lc-table thead { display: none; }
+      .lc-table, .lc-table tbody, .lc-table tr, .lc-table td { display: block; width: 100%; }
+      .lc-table tr { border-bottom: 1px solid var(--border); padding: 0.6rem 0; }
+      .lc-table td { border: 0; padding: 0.1rem 0; }
+      .lc-table td.lc-n { font-size: 0.75rem; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "공개 강의 자료: 대학원 연구방법론 2과정 31강 | Jihwan Woo",
+  "description": "우지환이 기획한 대학원 연구방법론 강의 두 과정(사회과학의 과학적 연구방법론 15강, 그래프 네트워크 연구 방법론 16강)의 슬라이드 PDF와 Python 실습 자료. 강의 요청 가능.",
+  "inLanguage": "ko",
+  "url": "https://jihwanw.github.io/lectures/",
+  "author": {
+    "@type": "Person",
+    "name": "Jihwan Woo",
+    "url": "https://jihwanw.github.io/"
+  },
+  "hasPart": [
+    {
+      "@type": "Course",
+      "name": "사회과학의 과학적 연구방법론",
+      "description": "대학원생과 연구자가 사회과학 연구를 과학적으로 설계하고 인과 주장을 검증할 수 있도록 기획한 한 학기 강의입니다. 경영과 정책의 많은 의사결정은 \"X를 하면 Y가 좋아지는가\"라는 인과 질문인데, 관찰 데이터의 상관관계는 누락변수, 역인과, 표본선택, 측정오차 때문에 쉽게 인과 주장으로 잘못 읽힙니다.",
+      "inLanguage": "ko",
+      "url": "https://github.com/jihwanw/practice-science-and-scientific-methods",
+      "provider": {
+        "@type": "Person",
+        "name": "Jihwan Woo"
+      }
+    },
+    {
+      "@type": "Course",
+      "name": "그래프 네트워크 연구 방법론",
+      "description": "대학원생이 그래프 이론을 바탕으로 사회과학 연구방법론을 넓힐 수 있도록 기획한 한 학기 강의입니다. 사회과학의 많은 질문은 개인이나 기업 하나하나보다 그들 사이의 관계에서 답이 나옵니다. 누가 누구와 연결되어 있는지, 정보와 행동이 어떤 경로로 퍼지는지, 어떤 위치의 행위자가 영향력을 갖는지가 그렇습니다.",
+      "inLanguage": "ko",
+      "url": "https://github.com/jihwanw/graph-methods-lecture-slides",
+      "provider": {
+        "@type": "Person",
+        "name": "Jihwan Woo"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="../index.html#talks" class="nav-link">Invited Talks</a>
+      <a href="#methods" class="nav-link">연구방법론</a>
+      <a href="#graph" class="nav-link">그래프 네트워크</a>
+      <a href="../index.html#contact" class="nav-cta">문의하기</a>
+      <span class="nav-divider"></span>
+      <a href="../en/lectures/index.html" class="nav-link nav-lang">EN</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="lc-hero">
+      <h1>공개 <span>강의 자료</span></h1>
+      <p class="lc-sub">대학원 연구방법론 강의 두 과정의 슬라이드와 실습 자료를 GitHub에 공개했습니다. 대학원 수업, 연구실 세미나, 독학 교재로 자유롭게 활용하실 수 있습니다. 이 내용으로 강의(정규 수업, 특강, 워크숍)가 필요하시면 제공해 드릴 수 있습니다.</p>
+    </section>
+    <div class="lc-wrap">
+      <div class="lc-stats">
+        <div class="lc-stat"><b>2</b><span>과정</span></div>
+        <div class="lc-stat"><b>31</b><span>강의</span></div>
+        <div class="lc-stat"><b>3시간</b><span>강당 분량</span></div>
+        <div class="lc-stat"><b>PDF + 실습</b><span>슬라이드와 Python 실습</span></div>
+      </div>
+
+      <section class="lc-course" id="methods">
+        <h2>사회과학의 과학적 연구방법론</h2>
+        <p class="lc-alt">Practice of Science and Scientific Methods</p>
+        <div class="lc-meta"><span>15강</span><span>강당 3시간</span><span>슬라이드 PDF</span><span>Python 실습 스크립트</span></div>
+        <p class="lc-p">대학원생과 연구자가 사회과학 연구를 과학적으로 설계하고 인과 주장을 검증할 수 있도록 기획한 한 학기 강의입니다. 경영과 정책의 많은 의사결정은 &quot;X를 하면 Y가 좋아지는가&quot;라는 인과 질문인데, 관찰 데이터의 상관관계는 누락변수, 역인과, 표본선택, 측정오차 때문에 쉽게 인과 주장으로 잘못 읽힙니다.</p>
+        <p class="lc-p">좋은 연구질문을 세우는 법에서 출발해 개념을 측정하고, 인과 구조를 그림(DAG)으로 그리고, 실험과 준실험 설계로 인과 효과를 식별하는 과정을 단계적으로 다룹니다. 마지막에는 메타분석으로 증거를 종합하고 자기 연구제안서의 식별 전략을 씁니다. 각 기법은 대표 논문을 함께 읽고 직접 코드로 분석하며 익힙니다.</p>
+        <ul class="lc-parts"><li>Part I. 과학적 사고의 기초 (1~4강)</li><li>Part II. 인과추론의 핵심 (5~8강)</li><li>Part III. 준실험 설계 (9~13강)</li><li>Part IV. 확장과 종합 (14~15강)</li></ul>
+        <div class="lc-btns"><a class="primary" href="https://github.com/jihwanw/practice-science-and-scientific-methods" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'repo',lecture:'all',link_location:'lectures_ko'})">GitHub 저장소 →</a><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/tree/main/slides" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'slides',lecture:'all',link_location:'lectures_ko'})">슬라이드 PDF 전체 →</a></div>
+        <table class="lc-table">
+          <thead><tr><th>강</th><th>주제</th><th>실습</th><th>자료</th></tr></thead>
+          <tbody>
+<tr><td class="lc-n">01</td><td class="lc-t">과학과 실무 — 왜 연구방법론을 배우는가</td><td>직관 vs 데이터: Gapminder 소득-수명 산점도</td><td><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/slides/01%E1%84%80%E1%85%A1%E1%86%BC_%E1%84%80%E1%85%AA%E1%84%92%E1%85%A1%E1%86%A8%E1%84%80%E1%85%AA_%E1%84%89%E1%85%B5%E1%86%AF%E1%84%86%E1%85%AE_%E1%84%8B%E1%85%AB_%E1%84%8B%E1%85%A7%E1%86%AB%E1%84%80%E1%85%AE%E1%84%87%E1%85%A1%E1%86%BC%E1%84%87%E1%85%A5%E1%86%B8%E1%84%85%E1%85%A9%E1%86%AB%E1%84%8B%E1%85%B3%E1%86%AF_%E1%84%87%E1%85%A2%E1%84%8B%E1%85%AE%E1%84%82%E1%85%B3%E1%86%AB%E1%84%80%E1%85%A1.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'pdf',lecture:'01',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/practice/lec01_intuition_vs_data.py" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'code',lecture:'01',link_location:'lectures_ko'})">코드</a></td></tr>
+<tr><td class="lc-n">02</td><td class="lc-t">사회과학 추론의 논리 — 본 것에서 보지 못한 것으로</td><td>표본추출 분포와 신뢰구간 시뮬레이션</td><td><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/slides/02%E1%84%80%E1%85%A1%E1%86%BC_%E1%84%89%E1%85%A1%E1%84%92%E1%85%AC%E1%84%80%E1%85%AA%E1%84%92%E1%85%A1%E1%86%A8_%E1%84%8E%E1%85%AE%E1%84%85%E1%85%A9%E1%86%AB%E1%84%8B%E1%85%B4_%E1%84%82%E1%85%A9%E1%86%AB%E1%84%85%E1%85%B5_%E1%84%87%E1%85%A9%E1%86%AB_%E1%84%80%E1%85%A5%E1%86%BA%E1%84%8B%E1%85%A6%E1%84%89%E1%85%A5_%E1%84%87%E1%85%A9%E1%84%8C%E1%85%B5_%E1%84%86%E1%85%A9%E1%86%BA%E1%84%92%E1%85%A1%E1%86%AB_%E1%84%80%E1%85%A5%E1%86%BA%E1%84%8B%E1%85%B3%E1%84%85%E1%85%A9.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'pdf',lecture:'02',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/practice/lec02_sampling_inference.py" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'code',lecture:'02',link_location:'lectures_ko'})">코드</a></td></tr>
+<tr><td class="lc-n">03</td><td class="lc-t">흥미로운 연구질문과 이론 만들기</td><td>Titanic 데이터 탐색으로 질문 발굴</td><td><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/slides/03%E1%84%80%E1%85%A1%E1%86%BC_%E1%84%92%E1%85%B3%E1%86%BC%E1%84%86%E1%85%B5%E1%84%85%E1%85%A9%E1%84%8B%E1%85%AE%E1%86%AB_%E1%84%8B%E1%85%A7%E1%86%AB%E1%84%80%E1%85%AE%E1%84%8C%E1%85%B5%E1%86%AF%E1%84%86%E1%85%AE%E1%86%AB%E1%84%80%E1%85%AA_%E1%84%8B%E1%85%B5%E1%84%85%E1%85%A9%E1%86%AB_%E1%84%86%E1%85%A1%E1%86%AB%E1%84%83%E1%85%B3%E1%86%AF%E1%84%80%E1%85%B5.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'pdf',lecture:'03',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/practice/lec03_explore_questions.py" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'code',lecture:'03',link_location:'lectures_ko'})">코드</a></td></tr>
+<tr><td class="lc-n">04</td><td class="lc-t">개념화와 측정 — 보이지 않는 것을 재는 법</td><td>측정 신뢰도·타당도 실습</td><td><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/slides/04%E1%84%80%E1%85%A1%E1%86%BC_%E1%84%80%E1%85%A2%E1%84%82%E1%85%A7%E1%86%B7%E1%84%92%E1%85%AA%E1%84%8B%E1%85%AA_%E1%84%8E%E1%85%B3%E1%86%A8%E1%84%8C%E1%85%A5%E1%86%BC_%E1%84%87%E1%85%A9%E1%84%8B%E1%85%B5%E1%84%8C%E1%85%B5_%E1%84%8B%E1%85%A1%E1%86%AD%E1%84%82%E1%85%B3%E1%86%AB_%E1%84%80%E1%85%A5%E1%86%BA%E1%84%8B%E1%85%B3%E1%86%AF_%E1%84%8C%E1%85%A2%E1%84%82%E1%85%B3%E1%86%AB_%E1%84%87%E1%85%A5%E1%86%B8.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'pdf',lecture:'04',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/practice/lec04_measurement.py" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'code',lecture:'04',link_location:'lectures_ko'})">코드</a></td></tr>
+<tr><td class="lc-n">05</td><td class="lc-t">인과추론의 기초 — 잠재결과와 DAG</td><td>교란변수·충돌변수 시뮬레이션</td><td><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/slides/05%E1%84%80%E1%85%A1%E1%86%BC_%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%80%E1%85%AA%E1%84%8E%E1%85%AE%E1%84%85%E1%85%A9%E1%86%AB%E1%84%8B%E1%85%B4_%E1%84%80%E1%85%B5%E1%84%8E%E1%85%A9_%E1%84%8C%E1%85%A1%E1%86%B7%E1%84%8C%E1%85%A2%E1%84%80%E1%85%A7%E1%86%AF%E1%84%80%E1%85%AA%E1%84%8B%E1%85%AA_DAG.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'pdf',lecture:'05',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/practice/lec05_confounder_collider.py" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'code',lecture:'05',link_location:'lectures_ko'})">코드</a></td></tr>
+<tr><td class="lc-n">06</td><td class="lc-t">실험연구 — 무작위 배정의 힘</td><td>RCT 설계와 분석</td><td><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/slides/06%E1%84%80%E1%85%A1%E1%86%BC_%E1%84%89%E1%85%B5%E1%86%AF%E1%84%92%E1%85%A5%E1%86%B7%E1%84%8B%E1%85%A7%E1%86%AB%E1%84%80%E1%85%AE_%E1%84%86%E1%85%AE%E1%84%8C%E1%85%A1%E1%86%A8%E1%84%8B%E1%85%B1_%E1%84%87%E1%85%A2%E1%84%8C%E1%85%A5%E1%86%BC%E1%84%8B%E1%85%B4_%E1%84%92%E1%85%B5%E1%86%B7.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'pdf',lecture:'06',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/practice/lec06_experiment_rct.py" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'code',lecture:'06',link_location:'lectures_ko'})">코드</a></td></tr>
+<tr><td class="lc-n">07</td><td class="lc-t">회귀분석 — 관찰 데이터 분석의 출발점</td><td>임금 데이터 회귀분석</td><td><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/slides/07%E1%84%80%E1%85%A1%E1%86%BC_%E1%84%92%E1%85%AC%E1%84%80%E1%85%B1%E1%84%87%E1%85%AE%E1%86%AB%E1%84%89%E1%85%A5%E1%86%A8_%E1%84%80%E1%85%AA%E1%86%AB%E1%84%8E%E1%85%A1%E1%86%AF_%E1%84%83%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%A5_%E1%84%87%E1%85%AE%E1%86%AB%E1%84%89%E1%85%A5%E1%86%A8%E1%84%8B%E1%85%B4_%E1%84%8E%E1%85%AE%E1%86%AF%E1%84%87%E1%85%A1%E1%86%AF%E1%84%8C%E1%85%A5%E1%86%B7.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'pdf',lecture:'07',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/practice/lec07_regression_wage.py" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'code',lecture:'07',link_location:'lectures_ko'})">코드</a></td></tr>
+<tr><td class="lc-n">08</td><td class="lc-t">내생성 — 인과 주장이 무너지는 다섯 가지 방식</td><td>내생성 실험실</td><td><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/slides/08%E1%84%80%E1%85%A1%E1%86%BC_%E1%84%82%E1%85%A2%E1%84%89%E1%85%A2%E1%86%BC%E1%84%89%E1%85%A5%E1%86%BC_%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%80%E1%85%AA_%E1%84%8C%E1%85%AE%E1%84%8C%E1%85%A1%E1%86%BC%E1%84%8B%E1%85%B5_%E1%84%86%E1%85%AE%E1%84%82%E1%85%A5%E1%84%8C%E1%85%B5%E1%84%82%E1%85%B3%E1%86%AB_%E1%84%83%E1%85%A1%E1%84%89%E1%85%A5%E1%86%BA_%E1%84%80%E1%85%A1%E1%84%8C%E1%85%B5_%E1%84%87%E1%85%A1%E1%86%BC%E1%84%89%E1%85%B5%E1%86%A8.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'pdf',lecture:'08',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/practice/lec08_endogeneity_lab.py" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'code',lecture:'08',link_location:'lectures_ko'})">코드</a></td></tr>
+<tr><td class="lc-n">09</td><td class="lc-t">패널데이터 — 같은 대상을 여러 번 관찰하는 힘</td><td>고정효과 모형</td><td><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/slides/09%E1%84%80%E1%85%A1%E1%86%BC_%E1%84%91%E1%85%A2%E1%84%82%E1%85%A5%E1%86%AF%E1%84%83%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%A5_%E1%84%80%E1%85%A1%E1%87%80%E1%84%8B%E1%85%B3%E1%86%AB_%E1%84%83%E1%85%A2%E1%84%89%E1%85%A1%E1%86%BC%E1%84%8B%E1%85%B3%E1%86%AF_%E1%84%8B%E1%85%A7%E1%84%85%E1%85%A5_%E1%84%87%E1%85%A5%E1%86%AB_%E1%84%80%E1%85%AA%E1%86%AB%E1%84%8E%E1%85%A1%E1%86%AF%E1%84%92%E1%85%A1%E1%84%82%E1%85%B3%E1%86%AB_%E1%84%92%E1%85%B5%E1%86%B7.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'pdf',lecture:'09',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/practice/lec09_panel_fe.py" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'code',lecture:'09',link_location:'lectures_ko'})">코드</a></td></tr>
+<tr><td class="lc-n">10</td><td class="lc-t">매칭과 성향점수 — 닮은꼴 비교집단 만들기</td><td>PSM 실습</td><td><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/slides/10%E1%84%80%E1%85%A1%E1%86%BC_%E1%84%86%E1%85%A2%E1%84%8E%E1%85%B5%E1%86%BC%E1%84%80%E1%85%AA_%E1%84%89%E1%85%A5%E1%86%BC%E1%84%92%E1%85%A3%E1%86%BC%E1%84%8C%E1%85%A5%E1%86%B7%E1%84%89%E1%85%AE_%E1%84%83%E1%85%A1%E1%86%B1%E1%84%8B%E1%85%B3%E1%86%AB%E1%84%81%E1%85%A9%E1%86%AF_%E1%84%87%E1%85%B5%E1%84%80%E1%85%AD%E1%84%8C%E1%85%B5%E1%86%B8%E1%84%83%E1%85%A1%E1%86%AB_%E1%84%86%E1%85%A1%E1%86%AB%E1%84%83%E1%85%B3%E1%86%AF%E1%84%80%E1%85%B5.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'pdf',lecture:'10',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/practice/lec10_matching_psm.py" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'code',lecture:'10',link_location:'lectures_ko'})">코드</a></td></tr>
+<tr><td class="lc-n">11</td><td class="lc-t">도구변수 — 자연이 만든 무작위 배정을 찾아서</td><td>Card(1995) 2SLS 재현</td><td><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/slides/11%E1%84%80%E1%85%A1%E1%86%BC_%E1%84%83%E1%85%A9%E1%84%80%E1%85%AE%E1%84%87%E1%85%A7%E1%86%AB%E1%84%89%E1%85%AE_%E1%84%8C%E1%85%A1%E1%84%8B%E1%85%A7%E1%86%AB%E1%84%8B%E1%85%B5_%E1%84%86%E1%85%A1%E1%86%AB%E1%84%83%E1%85%B3%E1%86%AB_%E1%84%86%E1%85%AE%E1%84%8C%E1%85%A1%E1%86%A8%E1%84%8B%E1%85%B1_%E1%84%87%E1%85%A2%E1%84%8C%E1%85%A5%E1%86%BC%E1%84%8B%E1%85%B3%E1%86%AF_%E1%84%8E%E1%85%A1%E1%86%BD%E1%84%8B%E1%85%A1%E1%84%89%E1%85%A5.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'pdf',lecture:'11',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/practice/lec11_iv_2sls.py" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'code',lecture:'11',link_location:'lectures_ko'})">코드</a></td></tr>
+<tr><td class="lc-n">12</td><td class="lc-t">자연실험과 이중차분(DiD) — 변화의 차이를 읽는 법</td><td>John Snow 콜레라 DiD</td><td><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/slides/12%E1%84%80%E1%85%A1%E1%86%BC_%E1%84%8C%E1%85%A1%E1%84%8B%E1%85%A7%E1%86%AB%E1%84%89%E1%85%B5%E1%86%AF%E1%84%92%E1%85%A5%E1%86%B7%E1%84%80%E1%85%AA_%E1%84%8B%E1%85%B5%E1%84%8C%E1%85%AE%E1%86%BC%E1%84%8E%E1%85%A1%E1%84%87%E1%85%AE%E1%86%AB_DiD_%E1%84%87%E1%85%A7%E1%86%AB%E1%84%92%E1%85%AA%E1%84%8B%E1%85%B4_%E1%84%8E%E1%85%A1%E1%84%8B%E1%85%B5%E1%84%85%E1%85%B3%E1%86%AF_%E1%84%8B%E1%85%B5%E1%86%B0%E1%84%82%E1%85%B3%E1%86%AB_%E1%84%87%E1%85%A5%E1%86%B8.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'pdf',lecture:'12',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/practice/lec12_did_snow.py" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'code',lecture:'12',link_location:'lectures_ko'})">코드</a></td></tr>
+<tr><td class="lc-n">13</td><td class="lc-t">회귀불연속(RDD) — 경계선이 만드는 실험</td><td>장학금 RDD</td><td><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/slides/13%E1%84%80%E1%85%A1%E1%86%BC_%E1%84%92%E1%85%AC%E1%84%80%E1%85%B1%E1%84%87%E1%85%AE%E1%86%AF%E1%84%8B%E1%85%A7%E1%86%AB%E1%84%89%E1%85%A9%E1%86%A8_RDD_%E1%84%80%E1%85%A7%E1%86%BC%E1%84%80%E1%85%A8%E1%84%89%E1%85%A5%E1%86%AB%E1%84%8B%E1%85%B5_%E1%84%86%E1%85%A1%E1%86%AB%E1%84%83%E1%85%B3%E1%84%82%E1%85%B3%E1%86%AB_%E1%84%89%E1%85%B5%E1%86%AF%E1%84%92%E1%85%A5%E1%86%B7.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'pdf',lecture:'13',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/practice/lec13_rdd_scholarship.py" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'code',lecture:'13',link_location:'lectures_ko'})">코드</a></td></tr>
+<tr><td class="lc-n">14</td><td class="lc-t">사회연결망 분석 — 관계의 구조를 데이터로</td><td>Karate Club 네트워크 분석</td><td><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/slides/14%E1%84%80%E1%85%A1%E1%86%BC_%E1%84%89%E1%85%A1%E1%84%92%E1%85%AC%E1%84%8B%E1%85%A7%E1%86%AB%E1%84%80%E1%85%A7%E1%86%AF%E1%84%86%E1%85%A1%E1%86%BC_%E1%84%87%E1%85%AE%E1%86%AB%E1%84%89%E1%85%A5%E1%86%A8_%E1%84%80%E1%85%AA%E1%86%AB%E1%84%80%E1%85%A8%E1%84%8B%E1%85%B4_%E1%84%80%E1%85%AE%E1%84%8C%E1%85%A9%E1%84%85%E1%85%B3%E1%86%AF_%E1%84%83%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%A5%E1%84%85%E1%85%A9.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'pdf',lecture:'14',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/practice/lec14_network_karate.py" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'code',lecture:'14',link_location:'lectures_ko'})">코드</a></td></tr>
+<tr><td class="lc-n">15</td><td class="lc-t">연구의 종합 — 메타분석, 머신러닝, 그리고 연구제안서</td><td>메타분석 (forest/funnel plot)</td><td><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/slides/15%E1%84%80%E1%85%A1%E1%86%BC_%E1%84%8B%E1%85%A7%E1%86%AB%E1%84%80%E1%85%AE%E1%84%8B%E1%85%B4_%E1%84%8C%E1%85%A9%E1%86%BC%E1%84%92%E1%85%A1%E1%86%B8_%E1%84%86%E1%85%A6%E1%84%90%E1%85%A1%E1%84%87%E1%85%AE%E1%86%AB%E1%84%89%E1%85%A5%E1%86%A8_%E1%84%86%E1%85%A5%E1%84%89%E1%85%B5%E1%86%AB%E1%84%85%E1%85%A5%E1%84%82%E1%85%B5%E1%86%BC_%E1%84%80%E1%85%B3%E1%84%85%E1%85%B5%E1%84%80%E1%85%A9_%E1%84%8B%E1%85%A7%E1%86%AB%E1%84%80%E1%85%AE%E1%84%8C%E1%85%A6%E1%84%8B%E1%85%A1%E1%86%AB%E1%84%89%E1%85%A5.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'pdf',lecture:'15',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/practice-science-and-scientific-methods/blob/main/practice/lec15_meta_analysis.py" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'methods',link_type:'code',lecture:'15',link_location:'lectures_ko'})">코드</a></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="lc-course" id="graph">
+        <h2>그래프 네트워크 연구 방법론</h2>
+        <p class="lc-alt">Graph and Network Methods for Social Science Research</p>
+        <div class="lc-meta"><span>16강</span><span>강당 3시간</span><span>슬라이드 PDF</span><span>Jupyter 실습 노트북</span></div>
+        <p class="lc-p">대학원생이 그래프 이론을 바탕으로 사회과학 연구방법론을 넓힐 수 있도록 기획한 한 학기 강의입니다. 사회과학의 많은 질문은 개인이나 기업 하나하나보다 그들 사이의 관계에서 답이 나옵니다. 누가 누구와 연결되어 있는지, 정보와 행동이 어떤 경로로 퍼지는지, 어떤 위치의 행위자가 영향력을 갖는지가 그렇습니다.</p>
+        <p class="lc-p">네트워크 과학의 기초 개념에서 시작해 중심성, 커뮤니티, 확산 모델을 거쳐 그래프 머신러닝과 그래프 신경망(GNN)까지 단계적으로 다룹니다. 각 기법이 실제 연구와 서비스에서 어떻게 쓰였는지 사례를 함께 소개해, 학생이 자기 연구 질문에 맞는 방법을 고를 수 있게 하는 것이 목표입니다.</p>
+        <div class="lc-btns"><a class="primary" href="https://github.com/jihwanw/graph-methods-lecture-slides" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'repo',lecture:'all',link_location:'lectures_ko'})">GitHub 저장소 →</a><a href="https://github.com/jihwanw/graph-methods-lecture-slides/tree/main/slides" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'slides',lecture:'all',link_location:'lectures_ko'})">슬라이드 PDF 전체 →</a></div>
+        <table class="lc-table">
+          <thead><tr><th>강</th><th>주제</th><th>실습</th><th>자료</th></tr></thead>
+          <tbody>
+<tr><td class="lc-n">01</td><td class="lc-t">네트워크 과학과 그래프 입문</td><td>NetworkX 첫걸음·가라테클럽</td><td><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/slides/01_%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC_%EA%B3%BC%ED%95%99%EA%B3%BC_%EA%B7%B8%EB%9E%98%ED%94%84_%EC%9E%85%EB%AC%B8.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'pdf',lecture:'01',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/notebooks/01_%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC_%EC%9E%85%EB%AC%B8_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'code',lecture:'01',link_location:'lectures_ko'})">노트북</a></td></tr>
+<tr><td class="lc-n">02</td><td class="lc-t">그래프의 표현</td><td>인접행렬↔리스트, 이분그래프 투영</td><td><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/slides/02_%EA%B7%B8%EB%9E%98%ED%94%84%EC%9D%98_%ED%91%9C%ED%98%84.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'pdf',lecture:'02',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/notebooks/02_%EA%B7%B8%EB%9E%98%ED%94%84%EC%9D%98_%ED%91%9C%ED%98%84_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'code',lecture:'02',link_location:'lectures_ko'})">노트북</a></td></tr>
+<tr><td class="lc-n">03</td><td class="lc-t">네트워크의 구조적 특성</td><td>차수분포·경로·군집·연결요소</td><td><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/slides/03_%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC%EC%9D%98_%EA%B5%AC%EC%A1%B0%EC%A0%81_%ED%8A%B9%EC%84%B1.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'pdf',lecture:'03',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/notebooks/03_%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC%EC%9D%98_%EA%B5%AC%EC%A1%B0%EC%A0%81_%ED%8A%B9%EC%84%B1_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'code',lecture:'03',link_location:'lectures_ko'})">노트북</a></td></tr>
+<tr><td class="lc-n">04</td><td class="lc-t">랜덤 그래프와 좁은 세상</td><td>ER·WS·BA 생성·비교</td><td><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/slides/04_%EB%9E%9C%EB%8D%A4_%EA%B7%B8%EB%9E%98%ED%94%84%EC%99%80_%EC%A2%81%EC%9D%80_%EC%84%B8%EC%83%81.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'pdf',lecture:'04',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/notebooks/04_%EB%9E%9C%EB%8D%A4_%EA%B7%B8%EB%9E%98%ED%94%84%EC%99%80_%EC%A2%81%EC%9D%80_%EC%84%B8%EC%83%81_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'code',lecture:'04',link_location:'lectures_ko'})">노트북</a></td></tr>
+<tr><td class="lc-n">05</td><td class="lc-t">중심성 — 중요한 노드 찾기</td><td>4대 중심성 계산·비교</td><td><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/slides/05_%EC%A4%91%EC%8B%AC%EC%84%B1_%EC%A4%91%EC%9A%94%ED%95%9C_%EB%85%B8%EB%93%9C_%EC%B0%BE%EA%B8%B0.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'pdf',lecture:'05',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/notebooks/05_%EC%A4%91%EC%8B%AC%EC%84%B1_%EC%A4%91%EC%9A%94%ED%95%9C_%EB%85%B8%EB%93%9C_%EC%B0%BE%EA%B8%B0_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'code',lecture:'05',link_location:'lectures_ko'})">노트북</a></td></tr>
+<tr><td class="lc-n">06</td><td class="lc-t">모티프·그래프렛·구조적 역할</td><td>삼각형·triadic census·z-score</td><td><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/slides/06_%EB%AA%A8%ED%8B%B0%ED%94%84_%EA%B7%B8%EB%9E%98%ED%94%84%EB%A0%9B_%EA%B5%AC%EC%A1%B0%EC%A0%81_%EC%97%AD%ED%95%A0.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'pdf',lecture:'06',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/notebooks/06_%EB%AA%A8%ED%8B%B0%ED%94%84_%EA%B7%B8%EB%9E%98%ED%94%84%EB%A0%9B_%EA%B5%AC%EC%A1%B0%EC%A0%81_%EC%97%AD%ED%95%A0_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'code',lecture:'06',link_location:'lectures_ko'})">노트북</a></td></tr>
+<tr><td class="lc-n">07</td><td class="lc-t">약한 유대와 커뮤니티 탐지</td><td>Louvain·모듈성·다리 엣지</td><td><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/slides/07_%EC%95%BD%ED%95%9C_%EC%9C%A0%EB%8C%80%EC%99%80_%EC%BB%A4%EB%AE%A4%EB%8B%88%ED%8B%B0_%ED%83%90%EC%A7%80.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'pdf',lecture:'07',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/notebooks/07_%EC%95%BD%ED%95%9C_%EC%9C%A0%EB%8C%80%EC%99%80_%EC%BB%A4%EB%AE%A4%EB%8B%88%ED%8B%B0_%ED%83%90%EC%A7%80_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'code',lecture:'07',link_location:'lectures_ko'})">노트북</a></td></tr>
+<tr><td class="lc-n">08</td><td class="lc-t">웹 그래프와 PageRank</td><td>PageRank 반복·개인화</td><td><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/slides/08_%EC%9B%B9_%EA%B7%B8%EB%9E%98%ED%94%84%EC%99%80_PageRank.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'pdf',lecture:'08',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/notebooks/08_%EC%9B%B9_%EA%B7%B8%EB%9E%98%ED%94%84%EC%99%80_PageRank_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'code',lecture:'08',link_location:'lectures_ko'})">노트북</a></td></tr>
+<tr><td class="lc-n">09</td><td class="lc-t">전염 모델과 정보 확산</td><td>SIR 시뮬레이션·면역 전략</td><td><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/slides/09_%EC%A0%84%EC%97%BC_%EB%AA%A8%EB%8D%B8%EA%B3%BC_%EC%A0%95%EB%B3%B4_%ED%99%95%EC%82%B0.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'pdf',lecture:'09',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/notebooks/09_%EC%A0%84%EC%97%BC_%EB%AA%A8%EB%8D%B8%EA%B3%BC_%EC%A0%95%EB%B3%B4_%ED%99%95%EC%82%B0_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'code',lecture:'09',link_location:'lectures_ko'})">노트북</a></td></tr>
+<tr><td class="lc-n">10</td><td class="lc-t">사례연구: 소셜미디어 네트워크 분석</td><td>엣지 정의에 따른 구조 변화</td><td><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/slides/10_%EC%82%AC%EB%A1%80%EC%97%B0%EA%B5%AC_%EC%86%8C%EC%85%9C%EB%AF%B8%EB%94%94%EC%96%B4_%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC_%EB%B6%84%EC%84%9D.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'pdf',lecture:'10',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/notebooks/10_%EC%82%AC%EB%A1%80%EC%97%B0%EA%B5%AC_%EC%86%8C%EC%85%9C%EB%AF%B8%EB%94%94%EC%96%B4_%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC_%EB%B6%84%EC%84%9D_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'code',lecture:'10',link_location:'lectures_ko'})">노트북</a></td></tr>
+<tr><td class="lc-n">11</td><td class="lc-t">그래프 머신러닝과 노드 분류</td><td>구조 피처·라벨 전파·링크 예측</td><td><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/slides/11_%EA%B7%B8%EB%9E%98%ED%94%84_%EB%A8%B8%EC%8B%A0%EB%9F%AC%EB%8B%9D%EA%B3%BC_%EB%85%B8%EB%93%9C_%EB%B6%84%EB%A5%98.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'pdf',lecture:'11',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/notebooks/11_%EA%B7%B8%EB%9E%98%ED%94%84_%EB%A8%B8%EC%8B%A0%EB%9F%AC%EB%8B%9D%EA%B3%BC_%EB%85%B8%EB%93%9C_%EB%B6%84%EB%A5%98_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'code',lecture:'11',link_location:'lectures_ko'})">노트북</a></td></tr>
+<tr><td class="lc-n">12</td><td class="lc-t">노드 임베딩</td><td>랜덤워크·스펙트럴 임베딩</td><td><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/slides/12_%EB%85%B8%EB%93%9C_%EC%9E%84%EB%B2%A0%EB%94%A9.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'pdf',lecture:'12',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/notebooks/12_%EB%85%B8%EB%93%9C_%EC%9E%84%EB%B2%A0%EB%94%A9_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'code',lecture:'12',link_location:'lectures_ko'})">노트북</a></td></tr>
+<tr><td class="lc-n">13</td><td class="lc-t">그래프 신경망(GNN) 기초</td><td>numpy로 GCN 순전파·over-smoothing</td><td><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/slides/13_%EA%B7%B8%EB%9E%98%ED%94%84_%EC%8B%A0%EA%B2%BD%EB%A7%9D_GNN_%EA%B8%B0%EC%B4%88.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'pdf',lecture:'13',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/notebooks/13_%EA%B7%B8%EB%9E%98%ED%94%84_%EC%8B%A0%EA%B2%BD%EB%A7%9D_GNN_%EA%B8%B0%EC%B4%88_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'code',lecture:'13',link_location:'lectures_ko'})">노트북</a></td></tr>
+<tr><td class="lc-n">14</td><td class="lc-t">GNN 심화: GraphSAGE·GAT</td><td>집계·어텐션 직접 구현</td><td><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/slides/14_GNN_%EC%8B%AC%ED%99%94_GraphSAGE_GAT_%EC%84%A4%EA%B3%84.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'pdf',lecture:'14',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/notebooks/14_GNN_%EC%8B%AC%ED%99%94_GraphSAGE_GAT_%EC%84%A4%EA%B3%84_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'code',lecture:'14',link_location:'lectures_ko'})">노트북</a></td></tr>
+<tr><td class="lc-n">15</td><td class="lc-t">그래프 기반 추천 시스템</td><td>CF·행렬분해·개인화PageRank</td><td><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/slides/15_%EA%B7%B8%EB%9E%98%ED%94%84_%EA%B8%B0%EB%B0%98_%EC%B6%94%EC%B2%9C_%EC%8B%9C%EC%8A%A4%ED%85%9C.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'pdf',lecture:'15',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/notebooks/15_%EA%B7%B8%EB%9E%98%ED%94%84_%EA%B8%B0%EB%B0%98_%EC%B6%94%EC%B2%9C_%EC%8B%9C%EC%8A%A4%ED%85%9C_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'code',lecture:'15',link_location:'lectures_ko'})">노트북</a></td></tr>
+<tr><td class="lc-n">16</td><td class="lc-t">이종 그래프와 지식 그래프</td><td>TransE 구현·링크 예측</td><td><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/slides/16_%EC%9D%B4%EC%A2%85_%EA%B7%B8%EB%9E%98%ED%94%84%EC%99%80_%EC%A7%80%EC%8B%9D_%EA%B7%B8%EB%9E%98%ED%94%84.pdf" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'pdf',lecture:'16',link_location:'lectures_ko'})">PDF</a><a href="https://github.com/jihwanw/graph-methods-lecture-slides/blob/main/notebooks/16_%EC%9D%B4%EC%A2%85_%EA%B7%B8%EB%9E%98%ED%94%84%EC%99%80_%EC%A7%80%EC%8B%9D_%EA%B7%B8%EB%9E%98%ED%94%84_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank" rel="noopener" onclick="gtag('event','lecture_click',{course:'graph',link_type:'code',lecture:'16',link_location:'lectures_ko'})">노트북</a></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="lc-cta">
+        <h2>이 내용으로 강의가 필요하신가요?</h2>
+        <p>정규 수업, 특강, 워크숍 형태로 제공해 드릴 수 있습니다. 대상과 일정, 원하시는 주제를 알려 주세요.</p>
+        <a href="mailto:jihwan.woo@gmail.com" onclick="gtag('event','contact_click',{link_location:'lectures_ko',page_path:location.pathname})">강의 문의하기</a>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Jihwan Woo</p>
+  <p style="margin-top:.4rem;">공개 정보를 바탕으로 쓴 필자 개인의 견해이며 소속 기관의 공식 입장과 무관합니다.</p>
+  </footer>
+</body>
+</html>
