@@ -97,6 +97,13 @@
     .tq-article ul { color: var(--muted); font-size: 0.92rem; line-height: 1.85; margin: 0 0 1.2rem 1.2rem; }
     .tq-article li { margin-bottom: 0.4rem; }
     @media (max-width: 600px) { .tq-table.wide, .refs { display: block; overflow-x: auto; } }
+    .tq-table.wrap td:first-child { white-space: normal; }
+    .refs td:nth-child(3) { min-width: 7.5rem; }
+    @media (max-width: 600px) { .tq-table.wide td, .tq-table.wide th { min-width: 6.5rem; } }
+    .tq-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+    .tq-two .tq-highlight { margin: 0; }
+    .tq-two ul { margin: 0 0 0 1.1rem; }
+    @media (max-width: 700px) { .tq-two { grid-template-columns: 1fr; } }
   </style>
 
 </head>
@@ -155,14 +162,27 @@
 
       <h2>4. Which abilities must be tested without AI, and which with it?</h2>
       <p>One criterion decides: <em>the abilities needed to judge AI output must be tested without AI.</em> Reviewing AI output requires being able to tell on one's own whether it is right, and that ability can be neither built nor verified by leaning on AI.</p>
-      <table class="tq-table wide">
-        <tr><th>Test without AI</th><th>Can be tested with AI</th></tr>
-        <tr><td>Understanding of core concepts and principles: being able to explain why. It is what lets a person notice plausible but wrong AI output.</td><td>Searching and synthesizing information: finding and organizing what is needed in large bodies of material is realistically done with AI.</td></tr>
-        <tr><td>Logical reasoning and judging arguments: seeing whether a conclusion follows and where the leaps are</td><td>Verifying and correcting AI output: the process of finding and fixing errors in an AI draft or analysis is itself assessed.</td></tr>
-        <tr><td>Defining problems: noticing what to ask and which conditions are missing. AI answers questions; posing them remains a human task.</td><td>Complex problem solving and finished work: producing work with AI under realistic conditions and explaining the judgments made.</td></tr>
-        <tr><td>Instant recall of core knowledge: the minimum needed when there is no time to look things up (emergency care criteria, safety rules, legal deadlines), defined explicitly per field</td><td>Quality of expression and form: refining documents, code and visualizations</td></tr>
-        <tr><td>Ethical judgment and responsibility: deciding what comes first when interests conflict, and explaining why</td><td></td></tr>
-      </table>
+      <div class="tq-two">
+        <div class="tq-highlight">
+          <h3>Test without AI</h3>
+          <ul>
+            <li>Understanding of core concepts and principles: being able to explain why. It is what lets a person notice plausible but wrong AI output.</li>
+            <li>Logical reasoning and judging arguments: seeing whether a conclusion follows and where the leaps are</li>
+            <li>Defining problems: noticing what to ask and which conditions are missing. AI answers questions; posing them remains a human task.</li>
+            <li>Instant recall of core knowledge: the minimum needed when there is no time to look things up (emergency care criteria, safety rules, legal deadlines), defined explicitly per field</li>
+            <li>Ethical judgment and responsibility: deciding what comes first when interests conflict, and explaining why</li>
+          </ul>
+        </div>
+        <div class="tq-highlight">
+          <h3>Can be tested with AI</h3>
+          <ul>
+            <li>Searching and synthesizing information: finding and organizing what is needed in large bodies of material is realistically done with AI.</li>
+            <li>Verifying and correcting AI output: the process of finding and fixing errors in an AI draft or analysis is itself assessed.</li>
+            <li>Complex problem solving and finished work: producing work with AI under realistic conditions and explaining the judgments made.</li>
+            <li>Quality of expression and form: refining documents, code and visualizations</li>
+          </ul>
+        </div>
+      </div>
       <p>AI's own exam results point the same way. GPT-4 was reported to score around the top 10% on the US Uniform Bar Exam, but a later peer-reviewed re-analysis estimated it at about the 62nd percentile against first-time takers and about the 48th percentile against those who passed (about the 15th on essays). <a class="ref" href="#ref-5">[5]</a> To me the lesson is less whether AI can be a lawyer than <em>what the exam score was measuring</em>. Exams that mainly measure recall are easy for AI to pass, and passing them says less and less about human ability. By 2035 the weight on memorizing and reproducing facts should fall, and the weight on defining problems, verifying AI output and ethical judgment should rise.</p>
 
       <h2>5. How should AI cheating be handled?</h2>

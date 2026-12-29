@@ -97,6 +97,13 @@
     .tq-article ul { color: var(--muted); font-size: 0.92rem; line-height: 1.85; margin: 0 0 1.2rem 1.2rem; }
     .tq-article li { margin-bottom: 0.4rem; }
     @media (max-width: 600px) { .tq-table.wide, .refs { display: block; overflow-x: auto; } }
+    .tq-table.wrap td:first-child { white-space: normal; }
+    .refs td:nth-child(3) { min-width: 7.5rem; }
+    @media (max-width: 600px) { .tq-table.wide td, .tq-table.wide th { min-width: 6.5rem; } }
+    .tq-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+    .tq-two .tq-highlight { margin: 0; }
+    .tq-two ul { margin: 0 0 0 1.1rem; }
+    @media (max-width: 700px) { .tq-two { grid-template-columns: 1fr; } }
   </style>
 
 </head>
@@ -137,6 +144,12 @@
         <div class="tq-stat"><span class="tq-stat-number">A$1.8B</span><span class="tq-stat-label">호주 Robodebt 자동 부채 산정에 대한 2021년 법원 승인 합의 규모 (보도) <a class="ref" href="#ref-4">[4]</a></span></div>
       </div>
 
+      <div class="tq-highlight">
+        <h3>신청주의와 탈신청주의</h3>
+        <p><em>신청주의</em>는 국민이 자신에게 맞는 복지 제도와 수급 자격을 스스로 알아보고, 필요한 서류를 갖춰 직접 신청해야 급여나 서비스를 받을 수 있는 원칙입니다. 지금 한국 복지행정의 기본 원칙입니다.</p>
+        <p><em>탈신청주의</em>는 이 원칙에서 벗어나, 행정기관이 데이터로 도움이 필요한 사람을 먼저 찾아내고 받을 수 있는 서비스를 안내하며, 나아가 신청을 대신 돕거나 신청한 것으로 보고 자격을 확인해 지급까지 하는 방향을 말합니다. 단계로 보면 대상자 발굴 → 맞춤형 안내 → 신청 지원 → 간주 신청(신청한 것으로 봄) → 자동 자격 확인 → 자동 지급으로 나아갑니다.</p>
+      </div>
+
       <h2>1. 신청주의는 왜 한계에 왔나?</h2>
       <p>2014년 2월 서울 송파구에서 세 모녀가 "마지막 집세와 공과금"이라는 메모와 현금 70만 원을 남기고 숨진 채 발견됐습니다. 이들은 기초생활보장 같은 지원을 신청하지 않았습니다. 이 사건 뒤 2015년 단전·단수·체납 등 47종의 위기정보로 위기 가구를 찾아내는 복지 사각지대 발굴 체계가 만들어졌습니다(보도). <a class="ref" href="#ref-2">[2]</a></p>
       <p>그러나 찾아내는 것과 돕는 것은 다른 문제였습니다. 2025년 3월 보도에 따르면 이 체계로 9개월간 약 95만 명이 발굴됐지만 그중 생계급여 등을 받는 기초생활보장 수급자는 3.5%였고, 한 지역에서는 담당 공무원 1명이 발굴 가구 234곳을 맡았습니다. 자격 기준을 넘는 소득이나 재산이 조금만 있어도 지원으로 이어지지 않았고, 인력이 부족해 전화나 우편 안내로 끝나는 경우가 많았습니다. <a class="ref" href="#ref-3">[3]</a></p>
@@ -149,7 +162,7 @@
 
       <h2>3. AI가 맡아도 되는 일과 사람이 끝까지 맡아야 하는 일은?</h2>
       <p>사회보장행정에서 AI 활용의 적절성은 업무마다 다릅니다. 저는 아래처럼 나눕니다.</p>
-      <table class="tq-table wide">
+      <table class="tq-table wide wrap">
         <tr><th>업무</th><th>AI 활용</th><th>이유</th></tr>
         <tr><td>위기 가능성이 높은 가구 탐지</td><td>적극 도입</td><td>사람이 놓치는 신호를 넓게 잡는 일이며, 결과는 사람의 확인으로 이어집니다.</td></tr>
         <tr><td>이용 가능한 서비스 추천, 수급 가능성 사전 확인</td><td>적극 도입</td><td>국민에게 정보를 주는 일이고, 틀려도 피해가 작습니다.</td></tr>

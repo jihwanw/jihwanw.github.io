@@ -97,6 +97,13 @@
     .tq-article ul { color: var(--muted); font-size: 0.92rem; line-height: 1.85; margin: 0 0 1.2rem 1.2rem; }
     .tq-article li { margin-bottom: 0.4rem; }
     @media (max-width: 600px) { .tq-table.wide, .refs { display: block; overflow-x: auto; } }
+    .tq-table.wrap td:first-child { white-space: normal; }
+    .refs td:nth-child(3) { min-width: 7.5rem; }
+    @media (max-width: 600px) { .tq-table.wide td, .tq-table.wide th { min-width: 6.5rem; } }
+    .tq-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+    .tq-two .tq-highlight { margin: 0; }
+    .tq-two ul { margin: 0 0 0 1.1rem; }
+    @media (max-width: 700px) { .tq-two { grid-template-columns: 1fr; } }
   </style>
 
 </head>
@@ -137,6 +144,12 @@
         <div class="tq-stat"><span class="tq-stat-number">A$1.8B</span><span class="tq-stat-label">Settlement approved by an Australian court in 2021 over Robodebt's automated debts (reported) <a class="ref" href="#ref-4">[4]</a></span></div>
       </div>
 
+      <div class="tq-highlight">
+        <h3>Application-based and proactive welfare</h3>
+        <p><em>Application-based welfare</em> is the principle that people must find out for themselves which programmes they qualify for, gather the documents and apply before they receive benefits or services. It is the basic principle of Korean welfare administration today.</p>
+        <p><em>Moving beyond it</em> (in Korean, 탈신청주의) means that the administration uses data to find people who need help first, tells them what they can receive, and goes further by helping them apply, treating them as having applied, confirming eligibility and paying. In stages: identification → tailored notification → application support → deemed application (treated as having applied) → automatic eligibility confirmation → automatic payment.</p>
+      </div>
+
       <h2>1. Why has application-based welfare reached its limit?</h2>
       <p>In February 2014 a mother and two daughters were found dead in Songpa, Seoul, leaving KRW 700,000 in cash and a note calling it their last rent and utility payment. They had not applied for basic livelihood or other support. After the case, a system was set up in 2015 to find households in crisis from 47 types of crisis information, such as power and water cut-offs and arrears (reported). <a class="ref" href="#ref-2">[2]</a></p>
       <p>Finding people and helping them turned out to be different things. A March 2025 report said that about 950,000 people were identified through the system over nine months, but only 3.5% of them were basic livelihood recipients receiving benefits such as living allowances, and in one district a single official was responsible for 234 flagged households. A little income or property above the threshold blocked support, and staff shortages meant many cases ended with a phone call or letter. <a class="ref" href="#ref-3">[3]</a></p>
@@ -149,7 +162,7 @@
 
       <h2>3. What can AI do, and what must stay with people?</h2>
       <p>How appropriate AI is depends on the task. I would divide it this way.</p>
-      <table class="tq-table wide">
+      <table class="tq-table wide wrap">
         <tr><th>Task</th><th>AI use</th><th>Why</th></tr>
         <tr><td>Detecting households likely to be in crisis</td><td>Adopt actively</td><td>Casts a wider net than people can, and results lead to human follow-up.</td></tr>
         <tr><td>Recommending available services, pre-checking likely eligibility</td><td>Adopt actively</td><td>Gives people information; errors do little harm.</td></tr>
