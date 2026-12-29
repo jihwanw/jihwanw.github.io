@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XW0TCQDB5V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XW0TCQDB5V');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What Sets the Scope of Generative AI in Korean Financial Firms — Network Separation, Data Location, Pseudonymization and the Easing Timeline | Jihwan Woo</title>
+  <meta name="description" content="Rules for generative AI services at Korean financial firms, split into scope-setting rules and rules met through design and operations, with the clauses of the electronic finance supervisory regulation and FSC announcements as of December 2026.">
+  <meta property="og:title" content="What Sets the Scope of Generative AI in Korean Financial Firms — Network Separation, Data Location, Pseudonymization and the Easing Timeline">
+  <meta property="og:description" content="Rules for generative AI services at Korean financial firms, split into scope-setting rules and rules met through design and operations, with the clauses of the electronic finance supervisory regulation and FSC announcements as of December 2026.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jihwanw.github.io/en/insights/finance-genai-regulation/">
+  <meta property="og:image" content="https://jihwanw.github.io/assets/images/og-default.png">
+  <link rel="canonical" href="https://jihwanw.github.io/en/insights/finance-genai-regulation/">
+  <link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/insights/finance-genai-regulation/">
+  <link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/insights/finance-genai-regulation/">
+  <link rel="alternate" hreflang="x-default" href="https://jihwanw.github.io/insights/finance-genai-regulation/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%236c63ff'/><text x='50' y='68' font-size='52' font-weight='700' fill='white' text-anchor='middle' font-family='sans-serif'>JW</text></svg>">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "What Sets the Scope of Generative AI in Korean Financial Firms — Network Separation, Data Location, Pseudonymization and the Easing Timeline",
+  "description": "Rules for generative AI services at Korean financial firms, split into scope-setting rules and rules met through design and operations, with the clauses of the electronic finance supervisory regulation and FSC announcements as of December 2026.",
+  "author": {
+    "@type": "Person",
+    "name": "Jihwan Woo",
+    "url": "https://jihwanw.github.io/"
+  },
+  "datePublished": "2026-12-29",
+  "inLanguage": "en",
+  "image": "https://jihwanw.github.io/assets/images/og-default.png",
+  "mainEntityOfPage": "https://jihwanw.github.io/en/insights/finance-genai-regulation/"
+}
+  </script>
+  <style>
+    html { scroll-padding-top: 4rem; }
+    .tq-hero { min-height: 60vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6rem 1.5rem 3rem; position: relative; }
+    .tq-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, rgba(108,99,255,0.10) 0%, transparent 70%); pointer-events: none; }
+    .tq-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--ai); border: 1px solid var(--ai-border); background: var(--ai-bg); padding: 0.3rem 1rem; border-radius: 20px; margin-bottom: 1.2rem; }
+    .tq-hero h1 { font-size: 2.2rem; letter-spacing: -0.03em; margin-bottom: 0.6rem; line-height: 1.3; }
+    .tq-hero h1 span { color: var(--ai); }
+    .tq-subtitle { color: var(--muted); font-size: 1.05rem; max-width: 640px; margin: 0 auto 1rem; line-height: 1.7; }
+    .tq-meta { color: var(--muted); font-size: 0.82rem; opacity: 0.6; }
+    .tq-article { max-width: 760px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+    .tq-article h2 { font-size: 1.35rem; margin: 3rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--ai-border); color: var(--text); }
+    .tq-article h3 { font-size: 1.1rem; margin: 2rem 0 0.8rem; color: var(--text); }
+    .tq-article p { color: var(--muted); font-size: 0.94rem; line-height: 1.9; margin-bottom: 1.2rem; }
+    .tq-article em { color: var(--text); font-style: normal; font-weight: 600; }
+    .tq-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0; }
+    .tq-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; text-align: center; transition: border-color 0.3s, transform 0.2s; }
+    .tq-stat:hover { transform: translateY(-2px); border-color: var(--ai-border); }
+    .tq-stat-number { font-size: 1.8rem; font-weight: 800; color: var(--ai); display: block; }
+    .tq-stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; display: block; }
+    .tq-highlight { background: linear-gradient(135deg, var(--ai-bg), var(--strategy-bg)); border: 1px solid var(--border); border-radius: 12px; padding: 1.8rem; margin: 2rem 0; }
+    .tq-highlight h3 { font-size: 1.05rem; margin: 0 0 0.8rem; color: var(--text); }
+    .tq-highlight p { color: var(--muted); font-size: 0.92rem; line-height: 1.8; margin-bottom: 0.8rem; }
+    .tq-highlight p:last-child { margin-bottom: 0; }
+    .tq-chain { display: flex; flex-direction: column; gap: 0.8rem; margin: 1.5rem 0; }
+    .tq-chain-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem 1.5rem; display: flex; gap: 1rem; align-items: flex-start; transition: border-color 0.3s; }
+    .tq-chain-item:hover { border-color: var(--ai-border); }
+    .tq-chain-num { font-size: 0.75rem; font-weight: 700; color: var(--ai); background: var(--ai-bg); border: 1px solid var(--ai-border); border-radius: 6px; padding: 0.3rem 0.6rem; flex-shrink: 0; margin-top: 0.1rem; white-space: nowrap; }
+    .tq-chain-content h4 { font-size: 0.95rem; margin-bottom: 0.3rem; color: var(--text); }
+    .tq-chain-content p { color: var(--muted); font-size: 0.85rem; line-height: 1.7; margin: 0; }
+    .tq-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.83rem; }
+    .tq-table th { text-align: left; padding: 0.7rem 0.7rem; border-bottom: 2px solid var(--ai-border); color: var(--text); font-size: 0.78rem; }
+    .tq-table td { padding: 0.7rem 0.7rem; border-bottom: 1px solid var(--border); color: var(--muted); line-height: 1.6; vertical-align: top; }
+    .tq-table td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
+    .tq-table-note { font-size: 0.75rem; color: var(--muted); opacity: 0.7; line-height: 1.6; margin-top: -0.8rem; margin-bottom: 1.5rem; }
+    .tq-sources { font-size: 0.78rem; color: var(--muted); opacity: 0.75; line-height: 1.8; margin: 2rem 0; padding: 1.2rem 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+    .tq-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 2rem 0 1rem; }
+    .tq-tag { font-size: 0.72rem; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 0.25rem 0.8rem; }
+    .back-home { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--ai); text-decoration: none; font-size: 0.88rem; margin-bottom: 2rem; transition: opacity 0.2s; }
+    .back-home:hover { opacity: 0.7; }
+    @media (max-width: 600px) {
+      .tq-hero h1 { font-size: 1.6rem; }
+      .tq-stats { grid-template-columns: 1fr; }
+      .tq-table { font-size: 0.72rem; }
+      .tq-table th, .tq-table td { padding: 0.5rem 0.35rem; }
+    }
+  
+    .ref { font-size: 0.72rem; vertical-align: super; text-decoration: none; color: var(--ai); margin-left: 1px; }
+    .src-pub { font-size: 0.72rem; opacity: 0.8; word-break: break-all; }
+    .refs td { font-size: 0.78rem; }
+    .refs td:first-child { white-space: nowrap; }
+    .refs a { color: var(--ai); }
+    .tq-table.wide { font-size: 0.78rem; }
+    .tq-note-box { border-left: 3px solid var(--ai-border); padding: 0.4rem 1rem; margin: 1.2rem 0; color: var(--muted); font-size: 0.85rem; line-height: 1.8; }
+    .tq-article ul { color: var(--muted); font-size: 0.92rem; line-height: 1.85; margin: 0 0 1.2rem 1.2rem; }
+    .tq-article li { margin-bottom: 0.4rem; }
+    @media (max-width: 600px) { .tq-table.wide, .refs { display: block; overflow-x: auto; } }
+  </style>
+
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="../../index.html" class="nav-link">Home</a>
+      <a href="../../index.html#insights" class="nav-link">Insights</a>
+      <span class="nav-divider"></span>
+      <a href="../../../insights/finance-genai-regulation/index.html" class="nav-link nav-lang">KR</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="tq-hero">
+      <div>
+        <span class="tq-badge">Regulation Brief · AI in Finance</span>
+        <h1><span>What Sets the Scope of Generative AI in Korean Financial Firms</span><br>Network Separation, Data Location, Pseudonymization, External AI Conditions and the Easing Timeline</h1>
+        <p class="tq-subtitle">I split the rules a Korean bank, insurer, card company or securities firm meets when designing a generative AI service into rules that set what can be built and rules that design and operations can satisfy. I read the clauses of the Regulation on Supervision of Electronic Financial Transactions and the Financial Services Commission's announcements to show what is open and what remains as of December 2026.</p>
+        <p class="tq-meta">Jihwan Woo · December 2026 · as of 2026-12-29</p>
+      </div>
+    </section>
+
+    <article class="tq-article">
+      <a href="../../index.html#insights" class="back-home">← Home</a>
+
+      <h2>Summary</h2>
+      <p>This brief is for business, IT and security leads planning generative AI services at Korean financial firms. Clauses come from the current Regulation on Supervision of Electronic Financial Transactions (FSC Notice No. 2026-56, in force 2026-12-17) and related rules and statutes, read directly on Korea's national law portal. Policy dates follow FSC announcements. Facts confirmed only in news reports are marked "reported". Outlooks are my own judgment and are labeled as such. Clause translations are mine.</p>
+      <div class="tq-stats">
+        <div class="tq-stat"><span class="tq-stat-number">141</span><span class="tq-stat-label">Generative AI sandbox applications, Sept 2024 (74 firms, reported) <a class="ref" href="#ref-15">[15]</a></span></div>
+        <div class="tq-stat"><span class="tq-stat-number">85</span><span class="tq-stat-label">SaaS programs allowed via sandbox since Sept 2023 (32 firms) <a class="ref" href="#ref-2">[2]</a></span></div>
+        <div class="tq-stat"><span class="tq-stat-number">75</span><span class="tq-stat-label">Firms eligible for the 2026 second-phase network separation test (first phase: 49) <a class="ref" href="#ref-13">[13]</a></span></div>
+      </div>
+      <ul>
+        <li><em>The two-layer split works in practice, but the line is drawn by the data a service uses.</em> The same network separation clause is a procedural matter for a service that does not touch personal credit information and a scope constraint for one that does.</li>
+        <li><em>More than four rules set the scope.</em> Besides network separation (Art. 15), domestic installation for cloud processing (Art. 14-2(7)) and pseudonymization conditions, the scope is also set by the requirement to locate data centers in Korea (Art. 11(1)), the ban on transferring unique identifiers abroad (Outsourcing Regulation Art. 5), the personal credit data consent system and the conditions of a sandbox designation. <a class="ref" href="#ref-5">[5]</a><a class="ref" href="#ref-6">[6]</a></li>
+        <li><em>The August 2024 roadmap opened internet access for generative AI through the sandbox and opened pseudonymized data for research and development.</em> The current regulation allows pseudonymized data that follows the Credit Information Act's rules within the R&amp;D network separation exception. Using pseudonymized data in SaaS still requires sandbox approval. <a class="ref" href="#ref-1">[1]</a><a class="ref" href="#ref-3">[3]</a><a class="ref" href="#ref-5">[5]</a></li>
+        <li><em>A complete lifting of network separation is still in preparation.</em> The FSC announced a task force in November 2026; news reports say it aims to set lifting criteria and a replacement security framework by the first quarter of 2027. Whether a statutory amendment is needed will be decided after that. <a class="ref" href="#ref-14">[14]</a><a class="ref" href="#ref-18">[18]</a></li>
+        <li><em>I found no official timeline for easing the domestic installation requirement for personal credit information.</em> The 2024 to 2026 announcements address network separation, consent and pseudonymization, not processing location. It is safer not to plan on processing personal credit information with models offered only in overseas regions (my judgment).</li>
+        <li><em>I found no official document that restricts specific cloud analytics or search services by name.</em> The real constraints come from data location, network separation and cloud-use procedures, and the route to a wider scope follows the same structure.</li>
+      </ul>
+
+      <h2>1. Does the two-layer framework hold?</h2>
+      <p>Splitting rules into those that change what a service can be (layer A) and those met by building them into features and operating procedures (layer B) is useful. Layer A has to be settled first because it fixes the architecture and the data scope; layer B can then be managed as a checklist.</p>
+      <p>A clause does not always stay in one layer. What decides is <em>which data the service processes and where</em>. The network separation clause (Art. 15(1)3) is met through procedure in an R&amp;D environment that does not handle personal credit information: a self risk assessment, alternative controls set by the FSS Governor and approval by the firm's information protection committee. In a customer-advice service that uses personal credit information in real time, the same clause becomes a scope condition that the service cannot meet without a sandbox designation. <a class="ref" href="#ref-5">[5]</a></p>
+
+      <table class="tq-table wide">
+        <tr><th>Rule</th><th>Basis</th><th>Layer</th><th>When it becomes layer A</th></tr>
+        <tr><td>Network separation</td><td>Regulation on Supervision of Electronic Financial Transactions, Art. 15(1)3 and 5 <a class="ref" href="#ref-5">[5]</a></td><td>A/B</td><td>When the internal business network must connect to external AI or SaaS while handling unique identifiers or personal credit information</td></tr>
+        <tr><td>Domestic installation for cloud processing</td><td>Same regulation, Art. 14-2(7) <a class="ref" href="#ref-5">[5]</a></td><td>A</td><td>Any processing of unique identifiers or personal credit information through cloud services</td></tr>
+        <tr><td>Data center and DR site in Korea</td><td>Same regulation, Art. 11(1) <a class="ref" href="#ref-5">[5]</a></td><td>A</td><td>Location of the data center of a firm headquartered in Korea</td></tr>
+        <tr><td>No transfer of unique identifiers abroad</td><td>Regulation on Outsourcing of Information Processing, Art. 5(1) <a class="ref" href="#ref-6">[6]</a></td><td>A</td><td>When outsourced processing would send unique identifiers overseas</td></tr>
+        <tr><td>Pseudonymization conditions</td><td>Credit Information Act Art. 40-2 rules (cited in Art. 15) <a class="ref" href="#ref-5">[5]</a></td><td>A/B</td><td>When pseudonymization cannot meet the rules, or original personal credit data is needed</td></tr>
+        <tr><td>Conditions for external AI</td><td>Sandbox designation terms; conditions of the SaaS exemption <a class="ref" href="#ref-3">[3]</a><a class="ref" href="#ref-7">[7]</a></td><td>A</td><td>Functions outside the designation, services outside the exemption, personal credit data</td></tr>
+        <tr><td>Consent for personal credit data</td><td>Credit Information Act (FSC reform under way in 2026) <a class="ref" href="#ref-12">[12]</a></td><td>A</td><td>When AI uses personal credit data for purposes outside the consent obtained</td></tr>
+        <tr><td>Cloud-use procedures</td><td>Art. 14-2(1), (2) and (4) <a class="ref" href="#ref-5">[5]</a></td><td>B</td><td>Met by assessment, committee review and reporting</td></tr>
+        <tr><td>Advance report on outsourcing</td><td>Outsourcing Regulation, Art. 7 <a class="ref" href="#ref-6">[6]</a></td><td>B</td><td>Report at least 30 business days ahead for an overseas provider, 7 for a domestic one</td></tr>
+        <tr><td>Seven principles of the financial-sector AI guidelines</td><td>In effect from 2026-06-22 <a class="ref" href="#ref-12">[12]</a></td><td>B</td><td>Self-regulatory; high-impact AI follows the AI Framework Act</td></tr>
+        <tr><td>High-impact AI under the AI Framework Act</td><td>Art. 2(4)(g): "such as hiring and loan screening"; in force 2026-01-22 <a class="ref" href="#ref-8">[8]</a><a class="ref" href="#ref-9">[9]</a></td><td>B</td><td>Obligations attach when AI makes judgments with significant effects on individuals' rights, such as loan screening</td></tr>
+      </table>
+      <p class="tq-table-note">Layer assignment is my judgment. Clause contents checked on 2026-12-29 on the national law portal and the Korea Legislation Research Institute site.</p>
+      <p>The four rules usually named as scope-setting (network separation, pseudonymization conditions, domestic cloud installation and conditions for external AI) all sit in layer A. Three more deserve attention. First, the <em>ban on transferring unique identifiers abroad</em> sits in the outsourcing regulation, separate from the cloud clause, so prompts sent to an overseas model must be screened for resident registration numbers and similar data. Second, the <em>consent scope for personal credit data</em> blocks a service whose purpose falls outside the consent even when data location is compliant. Third, the <em>terms of a sandbox designation</em> bind the functional scope for up to two years (one extension of up to two years); changing functions requires an amendment request. <a class="ref" href="#ref-6">[6]</a><a class="ref" href="#ref-7">[7]</a><a class="ref" href="#ref-12">[12]</a></p>
+
+      <h2>2. What the August 2024 roadmap opened</h2>
+      <p>The FSC announced its roadmap for improving network separation in the financial sector on 13 August 2024. It had three strands. <a class="ref" href="#ref-1">[1]</a></p>
+      <div class="tq-chain">
+        <div class="tq-chain-item"><span class="tq-chain-num">① Generative AI</span><div class="tq-chain-content"><h4>Internet access through the sandbox</h4><p>Because most generative AI services run on internet-based cloud, firms with adequate security measures would get internet access through the financial regulatory sandbox. Applications opened in September 2024; reports say 74 firms applied for 141 services and the first designations, 10 services from 9 firms, came on 9 December 2024. <a class="ref" href="#ref-1">[1]</a><a class="ref" href="#ref-15">[15]</a></p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">② SaaS</span><div class="tq-chain-content"><h4>Wider scope of use</h4><p>SaaS, previously limited to back-office tasks such as document and HR management, would extend to security management and CRM. From September 2023, 32 firms ran 85 SaaS programs through the sandbox, and on that record the SaaS exemption became a rule on 20 April 2026. <a class="ref" href="#ref-1">[1]</a><a class="ref" href="#ref-2">[2]</a><a class="ref" href="#ref-3">[3]</a></p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">③ R&amp;D</span><div class="tq-chain-content"><h4>Pseudonymized data now, original personal credit data later</h4><p>The regulation would be revised to ease physical separation in R&amp;D environments and allow pseudonymized data. Direct handling of non-pseudonymized personal credit information would be considered after reviewing the earlier exemptions, with additional security requirements. <a class="ref" href="#ref-1">[1]</a></p></div></div>
+      </div>
+      <p><em>So whether pseudonymized data is open for generative AI depends on the use.</em> Article 15(1)3(a) of the current regulation permits an exception to network separation for R&amp;D that does not process unique identifiers or personal credit information, and it excludes from "personal credit information" any pseudonymized data that follows the pseudonymization rules of Article 40-2 of the Credit Information Act. An R&amp;D environment that uses pseudonymized data is therefore allowed by the regulation itself, subject to a self risk assessment, alternative controls set by the FSS Governor and committee approval. <a class="ref" href="#ref-5">[5]</a></p>
+      <p>For business SaaS, the FSC stated after the April 2026 revision that using pseudonymized data "will still need" sandbox approval. Customer-facing generative AI that uses personal credit information is likewise possible only within a sandbox designation. The view that it is "allowed only within the scope of a sandbox designation" is right for business and customer services; for R&amp;D it is already open by regulation. <a class="ref" href="#ref-3">[3]</a></p>
+      <div class="tq-note-box">A law firm note says the SaaS exemption is contained in an amendment to the Detailed Enforcement Rules of the regulation, in force 2026-04-20. The FSC release refers only to the revised supervisory rules; I could not open the text of the detailed rules. <a class="ref" href="#ref-3">[3]</a><a class="ref" href="#ref-4">[4]</a></div>
+
+      <h2>3. How far network separation easing has come (Aug 2024 to Dec 2026)</h2>
+      <table class="tq-table wide">
+        <tr><th>Date</th><th>What happened</th><th>Source</th></tr>
+        <tr><td>2024-08-13</td><td>Network separation roadmap (generative AI sandbox, wider SaaS, pseudonymized data for R&amp;D)</td><td><a class="ref" href="#ref-1">[1]</a></td></tr>
+        <tr><td>2024-12-09</td><td>First generative AI sandbox designations: 10 services from 9 firms (reported)</td><td><a class="ref" href="#ref-15">[15]</a></td></tr>
+        <tr><td>2026-01-19</td><td>Preliminary notice of the SaaS exemption (comments 20 Jan to 9 Feb)</td><td><a class="ref" href="#ref-2">[2]</a></td></tr>
+        <tr><td>2026-04-20</td><td>SaaS exemption in force. Excludes unique identifiers and personal credit information; pseudonymized data still needs the sandbox. FSI pre-screening, access-device controls, six-monthly review reported to the CISO</td><td><a class="ref" href="#ref-3">[3]</a></td></tr>
+        <tr><td>2026-05-22</td><td>Quick easing for AI used in cybersecurity only: 49 firms with KRW10 trillion or more in assets and 1,000 or more regular staff, one-year no-action letters after review</td><td><a class="ref" href="#ref-10">[10]</a></td></tr>
+        <tr><td>2026-06</td><td>10 firms selected for the first test (reported)</td><td><a class="ref" href="#ref-16">[16]</a></td></tr>
+        <tr><td>2026-06-10</td><td>FSC Chairman asks the five major financial holding companies to draw up AI plans in preparation for the complete lifting of network separation</td><td><a class="ref" href="#ref-11">[11]</a></td></tr>
+        <tr><td>2026-06-18</td><td>Revised financial-sector AI guidelines (in effect 22 June); reform of personal credit data consent and pseudonymization rules; AI agent test operations considered for the second half</td><td><a class="ref" href="#ref-12">[12]</a></td></tr>
+        <tr><td>2026-09-03</td><td>Second test: eligibility lowered to KRW2 trillion or more in assets and 300 or more staff, 75 eligible (59 financial firms, 16 e-finance providers), selection raised from 10 to 15</td><td><a class="ref" href="#ref-13">[13]</a></td></tr>
+        <tr><td>2026-11-05</td><td>Task force for complete lifting; AI-SaaS allowed by no-action letter to become permanent; exemptions to extend beyond SaaS and generative AI agents to areas such as blockchain; digital finance safety bill planned for Q1 2027</td><td><a class="ref" href="#ref-14">[14]</a></td></tr>
+        <tr><td>2026-11-06</td><td>13 firms named for the second test (reported)</td><td><a class="ref" href="#ref-17">[17]</a></td></tr>
+        <tr><td>2026-12-01</td><td>Financial-sector AX plan: redesign of network separation and data rules, AI agent testing in a planned sandbox, easing of individual and prior consent for personal credit data (reported)</td><td><a class="ref" href="#ref-19">[19]</a></td></tr>
+      </table>
+      <p>Two tracks overlap. One opens <em>function-by-function exceptions</em> (generative AI, SaaS, AI for cybersecurity) through the sandbox or no-action letters and converts them into rules once a record accumulates; SaaS took about two years and seven months, from the sandbox in September 2023 to the rule in April 2026. The other is <em>institution-by-institution lifting</em>: firms with proven security capability drop network separation first and replace it with data classification, zero trust and defined CEO, board and CISO responsibilities. <a class="ref" href="#ref-2">[2]</a><a class="ref" href="#ref-3">[3]</a><a class="ref" href="#ref-14">[14]</a></p>
+      <p>Events slowed the pace. Between 30 September and 3 November 2026, 37 financial firms reported 40 hacking incidents and about 473,000 personal records were exposed. No-action letters for the second test were planned for October; reports say the selected firms were announced on 6 November. <a class="ref" href="#ref-13">[13]</a><a class="ref" href="#ref-14">[14]</a><a class="ref" href="#ref-17">[17]</a></p>
+
+      <h3>When might full easing come? (my judgment)</h3>
+      <p>Three dates can be confirmed: the task force's target of Q1 2027 for lifting criteria and a replacement security framework (reported), submission of the digital finance safety bill in Q1 2027 (FSC), and the FSC's stated plan to put much of the new security standard into the supervisory regulation and decide afterwards whether a statutory amendment is needed (reported). <a class="ref" href="#ref-14">[14]</a><a class="ref" href="#ref-18">[18]</a></p>
+      <p>My reading is this. What can be done by amending the supervisory regulation, such as phased lifting for firms with proven capability, could begin during 2027. A state in which every financial firm uses pseudonymized or personal credit data with generative AI without a sandbox needs statutory change as well, in the consent system and through the digital finance safety act, so given the legislative calendar a conservative assumption is 2028 or later. No public source gives a statutory timeline.</p>
+
+      <h2>4. Will the domestic installation requirement for personal credit data ease?</h2>
+      <p>The understanding in practice matches the text. The proviso of Article 14-2(7) requires that when a financial firm processes unique identifiers or personal credit information through a cloud computing service, it "shall install the relevant information processing system in Korea". The only exceptions are Korean branches of foreign financial firms that do not materially affect the safety and reliability of electronic transactions, and payment gateway providers for overseas online malls. Sending personal credit information to a model offered only in an overseas region runs into this clause. <a class="ref" href="#ref-5">[5]</a></p>
+      <p>Notably, the outsourcing regulation does not ban overseas providers as such. An overseas provider requires a report at least 30 business days before work starts, and the explicit ban on overseas transfer covers unique identifiers (Art. 5(1), Art. 7(1)). Processing through cloud services, however, is governed separately by the regulation's domestic installation clause, so for cloud-delivered services such as generative AI the location rule is the binding constraint. <a class="ref" href="#ref-5">[5]</a><a class="ref" href="#ref-6">[6]</a></p>
+      <p><em>Outlook:</em> None of the FSC announcements I read, from the 2024 roadmap to the December 2026 AX plan, proposes changing this location requirement. The items named for reform are network separation, the consent system and pseudonymization rules. A date for allowing overseas-region models to process personal credit information therefore cannot be given from public sources. Given the shift toward tighter security after the autumn 2026 breaches, I consider an early easing of this requirement unlikely (my judgment). <a class="ref" href="#ref-1">[1]</a><a class="ref" href="#ref-12">[12]</a><a class="ref" href="#ref-14">[14]</a><a class="ref" href="#ref-19">[19]</a></p>
+      <div class="tq-highlight">
+        <h3>Design options available now</h3>
+        <p><em>1. Choose models offered in a Korean region.</em> Process every flow that carries personal credit information only on systems installed in Korea.</p>
+        <p><em>2. Split the data.</em> Send overseas-region models only inputs with personal credit information and unique identifiers removed or pseudonymized, and rejoin identifying data on domestic systems. Pseudonymization rules and consent scope still need separate checks.</p>
+        <p><em>3. Use models installed in-house.</em> A December 2024 report citing FSC material said many firms were weighing both commercial AI delivered over the internet and open-source AI installed on internal systems. <a class="ref" href="#ref-15">[15]</a></p>
+      </div>
+
+      <h2>5. Widening the use of cloud data analytics and search services</h2>
+      <p>I found no official FSC document restricting a named managed analytics or search service. When such services are blocked at a financial firm, the reason is usually one of four gates.</p>
+      <table class="tq-table wide">
+        <tr><th>Gate</th><th>Blocked when</th><th>Route through</th></tr>
+        <tr><td>Data location</td><td>The service handles personal credit information or unique identifiers but is not offered in a Korean region</td><td>Confirm a Korean region; otherwise narrow the scope to exclude that data <a class="ref" href="#ref-5">[5]</a></td></tr>
+        <tr><td>Network separation</td><td>The service must be reached from the internal business network</td><td>SaaS exemption (listed SaaS, no personal credit data, FSI pre-screening), R&amp;D exception (alternative controls, committee approval), otherwise a sandbox designation <a class="ref" href="#ref-3">[3]</a><a class="ref" href="#ref-5">[5]</a></td></tr>
+        <tr><td>Cloud-use procedures</td><td>No materiality assessment, security assessment or continuity plan</td><td>Assess, obtain information protection committee approval, report to the FSS Governor within three months of a new contract or new use <a class="ref" href="#ref-5">[5]</a></td></tr>
+        <tr><td>Designation scope</td><td>The use goes beyond the functions in an existing sandbox designation</td><td>Request an amendment (the FSC decides within two months) or apply for a new designation <a class="ref" href="#ref-7">[7]</a></td></tr>
+      </table>
+      <p><em>Sandbox timing:</em> The Special Act on Support for Financial Innovation requires the review to finish within 30 days of receipt, extendable at most twice for up to 60 days in total; the whole review, including time for supplementing the application, may not exceed 90 days, with one further extension of up to 30 days. A designation lasts up to two years and may be extended once for up to two years. When the FSC announces an application window, applications must be filed within it. <a class="ref" href="#ref-7">[7]</a></p>
+      <p>Demand has grown. Reports say sandbox applications rose from 60 in 2020 to 397 in 2024 and 549 in 2025, with 427 designations in 2025, and cite demand for generative AI services as a reason. I could not confirm these numbers in FSC data. <a class="ref" href="#ref-21">[21]</a></p>
+      <p><em>Likelihood of easing:</em> In November 2026 the FSC said AI-SaaS use allowed by no-action letters would become permanent and that network separation exemptions would extend beyond SaaS and generative AI agents. Analytics and search services that do not handle personal credit information could widen within the SaaS exemption or institution-level lifting. Uses that handle personal credit information remain tied to the location rule in section 4 (my judgment). <a class="ref" href="#ref-14">[14]</a></p>
+
+      <h2>6. Practical checklist</h2>
+      <div class="tq-highlight">
+        <h3>Settle layer A first</h3>
+        <p><em>1. Map the data.</em> Sort the data the service uses into unique identifiers, personal credit information, pseudonymized data and other internal information. This sorting decides most layer A rules.</p>
+        <p><em>2. Fix the processing location.</em> Check that every segment carrying personal credit information or unique identifiers runs on systems installed in Korea, including prompts, search indexes, logs and embeddings.</p>
+        <p><em>3. Choose the network separation route.</em> R&amp;D exception, SaaS exemption, sandbox designation or cybersecurity no-action letter; turn that route's conditions into design requirements.</p>
+        <p><em>4. Check consent scope.</em> Confirm that the purpose for which AI uses personal credit information is within the consent obtained.</p>
+        <p><em>5. Classify data by importance early.</em> Lifting network separation assumes graded protection by data importance. One insurer reportedly first classified 53% of its data at the highest security level and cut that to 7% after review. The classification rule becomes the range of data AI can use. <a class="ref" href="#ref-20">[20]</a></p>
+      </div>
+      <div class="tq-highlight">
+        <h3>Run layer B as operating procedure</h3>
+        <p>Manage as a checklist: cloud materiality and security assessments and committee review, reporting within three months, advance outsourcing reports (30 business days for overseas, 7 for domestic providers), six-monthly SaaS reviews reported to the CISO, the seven principles of the financial-sector AI guidelines, and AI Framework Act obligations for high-impact uses such as loan screening. <a class="ref" href="#ref-3">[3]</a><a class="ref" href="#ref-5">[5]</a><a class="ref" href="#ref-6">[6]</a><a class="ref" href="#ref-8">[8]</a><a class="ref" href="#ref-12">[12]</a></p>
+      </div>
+
+      <h2>7. What I could not verify</h2>
+      <ul>
+        <li>The first designations in December 2024 (10 services from 9 firms), the September 2024 applications (141 services from 74 firms) and the 2026 selections (10 firms in the first test, 13 in the second) are confirmed only in news reports; the FSC's Korean-language site timed out. <a class="ref" href="#ref-15">[15]</a><a class="ref" href="#ref-16">[16]</a><a class="ref" href="#ref-17">[17]</a></li>
+        <li>The original text of the 1 December 2026 AX plan, which is not in the FSC's English press releases. <a class="ref" href="#ref-19">[19]</a></li>
+        <li>The text of the Detailed Enforcement Rules containing the SaaS exemption and the list of eligible SaaS. <a class="ref" href="#ref-4">[4]</a></li>
+        <li>A cumulative count of generative AI sandbox designations; I found no official tally.</li>
+        <li>The task force's Q1 2027 target appears in news reports, not in the FSC's English release. <a class="ref" href="#ref-17">[17]</a><a class="ref" href="#ref-18">[18]</a></li>
+        <li>The Financial Innovation Act and the AI Framework Act were checked in the Korean text on the Korea Legislation Research Institute site, not re-checked on the national law portal. <a class="ref" href="#ref-7">[7]</a><a class="ref" href="#ref-8">[8]</a></li>
+      </ul>
+
+      <div class="tq-highlight">
+        <h3>Method</h3>
+        <p>On 29 December 2026 I downloaded the current Regulation on Supervision of Electronic Financial Transactions (Notice No. 2026-56) and the Regulation on Outsourcing of Information Processing from the national law portal and transcribed the relevant clauses, and read eight FSC English press releases in full. Statutes were checked in the Korean text on the Korea Legislation Research Institute site. News and law-firm material is used only for facts not confirmed in FSC documents and is marked "reported". The layer split and timing outlooks are my judgment.</p>
+      </div>
+
+      <h2>Sources</h2>
+      <table class="tq-table refs"><tr><th>No.</th><th>Document and location</th><th>Type (accessed 2026-12-29)</th></tr><tr id="ref-1"><td>[1]</td><td>FSC Introduces Roadmap to Make Improvements to Network Separation in Financial Industry (2024-08-13)<br><span class="src-pub">Financial Services Commission · <a href="https://fsc.go.kr/eng/pr010101/82884" rel="noopener nofollow">https://fsc.go.kr/eng/pr010101/82884</a></span></td><td>Primary (government release)</td></tr><tr id="ref-2"><td>[2]</td><td>Preliminary notice of rule change on SaaS exemption (2026-01-19)<br><span class="src-pub">Financial Services Commission · <a href="https://www.fsc.go.kr/eng/pr010101/86100" rel="noopener nofollow">https://www.fsc.go.kr/eng/pr010101/86100</a></span></td><td>Primary (government release)</td></tr><tr id="ref-3"><td>[3]</td><td>Financial Companies Will be Able to Use Cloud-based SaaS on Internal Network from April 20 (2026-04-20)<br><span class="src-pub">Financial Services Commission · <a href="https://fsc.go.kr/eng/pr010101/86743" rel="noopener nofollow">https://fsc.go.kr/eng/pr010101/86743</a></span></td><td>Primary (government release)</td></tr><tr id="ref-4"><td>[4]</td><td>Exemption from Network Separation Requirement for SaaS in Financial Business Networks (2026-04)<br><span class="src-pub">Kim &amp; Chang · <a href="https://www.kimchang.com/en/insights/detail.kc?idx=34687&amp;sch_section=4" rel="noopener nofollow">https://www.kimchang.com/en/insights/detail.kc?idx=34687&amp;sch_section=4</a></span></td><td>Secondary (law firm note)</td></tr><tr id="ref-5"><td>[5]</td><td>전자금융감독규정 [금융위원회고시 제2026-56호, 2026-12-17 시행] 제11조, 제14조의2, 제15조<br><span class="src-pub">국가법령정보센터 · <a href="https://www.law.go.kr/LSW/admRulLsInfoR.do?admRulSeq=2100000289968" rel="noopener nofollow">https://www.law.go.kr/LSW/admRulLsInfoR.do?admRulSeq=2100000289968</a></span></td><td>Primary (regulation text)</td></tr><tr id="ref-6"><td>[6]</td><td>금융회사의 정보처리 업무 위탁에 관한 규정 [금융위원회고시 제2021-9호, 2021-03-25 시행] 제4조, 제5조, 제7조<br><span class="src-pub">국가법령정보센터 · <a href="https://www.law.go.kr/LSW/admRulLsInfoR.do?admRulSeq=2100000200327" rel="noopener nofollow">https://www.law.go.kr/LSW/admRulLsInfoR.do?admRulSeq=2100000200327</a></span></td><td>Primary (regulation text)</td></tr><tr id="ref-7"><td>[7]</td><td>금융혁신지원 특별법 제4조, 제5조, 제10조, 제14조<br><span class="src-pub">한국법제연구원 영문법령(국문 병기) · <a href="https://elaw.klri.re.kr/kor_service/lawViewMultiContent.do?hseq=72081" rel="noopener nofollow">https://elaw.klri.re.kr/kor_service/lawViewMultiContent.do?hseq=72081</a></span></td><td>Statute (bilingual text)</td></tr><tr id="ref-8"><td>[8]</td><td>인공지능 발전과 신뢰 기반 조성 등에 관한 기본법 제2조 (법률 제20676호, 2026-01-20 개정 법률 제21311호)<br><span class="src-pub">한국법제연구원 영문법령(국문 병기) · <a href="https://elaw.klri.re.kr/kor_service/lawViewMultiContent.do?hseq=73499" rel="noopener nofollow">https://elaw.klri.re.kr/kor_service/lawViewMultiContent.do?hseq=73499</a></span></td><td>Statute (bilingual text)</td></tr><tr id="ref-9"><td>[9]</td><td>MSIT Releases Guidelines on Ensuring AI Transparency (AI Basic Act in full force on 22 January 2026)<br><span class="src-pub">Ministry of Science and ICT · <a href="https://english.msit.go.kr/eng/bbs/view.do?bbsSeqNo=42&amp;mId=4&amp;mPid=2&amp;nttSeqNo=1215&amp;sCode=eng" rel="noopener nofollow">https://english.msit.go.kr/eng/bbs/view.do?bbsSeqNo=42&amp;mId=4&amp;mPid=2&amp;nttSeqNo=1215&amp;sCode=eng</a></span></td><td>Primary (government release)</td></tr><tr id="ref-10"><td>[10]</td><td>Meeting on cybersecurity risks of advanced AI models (2026-05-22)<br><span class="src-pub">Financial Services Commission · <a href="https://www.fsc.go.kr/eng/pr010101/86977" rel="noopener nofollow">https://www.fsc.go.kr/eng/pr010101/86977</a></span></td><td>Primary (government release)</td></tr><tr id="ref-11"><td>[11]</td><td>FSC Chairman Holds Meeting with Financial Holding Companies on Cyber Defense in AX (2026-06-10)<br><span class="src-pub">Financial Services Commission · <a href="https://fsc.go.kr/eng/pr010101/87075" rel="noopener nofollow">https://fsc.go.kr/eng/pr010101/87075</a></span></td><td>Primary (government release)</td></tr><tr id="ref-12"><td>[12]</td><td>FSC Holds Meeting on AX and Introduces Updates to AI Guidelines in Financial Sector (2026-06-18)<br><span class="src-pub">Financial Services Commission · <a href="https://fsc.go.kr/eng/pr010101/87140" rel="noopener nofollow">https://fsc.go.kr/eng/pr010101/87140</a></span></td><td>Primary (government release)</td></tr><tr id="ref-13"><td>[13]</td><td>Temporary Easing of Network Separation Rule Available for More Financial Companies for AI Cybersecurity Purpose (2026-09-03)<br><span class="src-pub">Financial Services Commission · <a href="https://fsc.go.kr/eng/pr010101/87645" rel="noopener nofollow">https://fsc.go.kr/eng/pr010101/87645</a></span></td><td>Primary (government release)</td></tr><tr id="ref-14"><td>[14]</td><td>FSC Holds Meeting on Strengthening Cyber Defense Framework amid Growing AI Hacking Threats (2026-11-05)<br><span class="src-pub">Financial Services Commission · <a href="https://fsc.go.kr/eng/pr010101/88092" rel="noopener nofollow">https://fsc.go.kr/eng/pr010101/88092</a></span></td><td>Primary (government release)</td></tr><tr id="ref-15"><td>[15]</td><td>Korean financial sector embraces generative AI with new innovative services (2024-12-12)<br><span class="src-pub">Chosun Biz · <a href="https://biz.chosun.com/en/en-finance/2024/12/12/NBNQCL2O3ZHF5EVYK5WUVI57SM/" rel="noopener nofollow">https://biz.chosun.com/en/en-finance/2024/12/12/NBNQCL2O3ZHF5EVYK5WUVI57SM/</a></span></td><td>Secondary (news citing FSC)</td></tr><tr id="ref-16"><td>[16]</td><td>South Korea eases network separation as 10 financial firms test AI security (2026-06-23)<br><span class="src-pub">Chosun Biz · <a href="https://biz.chosun.com/en/en-finance/2026/06/23/OQQUPODCEFAS3BSIDBGF3JVGVE/" rel="noopener nofollow">https://biz.chosun.com/en/en-finance/2026/06/23/OQQUPODCEFAS3BSIDBGF3JVGVE/</a></span></td><td>Secondary (news)</td></tr><tr id="ref-17"><td>[17]</td><td>Fighting AI with AI: Korea to phase out network separation rules for financial firms (2026-11-06)<br><span class="src-pub">The Korea Times · <a href="https://www.koreatimes.co.kr/economy/20261106/fighting-ai-with-ai-korea-to-phase-out-network-separation-rules-for-financial-firms" rel="noopener nofollow">https://www.koreatimes.co.kr/economy/20261106/fighting-ai-with-ai-korea-to-phase-out-network-separation-rules-for-financial-firms</a></span></td><td>Secondary (news)</td></tr><tr id="ref-18"><td>[18]</td><td>FSC Prepares Task Force To Lift Network Separation (2026-11-25)<br><span class="src-pub">BusinessKorea · <a href="https://www.businesskorea.co.kr/news/articleView.html?idxno=282223" rel="noopener nofollow">https://www.businesskorea.co.kr/news/articleView.html?idxno=282223</a></span></td><td>Secondary (news)</td></tr><tr id="ref-19"><td>[19]</td><td>Korea Eases Financial Network Rules to Boost AI (2026-12-01)<br><span class="src-pub">BusinessKorea · <a href="https://www.businesskorea.co.kr/news/articleView.html?idxno=282652" rel="noopener nofollow">https://www.businesskorea.co.kr/news/articleView.html?idxno=282652</a></span></td><td>Secondary (news)</td></tr><tr id="ref-20"><td>[20]</td><td>Chaos Over Easing Network Segregation Without Guidelines (2026-12-15)<br><span class="src-pub">Financial News · <a href="https://en.fnnews.com/news/202612151513199936" rel="noopener nofollow">https://en.fnnews.com/news/202612151513199936</a></span></td><td>Secondary (news)</td></tr><tr id="ref-21"><td>[21]</td><td>New technology evolves every day... (sandbox application statistics, 2026-03-27)<br><span class="src-pub">Maeil Business · <a href="https://www.mk.co.kr/en/it/12000616" rel="noopener nofollow">https://www.mk.co.kr/en/it/12000616</a></span></td><td>Secondary (news)</td></tr></table>
+
+      <div class="tq-tags">
+        <span class="tq-tag">AI regulation in finance</span>
+        <span class="tq-tag">Network separation</span>
+        <span class="tq-tag">Generative AI</span>
+        <span class="tq-tag">Korea</span>
+        <span class="tq-tag">Regulatory sandbox</span>
+        <span class="tq-tag">Personal credit data</span>
+        <span class="tq-tag">Regulation Brief</span>
+      </div>
+
+      <div style="margin:2.5rem 0 1rem;padding:2rem;background:linear-gradient(135deg,var(--ai-bg),var(--strategy-bg));border:1px solid var(--ai-border);border-radius:12px;text-align:center;">
+        <h3 style="font-size:1.05rem;margin:0 0 .6rem;color:var(--text);">Need a talk, article or advice on this topic?</h3>
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:0 0 1.2rem;">I give talks for financial-sector executives, write industry reports and advise on generative AI adoption strategy.</p>
+        <a href="mailto:jihwan.woo@gmail.com" onclick="gtag('event','contact_click',{link_location:'insight_cta_en',page_path:location.pathname})" style="display:inline-block;color:#fff;background:var(--ai);text-decoration:none;font-size:.92rem;font-weight:600;border-radius:8px;padding:.7rem 1.6rem;">Get in touch</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>© 2026 Jihwan Woo</p>
+  <p style="margin-top:.4rem;">Based on public information. The views are the author's own and do not represent any affiliated organization. This is not legal advice.</p>
+  </footer>
+</body>
+</html>

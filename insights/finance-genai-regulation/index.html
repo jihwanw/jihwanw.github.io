@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XW0TCQDB5V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XW0TCQDB5V');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>금융권 생성형 AI, 무엇이 구현 범위를 정하나 — 망분리·데이터 위치·가명정보·외부 AI 이용 조건과 완화 일정 | Jihwan Woo</title>
+  <meta name="description" content="금융회사 생성형 AI 서비스의 규제를 구현 범위를 정하는 규제와 설계·운영으로 충족하는 규제로 나누고, 전자금융감독규정 조문과 금융위원회 발표로 2026년 12월 현재 완화 범위와 일정을 정리했습니다.">
+  <meta property="og:title" content="금융권 생성형 AI, 무엇이 구현 범위를 정하나 — 망분리·데이터 위치·가명정보·외부 AI 이용 조건과 완화 일정">
+  <meta property="og:description" content="금융회사 생성형 AI 서비스의 규제를 구현 범위를 정하는 규제와 설계·운영으로 충족하는 규제로 나누고, 전자금융감독규정 조문과 금융위원회 발표로 2026년 12월 현재 완화 범위와 일정을 정리했습니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jihwanw.github.io/insights/finance-genai-regulation/">
+  <meta property="og:image" content="https://jihwanw.github.io/assets/images/og-default.png">
+  <link rel="canonical" href="https://jihwanw.github.io/insights/finance-genai-regulation/">
+  <link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/insights/finance-genai-regulation/">
+  <link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/insights/finance-genai-regulation/">
+  <link rel="alternate" hreflang="x-default" href="https://jihwanw.github.io/insights/finance-genai-regulation/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%236c63ff'/><text x='50' y='68' font-size='52' font-weight='700' fill='white' text-anchor='middle' font-family='sans-serif'>JW</text></svg>">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "금융권 생성형 AI, 무엇이 구현 범위를 정하나 — 망분리·데이터 위치·가명정보·외부 AI 이용 조건과 완화 일정",
+  "description": "금융회사 생성형 AI 서비스의 규제를 구현 범위를 정하는 규제와 설계·운영으로 충족하는 규제로 나누고, 전자금융감독규정 조문과 금융위원회 발표로 2026년 12월 현재 완화 범위와 일정을 정리했습니다.",
+  "author": {
+    "@type": "Person",
+    "name": "Jihwan Woo",
+    "url": "https://jihwanw.github.io/"
+  },
+  "datePublished": "2026-12-29",
+  "inLanguage": "ko",
+  "image": "https://jihwanw.github.io/assets/images/og-default.png",
+  "mainEntityOfPage": "https://jihwanw.github.io/insights/finance-genai-regulation/"
+}
+  </script>
+  <style>
+    html { scroll-padding-top: 4rem; }
+    .tq-hero { min-height: 60vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6rem 1.5rem 3rem; position: relative; }
+    .tq-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, rgba(108,99,255,0.10) 0%, transparent 70%); pointer-events: none; }
+    .tq-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--ai); border: 1px solid var(--ai-border); background: var(--ai-bg); padding: 0.3rem 1rem; border-radius: 20px; margin-bottom: 1.2rem; }
+    .tq-hero h1 { font-size: 2.2rem; letter-spacing: -0.03em; margin-bottom: 0.6rem; line-height: 1.3; }
+    .tq-hero h1 span { color: var(--ai); }
+    .tq-subtitle { color: var(--muted); font-size: 1.05rem; max-width: 640px; margin: 0 auto 1rem; line-height: 1.7; }
+    .tq-meta { color: var(--muted); font-size: 0.82rem; opacity: 0.6; }
+    .tq-article { max-width: 760px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+    .tq-article h2 { font-size: 1.35rem; margin: 3rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--ai-border); color: var(--text); }
+    .tq-article h3 { font-size: 1.1rem; margin: 2rem 0 0.8rem; color: var(--text); }
+    .tq-article p { color: var(--muted); font-size: 0.94rem; line-height: 1.9; margin-bottom: 1.2rem; }
+    .tq-article em { color: var(--text); font-style: normal; font-weight: 600; }
+    .tq-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0; }
+    .tq-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; text-align: center; transition: border-color 0.3s, transform 0.2s; }
+    .tq-stat:hover { transform: translateY(-2px); border-color: var(--ai-border); }
+    .tq-stat-number { font-size: 1.8rem; font-weight: 800; color: var(--ai); display: block; }
+    .tq-stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; display: block; }
+    .tq-highlight { background: linear-gradient(135deg, var(--ai-bg), var(--strategy-bg)); border: 1px solid var(--border); border-radius: 12px; padding: 1.8rem; margin: 2rem 0; }
+    .tq-highlight h3 { font-size: 1.05rem; margin: 0 0 0.8rem; color: var(--text); }
+    .tq-highlight p { color: var(--muted); font-size: 0.92rem; line-height: 1.8; margin-bottom: 0.8rem; }
+    .tq-highlight p:last-child { margin-bottom: 0; }
+    .tq-chain { display: flex; flex-direction: column; gap: 0.8rem; margin: 1.5rem 0; }
+    .tq-chain-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem 1.5rem; display: flex; gap: 1rem; align-items: flex-start; transition: border-color 0.3s; }
+    .tq-chain-item:hover { border-color: var(--ai-border); }
+    .tq-chain-num { font-size: 0.75rem; font-weight: 700; color: var(--ai); background: var(--ai-bg); border: 1px solid var(--ai-border); border-radius: 6px; padding: 0.3rem 0.6rem; flex-shrink: 0; margin-top: 0.1rem; white-space: nowrap; }
+    .tq-chain-content h4 { font-size: 0.95rem; margin-bottom: 0.3rem; color: var(--text); }
+    .tq-chain-content p { color: var(--muted); font-size: 0.85rem; line-height: 1.7; margin: 0; }
+    .tq-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.83rem; }
+    .tq-table th { text-align: left; padding: 0.7rem 0.7rem; border-bottom: 2px solid var(--ai-border); color: var(--text); font-size: 0.78rem; }
+    .tq-table td { padding: 0.7rem 0.7rem; border-bottom: 1px solid var(--border); color: var(--muted); line-height: 1.6; vertical-align: top; }
+    .tq-table td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
+    .tq-table-note { font-size: 0.75rem; color: var(--muted); opacity: 0.7; line-height: 1.6; margin-top: -0.8rem; margin-bottom: 1.5rem; }
+    .tq-sources { font-size: 0.78rem; color: var(--muted); opacity: 0.75; line-height: 1.8; margin: 2rem 0; padding: 1.2rem 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+    .tq-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 2rem 0 1rem; }
+    .tq-tag { font-size: 0.72rem; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 0.25rem 0.8rem; }
+    .back-home { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--ai); text-decoration: none; font-size: 0.88rem; margin-bottom: 2rem; transition: opacity 0.2s; }
+    .back-home:hover { opacity: 0.7; }
+    @media (max-width: 600px) {
+      .tq-hero h1 { font-size: 1.6rem; }
+      .tq-stats { grid-template-columns: 1fr; }
+      .tq-table { font-size: 0.72rem; }
+      .tq-table th, .tq-table td { padding: 0.5rem 0.35rem; }
+    }
+  
+    .ref { font-size: 0.72rem; vertical-align: super; text-decoration: none; color: var(--ai); margin-left: 1px; }
+    .src-pub { font-size: 0.72rem; opacity: 0.8; word-break: break-all; }
+    .refs td { font-size: 0.78rem; }
+    .refs td:first-child { white-space: nowrap; }
+    .refs a { color: var(--ai); }
+    .tq-table.wide { font-size: 0.78rem; }
+    .tq-note-box { border-left: 3px solid var(--ai-border); padding: 0.4rem 1rem; margin: 1.2rem 0; color: var(--muted); font-size: 0.85rem; line-height: 1.8; }
+    .tq-article ul { color: var(--muted); font-size: 0.92rem; line-height: 1.85; margin: 0 0 1.2rem 1.2rem; }
+    .tq-article li { margin-bottom: 0.4rem; }
+    @media (max-width: 600px) { .tq-table.wide, .refs { display: block; overflow-x: auto; } }
+  </style>
+
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="../../index.html" class="nav-link">Home</a>
+      <a href="../../index.html#insights" class="nav-link">Insights</a>
+      <span class="nav-divider"></span>
+      <a href="../../en/insights/finance-genai-regulation/index.html" class="nav-link nav-lang">EN</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="tq-hero">
+      <div>
+        <span class="tq-badge">Regulation Brief · AI in Finance</span>
+        <h1><span>금융권 생성형 AI, 무엇이 구현 범위를 정하나</span><br>— 망분리·데이터 위치·가명정보·외부 AI 이용 조건과 완화 일정</h1>
+        <p class="tq-subtitle">금융회사가 생성형 AI 서비스를 설계할 때 부딪히는 규제를 "구현 범위를 정하는 규제"와 "설계·운영으로 충족하는 규제"로 나누고, 전자금융감독규정 조문과 금융위원회 발표를 직접 읽어 2026년 12월 현재 어디까지 열렸고 무엇이 남았는지 정리했습니다.</p>
+        <p class="tq-meta">우지환 · 2026년 12월 · 2026-12-29 기준</p>
+      </div>
+    </section>
+
+    <article class="tq-article">
+      <a href="../../index.html#insights" class="back-home">← 홈으로</a>
+
+      <h2>한 장 요약</h2>
+      <p>이 글은 은행·보험·카드·증권사에서 생성형 AI 서비스를 기획하는 사업·IT·보안 책임자를 위한 정리입니다. 조문은 국가법령정보센터의 현행 전자금융감독규정(금융위원회고시 제2026-56호, 2026-12-17 시행)과 관련 고시·법률을 직접 열어 옮겼고, 정책 일정은 금융위원회 발표를 따랐습니다. 언론 보도로만 확인한 내용은 본문에 "보도"라고 표시했습니다. 전망은 필자 판단이며 그렇게 표시했습니다.</p>
+      <div class="tq-stats">
+        <div class="tq-stat"><span class="tq-stat-number">141건</span><span class="tq-stat-label">2024년 9월 생성형 AI 혁신금융서비스 신청 (74개사, 보도) <a class="ref" href="#ref-15">[15]</a></span></div>
+        <div class="tq-stat"><span class="tq-stat-number">85개</span><span class="tq-stat-label">2023년 9월 이후 샌드박스로 허용된 SaaS (32개사) <a class="ref" href="#ref-2">[2]</a></span></div>
+        <div class="tq-stat"><span class="tq-stat-number">75곳</span><span class="tq-stat-label">2026년 2차 망분리 완화 시험 신청 자격 기관 (1차 49곳) <a class="ref" href="#ref-13">[13]</a></span></div>
+      </div>
+      <ul>
+        <li><em>두 층 구분은 실무적으로 맞지만, 경계는 "어떤 데이터를 쓰느냐"로 그어집니다.</em> 같은 망분리 조항도 개인신용정보를 쓰지 않는 서비스에서는 절차 문제이고, 개인신용정보를 쓰는 서비스에서는 범위 문제가 됩니다.</li>
+        <li><em>구현 범위를 정하는 규제는 네 가지보다 많습니다.</em> 망분리(제15조), 클라우드 처리 시 국내 설치(제14조의2 제7항), 가명처리 조건 외에 전산실 국내 설치(제11조 제1호), 고유식별정보 국외 이전 금지(정보처리 위탁 규정 제5조), 개인신용정보 동의 체계, 혁신금융서비스 지정 조건이 범위를 정합니다. <a class="ref" href="#ref-5">[5]</a><a class="ref" href="#ref-6">[6]</a></li>
+        <li><em>2024년 8월 로드맵은 생성형 AI의 인터넷 이용을 샌드박스로 열었고, 가명정보는 "연구·개발" 용도로 열었습니다.</em> 현행 규정은 가명처리 행위규칙을 지킨 가명정보를 연구·개발 망분리 예외 안에서 쓰도록 허용합니다. 그러나 SaaS에서 가명정보를 쓰려면 지금도 샌드박스 승인이 필요합니다. <a class="ref" href="#ref-1">[1]</a><a class="ref" href="#ref-3">[3]</a><a class="ref" href="#ref-5">[5]</a></li>
+        <li><em>망분리 "전면 해제"는 준비 단계입니다.</em> 금융위원회는 2026년 11월 전면 해제 TF 구성을 발표했고, 보도에 따르면 해제 기준과 대체 보안체계를 2027년 1분기까지 마련할 계획입니다. 법 개정 필요 여부는 그 뒤에 정합니다. <a class="ref" href="#ref-14">[14]</a><a class="ref" href="#ref-18">[18]</a></li>
+        <li><em>개인신용정보의 국내 설치 요건을 완화하겠다는 공식 일정은 찾지 못했습니다.</em> 2024~2026년 발표는 망분리, 동의 체계, 가명처리를 다루지만 처리 위치 요건은 다루지 않습니다. 해외 리전 전용 모델로 개인신용정보를 처리하는 설계는 당분간 전제하지 않는 것이 안전합니다(필자 판단).</li>
+        <li><em>특정 클라우드 분석·검색 서비스를 지목해 제한한 공식 문서는 찾지 못했습니다.</em> 실제 제약은 데이터 위치, 망분리, 클라우드 이용 절차라는 구조에서 나옵니다. 범위를 넓히는 길도 이 구조를 따라 정해져 있습니다.</li>
+      </ul>
+
+      <h2>1. 두 층으로 나누는 틀은 맞는가</h2>
+      <p>규제를 "충족하지 못하면 서비스 범위 자체가 달라지는 규제(A층)"와 "기능 설계와 운영 절차에 반영하면 충족되는 규제(B층)"로 나누는 접근은 실무에서 유용합니다. 프로젝트 초기에 A층을 먼저 확정해야 아키텍처와 데이터 범위가 정해지고, B층은 그 뒤 체크리스트로 관리할 수 있기 때문입니다.</p>
+      <p>다만 한 조항이 늘 한 층에 있지는 않습니다. 경계를 가르는 것은 서비스가 <em>어떤 데이터를 어디에서 처리하느냐</em>입니다. 예를 들어 망분리 조항(제15조 제1항 제3호)은 개인신용정보를 다루지 않는 연구·개발 환경이라면 자체 위험성 평가, 대체 통제, 정보보호위원회 승인이라는 절차로 충족됩니다. 같은 조항이 고객 개인신용정보를 실시간으로 쓰는 상담 서비스에서는 샌드박스 지정이 없으면 서비스가 성립하지 않는 범위 조건이 됩니다. <a class="ref" href="#ref-5">[5]</a></p>
+
+      <table class="tq-table wide">
+        <tr><th>규제</th><th>근거</th><th>층</th><th>A층이 되는 조건</th></tr>
+        <tr><td>망분리</td><td>전자금융감독규정 제15조 제1항 제3호·제5호 <a class="ref" href="#ref-5">[5]</a></td><td>A/B</td><td>내부 업무망에서 고유식별정보·개인신용정보를 처리하면서 외부 AI·SaaS에 연결해야 할 때</td></tr>
+        <tr><td>클라우드 처리 시 국내 설치</td><td>같은 규정 제14조의2 제7항 <a class="ref" href="#ref-5">[5]</a></td><td>A</td><td>고유식별정보·개인신용정보를 클라우드로 처리하는 모든 경우</td></tr>
+        <tr><td>전산실·재해복구센터 국내 설치</td><td>같은 규정 제11조 제1호 <a class="ref" href="#ref-5">[5]</a></td><td>A</td><td>국내에 본점을 둔 금융회사의 전산실 위치</td></tr>
+        <tr><td>고유식별정보 국외 이전 금지</td><td>정보처리 업무 위탁에 관한 규정 제5조 제1항 <a class="ref" href="#ref-6">[6]</a></td><td>A</td><td>정보처리를 위탁하면서 고유식별정보가 국외로 나갈 때</td></tr>
+        <tr><td>가명처리 조건</td><td>신용정보법 제40조의2 행위규칙(전자금융감독규정 제15조가 인용) <a class="ref" href="#ref-5">[5]</a></td><td>A/B</td><td>가명처리 요건을 못 맞추거나, 가명정보가 아닌 원본 개인신용정보가 필요할 때</td></tr>
+        <tr><td>외부 AI 이용 조건</td><td>혁신금융서비스 지정 조건, SaaS 망분리 예외 조건 <a class="ref" href="#ref-3">[3]</a><a class="ref" href="#ref-7">[7]</a></td><td>A</td><td>지정 범위 밖 기능, 예외 목록 밖 서비스, 개인신용정보 처리</td></tr>
+        <tr><td>개인신용정보 동의 체계</td><td>신용정보법(금융위가 2026년 개편 추진) <a class="ref" href="#ref-12">[12]</a></td><td>A</td><td>받아 둔 동의 범위 밖 목적으로 AI가 개인신용정보를 쓸 때</td></tr>
+        <tr><td>클라우드 이용 절차</td><td>제14조의2 제1항·제2항·제4항 <a class="ref" href="#ref-5">[5]</a></td><td>B</td><td>평가·심의·보고를 갖추면 충족</td></tr>
+        <tr><td>국외·국내 위탁 사전 보고</td><td>위탁 규정 제7조 <a class="ref" href="#ref-6">[6]</a></td><td>B</td><td>국외 수탁은 수행 30영업일 이전, 국내 수탁은 7영업일 이전 보고</td></tr>
+        <tr><td>금융분야 AI 가이드라인 7대 원칙</td><td>2026-06-22 시행 <a class="ref" href="#ref-12">[12]</a></td><td>B</td><td>자율 규범. 다만 고영향 AI는 AI 기본법 의무를 따름</td></tr>
+        <tr><td>AI 기본법 고영향 AI</td><td>제2조 제4호 사목("채용, 대출 심사 등"), 2026-01-22 시행 <a class="ref" href="#ref-8">[8]</a><a class="ref" href="#ref-9">[9]</a></td><td>B</td><td>대출 심사처럼 개인의 권리·의무에 중대한 영향을 주는 판단에 쓸 때 의무가 붙음</td></tr>
+      </table>
+      <p class="tq-table-note">층 구분은 필자 판단입니다. 조문 내용은 2026-12-29에 국가법령정보센터와 한국법제연구원 사이트에서 확인했습니다.</p>
+      <p>질문에서 범위를 좌우하는 규제로 든 네 가지(망분리, 가명처리 조건, 클라우드 국내 설치, 외부 AI 이용 조건)는 모두 A층에 들어갑니다. 여기에 더 고려할 것을 꼽으면 세 가지입니다. 첫째, <em>고유식별정보의 국외 이전 금지</em>는 클라우드 조항과 별개로 위탁 규정에 있어, 국외 모델에 프롬프트를 보낼 때 주민등록번호 같은 정보가 섞이지 않도록 차단하는 설계가 필요합니다. 둘째, <em>개인신용정보 동의 범위</em>는 데이터 위치를 맞춰도 목적이 동의 범위를 벗어나면 서비스를 막습니다. 셋째, <em>혁신금융서비스 지정서의 조건</em>은 지정 2년(한 차례 2년 이하 연장) 동안 기능 범위를 묶습니다. 기능을 바꾸면 변경 신청이 필요합니다. <a class="ref" href="#ref-6">[6]</a><a class="ref" href="#ref-7">[7]</a><a class="ref" href="#ref-12">[12]</a></p>
+
+      <h2>2. 2024년 8월 로드맵은 무엇을 열었나</h2>
+      <p>금융위원회는 2024년 8월 13일 「금융분야 망분리 개선 로드맵」을 발표했습니다. 핵심은 세 갈래입니다. <a class="ref" href="#ref-1">[1]</a></p>
+      <div class="tq-chain">
+        <div class="tq-chain-item"><span class="tq-chain-num">① 생성형 AI</span><div class="tq-chain-content"><h4>인터넷 연결을 샌드박스로 허용</h4><p>생성형 AI 서비스 대부분이 인터넷 기반 클라우드에서 제공되므로, 보안 대책을 갖춘 금융회사에 혁신금융서비스(규제 샌드박스)로 인터넷 접속을 허용하기로 했습니다. 신청은 2024년 9월에 받았고, 보도에 따르면 74개사가 141개 서비스를 신청했으며 2024년 12월 9일 9개사 10개 서비스가 처음 지정됐습니다. <a class="ref" href="#ref-1">[1]</a><a class="ref" href="#ref-15">[15]</a></p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">② SaaS</span><div class="tq-chain-content"><h4>이용 범위 확대</h4><p>문서·인사 관리 같은 일부 후선 업무에만 쓰던 SaaS를 보안관리와 고객관리(CRM)까지 넓히기로 했습니다. 2023년 9월부터 32개사가 85개 SaaS를 샌드박스로 썼고, 이 실적을 근거로 2026년 4월 20일부터 SaaS 망분리 예외가 규정으로 바뀌었습니다. <a class="ref" href="#ref-1">[1]</a><a class="ref" href="#ref-2">[2]</a><a class="ref" href="#ref-3">[3]</a></p></div></div>
+        <div class="tq-chain-item"><span class="tq-chain-num">③ 연구·개발</span><div class="tq-chain-content"><h4>가명정보 활용 허용, 원본 개인신용정보는 다음 단계</h4><p>연구·개발 환경의 물리적 망분리를 완화하고 가명정보 활용을 허용하도록 전자금융감독규정을 개정하기로 했습니다. 원본 개인신용정보를 직접 처리하는 것은 앞선 예외들의 운영 결과를 본 뒤 추가 보안 대책과 함께 검토한다고 밝혔습니다. <a class="ref" href="#ref-1">[1]</a></p></div></div>
+      </div>
+      <p><em>그래서 "생성형 AI의 가명정보 활용까지 열렸는가"에 대한 답은 용도에 따라 다릅니다.</em> 현행 전자금융감독규정 제15조 제1항 제3호 가목은 고유식별정보·개인신용정보를 처리하지 않는 연구·개발 목적이면 망분리 예외를 허용하면서, 신용정보법 제40조의2의 가명처리 행위규칙을 지킨 가명정보는 그 "처리하지 않는" 정보에서 제외합니다. 즉 가명정보를 쓰는 연구·개발 환경은 자체 위험성 평가, 금융감독원장이 정한 대체 통제, 정보보호위원회 승인이라는 조건 아래 규정만으로 허용됩니다. <a class="ref" href="#ref-5">[5]</a></p>
+      <p>반면 업무용 SaaS에서 가명정보를 쓰는 것은 2026년 4월 규정 개정 뒤에도 "여전히 혁신금융서비스 승인이 필요하다"고 금융위원회가 명시했습니다. 고객 대상 생성형 AI 서비스에서 개인신용정보를 쓰는 경우도 샌드박스 지정 범위 안에서만 가능합니다. 질문의 이해("혁신금융서비스 지정 범위 안에서만 허용")는 업무·고객 서비스 영역에서는 맞고, 연구·개발 영역에서는 이미 규정으로 열려 있습니다. <a class="ref" href="#ref-3">[3]</a></p>
+      <div class="tq-note-box">SaaS 예외를 실제로 담은 문서는 「전자금융감독규정시행세칙」 개정(2026-04-20 시행)이라는 법률사무소 자료가 있습니다. 금융위원회 보도자료는 "전자금융감독규정 관련 규정"이라고만 적었고, 필자는 시행세칙 원문을 열지 못했습니다. <a class="ref" href="#ref-3">[3]</a><a class="ref" href="#ref-4">[4]</a></div>
+
+      <h2>3. 망분리 완화는 어디까지 왔나 (2024.08 → 2026.12)</h2>
+      <table class="tq-table wide">
+        <tr><th>시점</th><th>내용</th><th>근거</th></tr>
+        <tr><td>2024-08-13</td><td>망분리 개선 로드맵 발표(생성형 AI 샌드박스, SaaS 확대, 연구·개발 가명정보)</td><td><a class="ref" href="#ref-1">[1]</a></td></tr>
+        <tr><td>2024-12-09</td><td>생성형 AI 혁신금융서비스 첫 지정: 9개사 10개 서비스(보도)</td><td><a class="ref" href="#ref-15">[15]</a></td></tr>
+        <tr><td>2026-01-19</td><td>SaaS 망분리 예외 규정 변경 예고(의견 수렴 1월 20일~2월 9일)</td><td><a class="ref" href="#ref-2">[2]</a></td></tr>
+        <tr><td>2026-04-20</td><td>SaaS 망분리 예외 시행. 고유식별정보·개인신용정보 처리는 제외, 가명정보는 샌드박스 필요. 금융보안원 사전 점검, 접속 단말 통제, 6개월마다 점검 후 CISO 보고</td><td><a class="ref" href="#ref-3">[3]</a></td></tr>
+        <tr><td>2026-05-22</td><td>보안 목적 AI 이용에 한해 망분리 신속 완화: 자산 10조원 이상·상시 인력 1,000명 이상 49개사 대상, 심사 후 1년 비조치의견서</td><td><a class="ref" href="#ref-10">[10]</a></td></tr>
+        <tr><td>2026-06</td><td>1차 시험 대상 10개사 선정(보도)</td><td><a class="ref" href="#ref-16">[16]</a></td></tr>
+        <tr><td>2026-06-10</td><td>금융위원장이 5대 금융지주에 망분리 전면 해제에 대비한 AI 활용 계획 마련을 요청</td><td><a class="ref" href="#ref-11">[11]</a></td></tr>
+        <tr><td>2026-06-18</td><td>금융분야 AI 가이드라인 개정(6월 22일 시행). 개인신용정보 동의 체계와 가명처리 규정 개편 추진, 하반기 AI 에이전트 시험 운영 검토</td><td><a class="ref" href="#ref-12">[12]</a></td></tr>
+        <tr><td>2026-09-03</td><td>2차 시험: 자격 기준을 자산 2조원 이상·인력 300명 이상으로 낮춰 75곳(금융회사 59, 전자금융업자 16), 선정 규모 10곳 → 15곳</td><td><a class="ref" href="#ref-13">[13]</a></td></tr>
+        <tr><td>2026-11-05</td><td>전면 해제 TF 구성, 비조치의견서로 허용한 AI-SaaS 상시화, 생성형 AI 에이전트·SaaS 외 블록체인 등으로 예외 확대, 디지털금융안전법안 2027년 1분기 제출 계획</td><td><a class="ref" href="#ref-14">[14]</a></td></tr>
+        <tr><td>2026-11-06</td><td>2차 시험 대상 13곳 발표(보도)</td><td><a class="ref" href="#ref-17">[17]</a></td></tr>
+        <tr><td>2026-12-01</td><td>금융분야 AX 추진방안: 망분리·데이터 규제 재설계, 계획형 샌드박스로 AI 에이전트 시험, 개인신용정보 개별·사전 동의 규제 완화(보도)</td><td><a class="ref" href="#ref-19">[19]</a></td></tr>
+      </table>
+      <p>두 가지 흐름이 겹쳐 있습니다. 하나는 <em>기능별 예외</em>(생성형 AI, SaaS, 보안 목적 AI)를 샌드박스·비조치의견서로 먼저 열고 실적이 쌓이면 규정으로 바꾸는 흐름입니다. SaaS가 2023년 9월 샌드박스에서 2026년 4월 규정으로 오기까지 약 2년 7개월이 걸렸습니다. 다른 하나는 <em>기관별 전면 해제</em>로, 보안 역량을 갖춘 기관부터 망분리를 없애고 데이터 중요도 분류, 제로 트러스트, CEO·이사회·CISO 책임으로 대체하는 흐름입니다. <a class="ref" href="#ref-2">[2]</a><a class="ref" href="#ref-3">[3]</a><a class="ref" href="#ref-14">[14]</a></p>
+      <p>속도를 늦춘 사건도 있었습니다. 2026년 9월 30일부터 11월 3일까지 37개 금융회사에서 해킹 사고 40건이 신고됐고 약 47만 3천 건의 개인정보가 유출됐습니다. 2차 시험 대상은 당초 10월에 비조치의견서를 발급할 계획이었으나, 보도에 따르면 11월 6일에 발표됐습니다. <a class="ref" href="#ref-13">[13]</a><a class="ref" href="#ref-14">[14]</a><a class="ref" href="#ref-17">[17]</a></p>
+
+      <h3>전면 완화는 언제쯤인가 (필자 판단)</h3>
+      <p>공식 일정으로 확인되는 것은 세 가지입니다. TF의 해제 기준·대체 보안체계 마련 목표가 2027년 1분기(보도), 디지털금융안전법안 제출이 2027년 1분기(금융위), 그리고 금융위원회는 새 보안 기준의 상당 부분을 전자금융감독규정에 담고 법 개정 필요 여부는 그 뒤에 정한다고 밝혔습니다(보도). <a class="ref" href="#ref-14">[14]</a><a class="ref" href="#ref-18">[18]</a></p>
+      <p>이를 바탕으로 한 필자의 판단은 이렇습니다. 감독규정(고시) 개정으로 가능한 부분, 예를 들어 보안 역량을 갖춘 기관부터 망분리를 단계적으로 해제하는 것은 2027년 중에 시작될 가능성이 있습니다. 그러나 "모든 금융회사가 가명정보·개인신용정보를 생성형 AI에 샌드박스 없이 쓰는 상태"는 신용정보법 동의 체계 개편과 디지털금융안전법 같은 법률 개정이 함께 필요하므로, 국회 일정을 고려하면 2028년 이후로 보는 것이 보수적입니다. 법률 개정 일정은 공개된 자료로 확인되지 않았습니다.</p>
+
+      <h2>4. 개인신용정보 국내 설치 요건은 완화될까</h2>
+      <p>질문의 이해는 조문과 일치합니다. 전자금융감독규정 제14조의2 제7항 단서는 금융회사가 고유식별정보 또는 개인신용정보를 클라우드컴퓨팅서비스를 통해 처리하면 "해당 정보처리시스템을 국내에 설치하여야 한다"고 정합니다. 예외는 영향이 크지 않은 외국금융회사 국내지점과 국외 사이버몰용 전자지급결제대행업자뿐입니다. 해외 리전에서만 제공되는 모델에 개인신용정보를 보내는 설계는 이 조항에 걸립니다. <a class="ref" href="#ref-5">[5]</a></p>
+      <p>흥미로운 점은 정보처리 위탁 규정은 국외 수탁 자체를 금지하지 않는다는 것입니다. 국외 수탁은 업무 수행 30영업일 이전에 보고하면 되고, 국외 이전을 명시적으로 막는 것은 고유식별정보입니다(제5조 제1항, 제7조 제1항). 그러나 클라우드를 통한 처리에는 전자금융감독규정의 국내 설치 조항이 따로 적용되므로, 생성형 AI처럼 클라우드로 제공되는 서비스에서는 국내 설치 요건이 실제 제약이 됩니다. <a class="ref" href="#ref-5">[5]</a><a class="ref" href="#ref-6">[6]</a></p>
+      <p><em>완화 전망:</em> 2024년 로드맵부터 2026년 12월 AX 추진방안까지 필자가 읽은 금융위원회 발표에는 이 위치 요건을 바꾸겠다는 내용이 없습니다. 개편 대상으로 명시된 것은 망분리, 개인신용정보 동의 체계, 가명처리 규정입니다. 따라서 해외 리전 모델의 개인신용정보 처리를 허용할 예상 시점은 공개 자료로는 제시할 수 없습니다. 2026년 가을 대규모 유출 사고 뒤 정책 무게가 보안 강화로 옮겨 간 점을 고려하면, 이 요건이 가까운 시일 안에 풀릴 가능성은 낮다고 봅니다(필자 판단). <a class="ref" href="#ref-1">[1]</a><a class="ref" href="#ref-12">[12]</a><a class="ref" href="#ref-14">[14]</a><a class="ref" href="#ref-19">[19]</a></p>
+      <div class="tq-highlight">
+        <h3>지금 쓸 수 있는 설계 선택지</h3>
+        <p><em>1. 국내 리전에서 제공되는 모델을 고릅니다.</em> 개인신용정보가 들어가는 흐름은 국내 설치 정보처리시스템에서만 처리합니다.</p>
+        <p><em>2. 데이터를 나눕니다.</em> 해외 리전 모델에는 개인신용정보와 고유식별정보를 제거하거나 가명처리한 입력만 보내고, 식별 정보와 결합은 국내 시스템에서 합니다. 이 경우에도 가명처리 요건과 동의 범위를 따로 확인해야 합니다.</p>
+        <p><em>3. 내부 설치형 모델을 씁니다.</em> 2024년 12월 금융위원회 자료를 인용한 보도는 인터넷으로 제공되는 상용 AI와 사내 시스템에 설치하는 오픈소스 AI를 함께 검토하는 금융회사가 많다고 전했습니다. <a class="ref" href="#ref-15">[15]</a></p>
+      </div>
+
+      <h2>5. 클라우드 데이터 분석·검색 서비스 이용 범위는 어떻게 넓히나</h2>
+      <p>클라우드 사업자의 관리형 데이터 분석·검색 서비스를 금융위원회가 이름을 들어 제한한 공식 문서는 찾지 못했습니다. 이런 서비스가 금융회사에서 막히는 이유는 대개 다음 네 관문 중 하나입니다.</p>
+      <table class="tq-table wide">
+        <tr><th>관문</th><th>막히는 경우</th><th>통과 경로</th></tr>
+        <tr><td>데이터 위치</td><td>개인신용정보·고유식별정보를 다루는데 서비스가 국내 리전에서 제공되지 않음</td><td>국내 리전 제공 확인. 없으면 해당 데이터를 넣지 않는 범위로 축소 <a class="ref" href="#ref-5">[5]</a></td></tr>
+        <tr><td>망분리</td><td>내부 업무망에서 서비스에 접속해야 함</td><td>SaaS 예외(목록에 있는 SaaS, 개인신용정보 제외, 금융보안원 사전 점검), 연구·개발 예외(대체 통제·정보보호위원회 승인), 그 밖에는 혁신금융서비스 지정 <a class="ref" href="#ref-3">[3]</a><a class="ref" href="#ref-5">[5]</a></td></tr>
+        <tr><td>클라우드 이용 절차</td><td>중요도 평가·안전성 평가·업무연속성 계획이 없음</td><td>평가 후 정보보호위원회 심의·의결, 신규 계약·신규 업무 발생일로부터 3개월 이내 금융감독원장 보고 <a class="ref" href="#ref-5">[5]</a></td></tr>
+        <tr><td>지정 범위</td><td>이미 받은 혁신금융서비스 지정서의 기능 범위를 벗어남</td><td>지정 변경 신청(금융위원회는 2개월 이내 결정) 또는 새 지정 신청 <a class="ref" href="#ref-7">[7]</a></td></tr>
+      </table>
+      <p><em>혁신금융서비스 절차의 시간:</em> 금융혁신지원 특별법은 신청서 접수 뒤 30일 안에 심사를 마치도록 하고, 최대 2회·최장 60일까지 연장할 수 있으며, 보완 기간을 포함한 전체 심사는 90일을 넘을 수 없고 한 차례 30일 이내로 더 늘릴 수 있다고 정합니다. 지정 기간은 2년 이내, 연장은 한 차례 2년 이하입니다. 금융위원회가 신청 기간을 공고한 경우에는 그 기간 안에 신청해야 합니다. <a class="ref" href="#ref-7">[7]</a></p>
+      <p>신청은 크게 늘었습니다. 보도에 따르면 혁신금융서비스 신청은 2020년 60건에서 2024년 397건, 2025년 549건으로 늘었고, 2025년 지정은 427건이었습니다. 보도는 생성형 AI 서비스 수요를 증가 이유로 들었습니다. 이 수치는 금융위원회 원자료로 확인하지 못했습니다. <a class="ref" href="#ref-21">[21]</a></p>
+      <p><em>완화 가능성:</em> 2026년 11월 금융위원회는 비조치의견서로 허용한 AI-SaaS 이용을 상시화하고, 망분리 예외를 생성형 AI 에이전트·SaaS 외 영역으로 넓히겠다고 밝혔습니다. 데이터 분석·검색 서비스가 개인신용정보를 다루지 않는 범위라면 SaaS 예외나 기관별 해제 흐름 안에서 넓어질 여지가 있습니다. 개인신용정보를 다루는 범위는 4장의 위치 요건에 묶입니다(필자 판단). <a class="ref" href="#ref-14">[14]</a></p>
+
+      <h2>6. 실무 체크리스트</h2>
+      <div class="tq-highlight">
+        <h3>A층부터 확정합니다</h3>
+        <p><em>1. 데이터 지도를 먼저 그립니다.</em> 서비스가 쓰는 데이터를 고유식별정보, 개인신용정보, 가명정보, 그 밖의 내부 정보로 나눕니다. 이 구분이 A층 규제를 거의 다 결정합니다.</p>
+        <p><em>2. 처리 위치를 정합니다.</em> 개인신용정보·고유식별정보가 지나가는 모든 구간이 국내 설치 시스템인지 확인합니다(프롬프트, 검색 색인, 로그, 임베딩 포함).</p>
+        <p><em>3. 망분리 경로를 고릅니다.</em> 연구·개발 예외, SaaS 예외, 혁신금융서비스, 보안 목적 비조치의견서 중 어느 길인지 정하고, 그 길의 조건을 설계 요건으로 옮깁니다.</p>
+        <p><em>4. 동의 범위를 대조합니다.</em> AI가 개인신용정보를 쓰는 목적이 받아 둔 동의 범위 안인지 확인합니다.</p>
+        <p><em>5. 데이터 중요도 분류를 미리 합니다.</em> 망분리 해제는 데이터 중요도별 차등 보호를 전제로 합니다. 보도에 따르면 한 보험사는 최고 보안 등급 비중을 처음 53%로 분류했다가 재검토 뒤 7%로 낮췄습니다. 분류 기준이 곧 AI에 쓸 수 있는 데이터 범위가 됩니다. <a class="ref" href="#ref-20">[20]</a></p>
+      </div>
+      <div class="tq-highlight">
+        <h3>B층은 운영 절차로 관리합니다</h3>
+        <p>클라우드 중요도·안전성 평가와 정보보호위원회 심의, 3개월 이내 보고, 위탁 사전 보고(국외 30영업일·국내 7영업일 이전), SaaS 6개월 점검과 CISO 보고, 금융분야 AI 가이드라인 7대 원칙, 대출 심사처럼 고영향 AI에 해당하는 용도의 AI 기본법 의무를 체크리스트로 관리합니다. <a class="ref" href="#ref-3">[3]</a><a class="ref" href="#ref-5">[5]</a><a class="ref" href="#ref-6">[6]</a><a class="ref" href="#ref-8">[8]</a><a class="ref" href="#ref-12">[12]</a></p>
+      </div>
+
+      <h2>7. 확인하지 못한 것</h2>
+      <ul>
+        <li>2024년 12월 첫 지정(9개사 10개 서비스)과 2024년 9월 신청(74개사 141개 서비스), 2026년 1차 10개사·2차 13곳 선정은 금융위원회 국문 보도자료 원문을 열지 못해 언론 보도로만 확인했습니다. 금융위원회 국문 사이트는 접속이 시간 초과됐습니다. <a class="ref" href="#ref-15">[15]</a><a class="ref" href="#ref-16">[16]</a><a class="ref" href="#ref-17">[17]</a></li>
+        <li>2026년 12월 1일 금융분야 AX 추진방안의 원문. 영문 보도자료 목록에 없어 보도로만 확인했습니다. <a class="ref" href="#ref-19">[19]</a></li>
+        <li>SaaS 망분리 예외를 담은 전자금융감독규정시행세칙 원문과 예외 대상 SaaS 목록. <a class="ref" href="#ref-4">[4]</a></li>
+        <li>생성형 AI 혁신금융서비스의 누적 지정 건수. 공식 집계를 찾지 못했습니다.</li>
+        <li>망분리 전면 해제 TF의 2027년 1분기 목표는 금융위원회 영문 보도자료에는 없고 언론 보도에만 있습니다. <a class="ref" href="#ref-17">[17]</a><a class="ref" href="#ref-18">[18]</a></li>
+        <li>금융혁신지원 특별법과 AI 기본법 조문은 한국법제연구원 사이트의 국문 병기본으로 확인했고, 국가법령정보센터 화면으로 재확인하지 않았습니다. <a class="ref" href="#ref-7">[7]</a><a class="ref" href="#ref-8">[8]</a></li>
+      </ul>
+
+      <div class="tq-highlight">
+        <h3>방법</h3>
+        <p>2026년 12월 29일에 국가법령정보센터의 현행 전자금융감독규정(고시 제2026-56호)과 정보처리 업무 위탁 규정 본문을 내려받아 해당 조문을 옮겼고, 금융위원회 영문 보도자료 8건을 전문으로 읽었습니다. 법률은 한국법제연구원 사이트의 국문 원문으로 확인했습니다. 언론·법률사무소 자료는 금융위원회 자료로 확인되지 않는 사실에만 쓰고 "보도"로 표시했습니다. 두 층 구분과 완화 시점 전망은 필자 판단입니다.</p>
+      </div>
+
+      <h2>출처</h2>
+      <table class="tq-table refs"><tr><th>번호</th><th>자료와 위치</th><th>성격 (2026-12-29 열람)</th></tr><tr id="ref-1"><td>[1]</td><td>FSC Introduces Roadmap to Make Improvements to Network Separation in Financial Industry (2024-08-13)<br><span class="src-pub">Financial Services Commission · <a href="https://fsc.go.kr/eng/pr010101/82884" rel="noopener nofollow">https://fsc.go.kr/eng/pr010101/82884</a></span></td><td>1차(정부 보도자료)</td></tr><tr id="ref-2"><td>[2]</td><td>Preliminary notice of rule change on SaaS exemption (2026-01-19)<br><span class="src-pub">Financial Services Commission · <a href="https://www.fsc.go.kr/eng/pr010101/86100" rel="noopener nofollow">https://www.fsc.go.kr/eng/pr010101/86100</a></span></td><td>1차(정부 보도자료)</td></tr><tr id="ref-3"><td>[3]</td><td>Financial Companies Will be Able to Use Cloud-based SaaS on Internal Network from April 20 (2026-04-20)<br><span class="src-pub">Financial Services Commission · <a href="https://fsc.go.kr/eng/pr010101/86743" rel="noopener nofollow">https://fsc.go.kr/eng/pr010101/86743</a></span></td><td>1차(정부 보도자료)</td></tr><tr id="ref-4"><td>[4]</td><td>Exemption from Network Separation Requirement for SaaS in Financial Business Networks (2026-04)<br><span class="src-pub">Kim &amp; Chang · <a href="https://www.kimchang.com/en/insights/detail.kc?idx=34687&amp;sch_section=4" rel="noopener nofollow">https://www.kimchang.com/en/insights/detail.kc?idx=34687&amp;sch_section=4</a></span></td><td>2차(법률사무소 자료)</td></tr><tr id="ref-5"><td>[5]</td><td>전자금융감독규정 [금융위원회고시 제2026-56호, 2026-12-17 시행] 제11조, 제14조의2, 제15조<br><span class="src-pub">국가법령정보센터 · <a href="https://www.law.go.kr/LSW/admRulLsInfoR.do?admRulSeq=2100000289968" rel="noopener nofollow">https://www.law.go.kr/LSW/admRulLsInfoR.do?admRulSeq=2100000289968</a></span></td><td>1차(행정규칙 원문)</td></tr><tr id="ref-6"><td>[6]</td><td>금융회사의 정보처리 업무 위탁에 관한 규정 [금융위원회고시 제2021-9호, 2021-03-25 시행] 제4조, 제5조, 제7조<br><span class="src-pub">국가법령정보센터 · <a href="https://www.law.go.kr/LSW/admRulLsInfoR.do?admRulSeq=2100000200327" rel="noopener nofollow">https://www.law.go.kr/LSW/admRulLsInfoR.do?admRulSeq=2100000200327</a></span></td><td>1차(행정규칙 원문)</td></tr><tr id="ref-7"><td>[7]</td><td>금융혁신지원 특별법 제4조, 제5조, 제10조, 제14조<br><span class="src-pub">한국법제연구원 영문법령(국문 병기) · <a href="https://elaw.klri.re.kr/kor_service/lawViewMultiContent.do?hseq=72081" rel="noopener nofollow">https://elaw.klri.re.kr/kor_service/lawViewMultiContent.do?hseq=72081</a></span></td><td>법률 원문(병기본)</td></tr><tr id="ref-8"><td>[8]</td><td>인공지능 발전과 신뢰 기반 조성 등에 관한 기본법 제2조 (법률 제20676호, 2026-01-20 개정 법률 제21311호)<br><span class="src-pub">한국법제연구원 영문법령(국문 병기) · <a href="https://elaw.klri.re.kr/kor_service/lawViewMultiContent.do?hseq=73499" rel="noopener nofollow">https://elaw.klri.re.kr/kor_service/lawViewMultiContent.do?hseq=73499</a></span></td><td>법률 원문(병기본)</td></tr><tr id="ref-9"><td>[9]</td><td>MSIT Releases Guidelines on Ensuring AI Transparency (AI Basic Act in full force on 22 January 2026)<br><span class="src-pub">Ministry of Science and ICT · <a href="https://english.msit.go.kr/eng/bbs/view.do?bbsSeqNo=42&amp;mId=4&amp;mPid=2&amp;nttSeqNo=1215&amp;sCode=eng" rel="noopener nofollow">https://english.msit.go.kr/eng/bbs/view.do?bbsSeqNo=42&amp;mId=4&amp;mPid=2&amp;nttSeqNo=1215&amp;sCode=eng</a></span></td><td>1차(정부 보도자료)</td></tr><tr id="ref-10"><td>[10]</td><td>Meeting on cybersecurity risks of advanced AI models (2026-05-22)<br><span class="src-pub">Financial Services Commission · <a href="https://www.fsc.go.kr/eng/pr010101/86977" rel="noopener nofollow">https://www.fsc.go.kr/eng/pr010101/86977</a></span></td><td>1차(정부 보도자료)</td></tr><tr id="ref-11"><td>[11]</td><td>FSC Chairman Holds Meeting with Financial Holding Companies on Cyber Defense in AX (2026-06-10)<br><span class="src-pub">Financial Services Commission · <a href="https://fsc.go.kr/eng/pr010101/87075" rel="noopener nofollow">https://fsc.go.kr/eng/pr010101/87075</a></span></td><td>1차(정부 보도자료)</td></tr><tr id="ref-12"><td>[12]</td><td>FSC Holds Meeting on AX and Introduces Updates to AI Guidelines in Financial Sector (2026-06-18)<br><span class="src-pub">Financial Services Commission · <a href="https://fsc.go.kr/eng/pr010101/87140" rel="noopener nofollow">https://fsc.go.kr/eng/pr010101/87140</a></span></td><td>1차(정부 보도자료)</td></tr><tr id="ref-13"><td>[13]</td><td>Temporary Easing of Network Separation Rule Available for More Financial Companies for AI Cybersecurity Purpose (2026-09-03)<br><span class="src-pub">Financial Services Commission · <a href="https://fsc.go.kr/eng/pr010101/87645" rel="noopener nofollow">https://fsc.go.kr/eng/pr010101/87645</a></span></td><td>1차(정부 보도자료)</td></tr><tr id="ref-14"><td>[14]</td><td>FSC Holds Meeting on Strengthening Cyber Defense Framework amid Growing AI Hacking Threats (2026-11-05)<br><span class="src-pub">Financial Services Commission · <a href="https://fsc.go.kr/eng/pr010101/88092" rel="noopener nofollow">https://fsc.go.kr/eng/pr010101/88092</a></span></td><td>1차(정부 보도자료)</td></tr><tr id="ref-15"><td>[15]</td><td>Korean financial sector embraces generative AI with new innovative services (2024-12-12)<br><span class="src-pub">Chosun Biz · <a href="https://biz.chosun.com/en/en-finance/2024/12/12/NBNQCL2O3ZHF5EVYK5WUVI57SM/" rel="noopener nofollow">https://biz.chosun.com/en/en-finance/2024/12/12/NBNQCL2O3ZHF5EVYK5WUVI57SM/</a></span></td><td>2차(보도, 금융위 자료 인용)</td></tr><tr id="ref-16"><td>[16]</td><td>South Korea eases network separation as 10 financial firms test AI security (2026-06-23)<br><span class="src-pub">Chosun Biz · <a href="https://biz.chosun.com/en/en-finance/2026/06/23/OQQUPODCEFAS3BSIDBGF3JVGVE/" rel="noopener nofollow">https://biz.chosun.com/en/en-finance/2026/06/23/OQQUPODCEFAS3BSIDBGF3JVGVE/</a></span></td><td>2차(보도)</td></tr><tr id="ref-17"><td>[17]</td><td>Fighting AI with AI: Korea to phase out network separation rules for financial firms (2026-11-06)<br><span class="src-pub">The Korea Times · <a href="https://www.koreatimes.co.kr/economy/20261106/fighting-ai-with-ai-korea-to-phase-out-network-separation-rules-for-financial-firms" rel="noopener nofollow">https://www.koreatimes.co.kr/economy/20261106/fighting-ai-with-ai-korea-to-phase-out-network-separation-rules-for-financial-firms</a></span></td><td>2차(보도)</td></tr><tr id="ref-18"><td>[18]</td><td>FSC Prepares Task Force To Lift Network Separation (2026-11-25)<br><span class="src-pub">BusinessKorea · <a href="https://www.businesskorea.co.kr/news/articleView.html?idxno=282223" rel="noopener nofollow">https://www.businesskorea.co.kr/news/articleView.html?idxno=282223</a></span></td><td>2차(보도)</td></tr><tr id="ref-19"><td>[19]</td><td>Korea Eases Financial Network Rules to Boost AI (2026-12-01)<br><span class="src-pub">BusinessKorea · <a href="https://www.businesskorea.co.kr/news/articleView.html?idxno=282652" rel="noopener nofollow">https://www.businesskorea.co.kr/news/articleView.html?idxno=282652</a></span></td><td>2차(보도)</td></tr><tr id="ref-20"><td>[20]</td><td>Chaos Over Easing Network Segregation Without Guidelines (2026-12-15)<br><span class="src-pub">Financial News · <a href="https://en.fnnews.com/news/202612151513199936" rel="noopener nofollow">https://en.fnnews.com/news/202612151513199936</a></span></td><td>2차(보도)</td></tr><tr id="ref-21"><td>[21]</td><td>New technology evolves every day... (sandbox application statistics, 2026-03-27)<br><span class="src-pub">Maeil Business · <a href="https://www.mk.co.kr/en/it/12000616" rel="noopener nofollow">https://www.mk.co.kr/en/it/12000616</a></span></td><td>2차(보도)</td></tr></table>
+
+      <div class="tq-tags">
+        <span class="tq-tag">금융 AI 규제</span>
+        <span class="tq-tag">망분리</span>
+        <span class="tq-tag">생성형 AI</span>
+        <span class="tq-tag">전자금융감독규정</span>
+        <span class="tq-tag">혁신금융서비스</span>
+        <span class="tq-tag">개인신용정보</span>
+        <span class="tq-tag">Regulation Brief</span>
+      </div>
+
+      <div style="margin:2.5rem 0 1rem;padding:2rem;background:linear-gradient(135deg,var(--ai-bg),var(--strategy-bg));border:1px solid var(--ai-border);border-radius:12px;text-align:center;">
+        <h3 style="font-size:1.05rem;margin:0 0 .6rem;color:var(--text);">이 주제로 강연·기고·자문이 필요하시다면</h3>
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:0 0 1.2rem;">금융회사 임원 대상 강연, 산업 보고서 기고, 생성형 AI 도입 전략 자문을 진행합니다.</p>
+        <a href="mailto:jihwan.woo@gmail.com" onclick="gtag('event','contact_click',{link_location:'insight_cta_kr',page_path:location.pathname})" style="display:inline-block;color:#fff;background:var(--ai);text-decoration:none;font-size:.92rem;font-weight:600;border-radius:8px;padding:.7rem 1.6rem;">연락하기</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>© 2026 Jihwan Woo</p>
+  <p style="margin-top:.4rem;">공개 정보를 바탕으로 쓴 필자 개인의 견해이며 소속 기관의 공식 입장과 무관합니다. 법률 자문이 아닙니다.</p>
+  </footer>
+</body>
+</html>
