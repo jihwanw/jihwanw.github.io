@@ -477,7 +477,7 @@ a.featured-logo:hover { opacity: 1; }
 
 
 /* Contact primary buttons */
-.contact-primary { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.2rem 0 1rem; }
+.contact-primary { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; margin: 1.2rem 0 1rem; }
 .contact-btn { display: inline-block; padding: 0.6rem 1.2rem; border: 1px solid var(--ai-border); border-radius: 8px; color: var(--ai); text-decoration: none; font-size: 0.92rem; font-weight: 600; transition: background 0.2s, opacity 0.2s; }
 .contact-btn:hover, .contact-btn:focus { background: var(--ai-bg); }
 .contact-btn-main { background: var(--ai); color: #fff; border-color: var(--ai); }
