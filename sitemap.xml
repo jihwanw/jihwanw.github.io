@@ -335,4 +335,100 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://jihwanw.github.io/research/guard-image-retrieval/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/research/guard-image-retrieval/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/research/guard-image-retrieval/" />
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jihwanw.github.io/en/research/guard-image-retrieval/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/research/guard-image-retrieval/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/research/guard-image-retrieval/" />
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jihwanw.github.io/research/xai-credit-rating/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/research/xai-credit-rating/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/research/xai-credit-rating/" />
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jihwanw.github.io/en/research/xai-credit-rating/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/research/xai-credit-rating/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/research/xai-credit-rating/" />
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jihwanw.github.io/research/line-homography-matching/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/research/line-homography-matching/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/research/line-homography-matching/" />
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jihwanw.github.io/en/research/line-homography-matching/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/research/line-homography-matching/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/research/line-homography-matching/" />
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jihwanw.github.io/research/uav-navigation-mountain/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/research/uav-navigation-mountain/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/research/uav-navigation-mountain/" />
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jihwanw.github.io/en/research/uav-navigation-mountain/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/research/uav-navigation-mountain/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/research/uav-navigation-mountain/" />
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jihwanw.github.io/research/ir-semantic-labeling-uav/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/research/ir-semantic-labeling-uav/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/research/ir-semantic-labeling-uav/" />
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jihwanw.github.io/en/research/ir-semantic-labeling-uav/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/research/ir-semantic-labeling-uav/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/research/ir-semantic-labeling-uav/" />
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jihwanw.github.io/research/horizon-peak-extraction-ir/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/research/horizon-peak-extraction-ir/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/research/horizon-peak-extraction-ir/" />
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jihwanw.github.io/en/research/horizon-peak-extraction-ir/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/research/horizon-peak-extraction-ir/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/research/horizon-peak-extraction-ir/" />
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>

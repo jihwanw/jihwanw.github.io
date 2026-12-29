@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XW0TCQDB5V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XW0TCQDB5V');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>지도와 적외선 영상, 고도계만으로: 산악 지형 무인기 위치 추정 (MVA 2007) | Jihwan Woo</title>
+  <meta name="description" content="수치표고지도(DEM), 적외선 영상 시퀀스, 고도계만으로 산악 지형에서 무인기의 위치와 자세를 추정하는 두 단계 방법을 제안했습니다.">
+  <meta property="og:title" content="지도와 적외선 영상, 고도계만으로: 산악 지형 무인기 위치 추정">
+  <meta property="og:description" content="수치표고지도(DEM), 적외선 영상 시퀀스, 고도계만으로 산악 지형에서 무인기의 위치와 자세를 추정하는 두 단계 방법을 제안했습니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jihwanw.github.io/research/uav-navigation-mountain/">
+  <meta property="og:image" content="https://jihwanw.github.io/assets/images/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://jihwanw.github.io/research/uav-navigation-mountain/">
+  <link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/research/uav-navigation-mountain/">
+  <link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/research/uav-navigation-mountain/">
+  <link rel="alternate" hreflang="x-default" href="https://jihwanw.github.io/research/uav-navigation-mountain/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%236c63ff'/><text x='50' y='68' font-size='52' font-weight='700' fill='white' text-anchor='middle' font-family='system-ui'>JW</text></svg>">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Vision-based UAV Navigation in Mountain Area",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Jihwan Woo",
+      "url": "https://jihwanw.github.io/",
+      "sameAs": "https://orcid.org/0000-0002-0424-0242"
+    },
+    {
+      "@type": "Person",
+      "name": "Kilho Son"
+    },
+    {
+      "@type": "Person",
+      "name": "Teng Li"
+    },
+    {
+      "@type": "Person",
+      "name": "Gwansung Kim"
+    },
+    {
+      "@type": "Person",
+      "name": "In So Kweon"
+    }
+  ],
+  "isPartOf": {
+    "@type": "PublicationEvent",
+    "name": "IAPR Conference on Machine Vision Applications (MVA 2007)",
+    "publisher": "MVA Organization"
+  },
+  "datePublished": "2007",
+  "pagination": "236-239",
+  "url": "https://jihwanw.github.io/research/uav-navigation-mountain/",
+  "inLanguage": "ko",
+  "sameAs": "https://www.mva-org.jp/Proceedings/2007CD/papers/08-03.pdf"
+}
+  </script>
+  <style>
+    html { scroll-padding-top: 4rem; }
+    .tq-hero { min-height: 60vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6rem 1.5rem 3rem; position: relative; }
+    .tq-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, rgba(108,99,255,0.10) 0%, transparent 70%); pointer-events: none; }
+    .tq-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--ai); border: 1px solid var(--ai-border); background: var(--ai-bg); padding: 0.3rem 1rem; border-radius: 20px; margin-bottom: 1.2rem; }
+    .tq-hero h1 { font-size: 2.2rem; letter-spacing: -0.03em; margin-bottom: 0.6rem; line-height: 1.3; }
+    .tq-hero h1 span { color: var(--ai); }
+    .tq-subtitle { color: var(--muted); font-size: 1.05rem; max-width: 640px; margin: 0 auto 1rem; line-height: 1.7; }
+    .tq-meta { color: var(--muted); font-size: 0.82rem; opacity: 0.6; }
+    .tq-article { max-width: 760px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+    .tq-article h2 { font-size: 1.35rem; margin: 3rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--ai-border); color: var(--text); }
+    .tq-article h3 { font-size: 1.1rem; margin: 2rem 0 0.8rem; color: var(--text); }
+    .tq-article p { color: var(--muted); font-size: 0.94rem; line-height: 1.9; margin-bottom: 1.2rem; }
+    .tq-article em { color: var(--text); font-style: normal; font-weight: 600; }
+    .tq-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0; }
+    .tq-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; text-align: center; transition: border-color 0.3s, transform 0.2s; }
+    .tq-stat:hover { transform: translateY(-2px); border-color: var(--ai-border); }
+    .tq-stat-number { font-size: 1.8rem; font-weight: 800; color: var(--ai); display: block; }
+    .tq-stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; display: block; }
+    .tq-highlight { background: linear-gradient(135deg, var(--ai-bg), var(--strategy-bg)); border: 1px solid var(--border); border-radius: 12px; padding: 1.8rem; margin: 2rem 0; }
+    .tq-highlight h3 { font-size: 1.05rem; margin: 0 0 0.8rem; color: var(--text); }
+    .tq-highlight p { color: var(--muted); font-size: 0.92rem; line-height: 1.8; margin-bottom: 0.8rem; }
+    .tq-highlight p:last-child { margin-bottom: 0; }
+    .tq-chain { display: flex; flex-direction: column; gap: 0.8rem; margin: 1.5rem 0; }
+    .tq-chain-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem 1.5rem; display: flex; gap: 1rem; align-items: flex-start; transition: border-color 0.3s; }
+    .tq-chain-item:hover { border-color: var(--ai-border); }
+    .tq-chain-num { font-size: 0.75rem; font-weight: 700; color: var(--ai); background: var(--ai-bg); border: 1px solid var(--ai-border); border-radius: 6px; padding: 0.3rem 0.6rem; flex-shrink: 0; margin-top: 0.1rem; white-space: nowrap; }
+    .tq-chain-content h4 { font-size: 0.95rem; margin-bottom: 0.3rem; color: var(--text); }
+    .tq-chain-content p { color: var(--muted); font-size: 0.85rem; line-height: 1.7; margin: 0; }
+    .tq-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.83rem; }
+    .tq-table th { text-align: left; padding: 0.7rem 0.7rem; border-bottom: 2px solid var(--ai-border); color: var(--text); font-size: 0.78rem; }
+    .tq-table td { padding: 0.7rem 0.7rem; border-bottom: 1px solid var(--border); color: var(--muted); line-height: 1.6; vertical-align: top; }
+    .tq-table td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
+    .tq-table-note { font-size: 0.75rem; color: var(--muted); opacity: 0.7; line-height: 1.6; margin-top: -0.8rem; margin-bottom: 1.5rem; }
+    .tq-sources { font-size: 0.78rem; color: var(--muted); opacity: 0.75; line-height: 1.8; margin: 2rem 0; padding: 1.2rem 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+    .tq-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 2rem 0 1rem; }
+    .tq-tag { font-size: 0.72rem; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 0.25rem 0.8rem; }
+    .rs-ga { margin:1.5rem 0 2rem; width:min(1040px,calc(100vw - 2rem)); position:relative; left:50%; transform:translateX(-50%); }
+    .rs-ga-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:#0b0b0f; -webkit-overflow-scrolling:touch; }
+    .rs-ga-wrap img { display:block; width:100%; min-width:760px; height:auto; }
+    .rs-ga figcaption { color:var(--muted); font-size:.76rem; line-height:1.65; margin-top:.6rem; opacity:.8; }
+    .rs-hl { background:var(--surface); border:1px solid var(--ai-border); border-radius:12px; padding:1.3rem 1.5rem; margin:1.5rem 0; }
+    .rs-hl h3 { color:var(--text); font-size:1rem; margin:0 0 .6rem; }
+    .rs-hl ul { margin:0; padding-left:1.2rem; }
+    .rs-hl li { color:var(--muted); font-size:.9rem; line-height:1.75; margin-bottom:.35rem; }
+    .rs-hl li::marker { color:var(--ai); }
+    .back-home { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--ai); text-decoration: none; font-size: 0.88rem; margin-bottom: 2rem; transition: opacity 0.2s; }
+    .back-home:hover { opacity: 0.7; }
+    @media (max-width: 600px) {
+      .tq-hero h1 { font-size: 1.6rem; }
+      .tq-stats { grid-template-columns: 1fr; }
+      .tq-table { font-size: 0.72rem; }
+      .tq-table th, .tq-table td { padding: 0.5rem 0.35rem; }
+    }
+  
+    .rp-q { font-size: 1.25rem; line-height: 1.6; color: var(--text); font-weight: 700; text-align: center; margin: 2rem auto; max-width: 640px; }
+    .rp-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 1.5rem 0; }
+    .rp-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.3rem 1.4rem; }
+    .rp-card h4 { margin: 0 0 .5rem; font-size: .95rem; color: var(--text); }
+    .rp-card p { margin: 0; font-size: .87rem; line-height: 1.75; color: var(--muted); }
+    .rp-tag { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .08em; color: var(--ai); margin-bottom: .4rem; text-transform: uppercase; }
+    .rp-flow { display: flex; align-items: stretch; gap: .5rem; margin: 1.5rem 0; flex-wrap: wrap; }
+    .rp-flow div { flex: 1 1 120px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: .9rem; text-align: center; }
+    .rp-flow b { display: block; font-size: 1.35rem; color: var(--ai); }
+    .rp-flow span { font-size: .76rem; color: var(--muted); line-height: 1.5; display: block; }
+    .rp-bars { margin: 1.5rem 0; }
+    .rp-bar { display: grid; grid-template-columns: 230px 1fr 160px; align-items: center; gap: .8rem; margin: .55rem 0; font-size: .84rem; color: var(--muted); }
+    .rp-bar .track { position: relative; height: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+    .rp-bar .zero { position: absolute; left: 20%; top: -3px; bottom: -3px; width: 1px; background: var(--muted); opacity: .6; }
+    .rp-bar .fill { position: absolute; top: 2px; bottom: 2px; border-radius: 6px; background: var(--ai); }
+    .rp-bar .fill.ns { background: var(--muted); opacity: .45; }
+    .rp-bar .val { color: var(--text); font-weight: 600; white-space: nowrap; }
+    .rp-cite { font-family: ui-monospace, Menlo, monospace; font-size: .78rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.2rem; color: var(--muted); line-height: 1.7; word-break: break-word; }
+    .rp-btns { display: flex; gap: .7rem; flex-wrap: wrap; margin: 1.2rem 0; }
+    .rp-btns a { display: inline-block; text-decoration: none; font-size: .9rem; font-weight: 600; border-radius: 8px; padding: .65rem 1.3rem; border: 1px solid var(--ai-border); color: var(--ai); }
+    .rp-btns a.primary { background: var(--ai); color: #fff; border-color: var(--ai); }
+    .tq-article ul { color: var(--muted); font-size: .92rem; line-height: 1.85; margin: 0 0 1.2rem 1.2rem; }
+    @media (max-width: 600px) { .rp-cards { grid-template-columns: 1fr; } .rp-bar { grid-template-columns: 1fr; gap: .3rem; } }
+  </style>
+  <style>.tq-chain-content p { font-size:.9rem; } .rp-meta-a { color:var(--muted); font-size:.85rem; line-height:1.7; margin:.2rem 0 0; } .rp-meta-a em { color:var(--text); font-style:normal; font-weight:600; }</style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="../../index.html" class="nav-link">Home</a>
+      <a href="../../index.html#publications" class="nav-link">Publications</a>
+      <span class="nav-divider"></span>
+      <a href="../../en/research/uav-navigation-mountain/index.html" class="nav-link nav-lang">EN</a>
+    </nav>
+  </header>
+  <main>
+    <section class="tq-hero">
+      <div>
+        <span class="tq-badge">Paper · Computer Vision · 2007</span>
+        <h1>지도와 적외선 영상, 고도계만으로: 산악 지형 무인기 위치 추정</h1>
+        <p class="tq-subtitle">수치표고지도(DEM), 적외선 영상 시퀀스, 고도계만으로 산악 지형에서 무인기의 위치와 자세를 추정하는 두 단계 방법을 제안했습니다.</p>
+        <p class="tq-meta">IAPR Conference on Machine Vision Applications (MVA 2007), pp. 236–239</p>
+      </div>
+    </section>
+    <article class="tq-article">
+      <a href="../../index.html#publications" class="back-home">← 논문 목록으로</a>
+      <div class="rp-cite" style="font-family:inherit;"><b style="color:var(--text);">Vision-based UAV Navigation in Mountain Area</b><p class="rp-meta-a">저자: <em>Jihwan Woo</em>, Kilho Son, Teng Li, Gwansung Kim, In So Kweon<br>IAPR Conference on Machine Vision Applications (MVA 2007), pp. 236–239</p></div>
+      <div class="rp-btns"><a class="primary" href="https://www.mva-org.jp/Proceedings/2007CD/papers/08-03.pdf" target="_blank" rel="noopener" onclick="gtag('event','paper_click',{link_type:'pdf',page_path:location.pathname})">논문 PDF (MVA 공식 아카이브)</a></div>
+
+      <h2>1. 무엇을 물었나?</h2>
+      <p>도시에서는 건물이나 도로 같은 인공 구조물을 특징으로 쓸 수 있지만 산악 지형에서는 특징을 뽑고 맞추기가 어렵고, 일반 카메라는 밤이나 어두운 조건에서 쓰기 어렵습니다. GPS가 교란되고 INS 오차가 큰 상황에서 쓸 수 있는 영상 기반 위치 추정이 필요했습니다.</p>
+
+      <h2>2. 어떻게 풀었나?</h2>
+      <div class="tq-chain"><div class="tq-chain-item"><span class="tq-chain-num">01</span><div class="tq-chain-content"><p>1단계(대략 위치): 연속 IR 영상에서 봉우리를 곡률로 매칭하고, 인수분해(factorization)로 봉우리의 3차원 구조를 아핀 공간에서 복원합니다. 이를 DEM에서 찾은 봉우리와 4점 대응(RANSAC과 비슷한 방식)으로 정합해 대략 위치를 구합니다.</p></div></div><div class="tq-chain-item"><span class="tq-chain-num">02</span><div class="tq-chain-content"><p>2단계(정밀 위치): 대략 위치를 가상 카메라 중심으로 DEM에서 지평선을 생성하고(가설), 영상의 지평선과 MCMC 방법으로 맞춰(검증) 정밀 위치를 찾습니다.</p></div></div></div>
+
+      <h2>3. 무엇을 보였나?</h2>
+      <ul><li>한국 서해 지역 DEM을 이용한 시뮬레이션에서 복원한 봉우리를 DEM 봉우리 50개와 정합했습니다.</li><li>가설 탐색 범위는 각 방향 200m, 최대 반복은 250회로 두었고, 실제 항공 영상을 얻을 수 없어 합성 영상에 여러 수준의 가우시안 잡음을 넣어 고도와 화소 위치 잡음에 대한 강건성을 시험했습니다.</li></ul>
+      <div class="rs-hl"><h3>논문이 밝힌 한계</h3><p style="margin:0;">논문은 실험이 시뮬레이션 환경에서만 이뤄졌다는 점을 한계로 밝히고, 이 방법을 위치 추정 필터의 초깃값으로 쓰는 방향을 제시했습니다.</p></div>
+
+      <h2>4. 지금 AI에 주는 의미는?</h2>
+      <p>&quot;대략 찾고, 가설을 세워 검증한다&quot;는 두 단계 구조는 오늘의 시각 기반 항법과 지도 정합에도 그대로 쓰입니다. 위성항법이 막힌 환경에서 지형 정보로 위치를 찾는 문제는 드론과 무인 시스템이 늘어날수록 더 중요해지고 있습니다.</p>
+
+      <h2>5. 더 읽기</h2>
+      <p>이 페이지는 논문의 핵심만 쉽게 풀어 쓴 소개입니다. 수식, 그림, 세부 실험 조건은 논문 원문에서 확인하실 수 있습니다.</p>
+      <div class="rp-btns"><a class="primary" href="https://www.mva-org.jp/Proceedings/2007CD/papers/08-03.pdf" target="_blank" rel="noopener" onclick="gtag('event','paper_click',{link_type:'pdf',page_path:location.pathname})">논문 PDF (MVA 공식 아카이브)</a></div>
+      <div class="rp-cite">Woo, J., Son, K., Li, T., Kim, G., &amp; Kweon, I. S. (2007). Vision-based UAV navigation in mountain area. In <i>Proceedings of the IAPR Conference on Machine Vision Applications (MVA 2007)</i> (pp. 236–239).</div>
+
+      <div style="margin:2.5rem 0 1rem;padding:2rem;background:linear-gradient(135deg,var(--ai-bg),var(--strategy-bg));border:1px solid var(--ai-border);border-radius:12px;text-align:center;">
+        <h3 style="font-size:1.05rem;margin:0 0 .6rem;color:var(--text);">컴퓨터비전과 피지컬 AI를 강연·자문으로 풀어 드립니다</h3>
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:0 0 1.2rem;">영상 인식, 무인 시스템의 위치 추정, 이미지 진위와 검색처럼 "보는 AI"를 산업 현장에 적용하는 주제로 강연과 기술 자문, 보고서 작업을 진행합니다.</p>
+        <a href="mailto:jihwan.woo@gmail.com" onclick="gtag('event','contact_click',{link_location:'research_cta_ko',page_path:location.pathname})" style="display:inline-block;color:#fff;background:var(--ai);text-decoration:none;font-size:.92rem;font-weight:600;border-radius:8px;padding:.7rem 1.6rem;">연락하기</a>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <p>© 2026 Jihwan Woo</p>
+  <p style="margin-top:.4rem;">논문의 내용을 쉽게 풀어 쓴 필자 개인의 소개 글이며 소속 기관의 공식 입장과 무관합니다. 정확한 내용은 논문 원문을 기준으로 합니다.</p>
+  </footer>
+</body>
+</html>
