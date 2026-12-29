@@ -501,4 +501,52 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://jihwanw.github.io/research/inventions/omnidirectional-view-synthesis/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/research/inventions/omnidirectional-view-synthesis/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/research/inventions/omnidirectional-view-synthesis/" />
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jihwanw.github.io/en/research/inventions/omnidirectional-view-synthesis/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/research/inventions/omnidirectional-view-synthesis/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/research/inventions/omnidirectional-view-synthesis/" />
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jihwanw.github.io/research/inventions/point-cloud-occupancy-filtering/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/research/inventions/point-cloud-occupancy-filtering/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/research/inventions/point-cloud-occupancy-filtering/" />
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jihwanw.github.io/en/research/inventions/point-cloud-occupancy-filtering/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/research/inventions/point-cloud-occupancy-filtering/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/research/inventions/point-cloud-occupancy-filtering/" />
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jihwanw.github.io/research/inventions/annotation-based-video-object-detection/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/research/inventions/annotation-based-video-object-detection/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/research/inventions/annotation-based-video-object-detection/" />
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jihwanw.github.io/en/research/inventions/annotation-based-video-object-detection/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/research/inventions/annotation-based-video-object-detection/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/research/inventions/annotation-based-video-object-detection/" />
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>

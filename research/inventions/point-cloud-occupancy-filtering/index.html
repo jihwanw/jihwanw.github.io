@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XW0TCQDB5V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XW0TCQDB5V');
+  </script>
+  <meta charset="UTF-8">
+  <script>(function(){var a=['jihwan.woo','gmail.com'].join('@');window.__mailAddr=a;document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-mail]'):null;if(t){e.preventDefault();var s=t.getAttribute('data-mail');location.href='mailto:'+a+(s?'?subject='+s:'');return;}var c=e.target.closest?e.target.closest('[data-copy-mail]'):null;if(!c)return;var o=c.getAttribute('data-label-orig')||c.textContent;c.setAttribute('data-label-orig',o);var f=function(ok){c.textContent=ok?(c.getAttribute('data-label-done')||'OK'):a;setTimeout(function(){c.textContent=o;},ok?2000:6000);};if(typeof gtag==='function')gtag('event','contact_click',{link_location:c.getAttribute('data-link-location')||'copy'});if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(a).then(function(){f(true);},function(){f(false);});}else{f(false);}});})();</script>
+  <script>(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('.theme-toggle'):null;if(!b)return;var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}if(typeof gtag==='function')gtag('event','theme_toggle',{theme:n});});})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3차원 점 데이터를 2D 영상 세 장으로 펼쳐 압축하고, 점유 맵을 걸러 화질을 지킨다 | 발명 소개 | Woo &amp; Company</title>
+  <meta name="description" content="수많은 점으로 된 3D 데이터(포인트 클라우드)를 위치·색상·점유 정보를 담은 2D 영상으로 바꿔 압축하는 부호화·복호화 방법입니다.">
+  <meta property="og:title" content="3차원 점 데이터를 2D 영상 세 장으로 펼쳐 압축하고, 점유 맵을 걸러 화질을 지킨다">
+  <meta property="og:description" content="수많은 점으로 된 3D 데이터(포인트 클라우드)를 위치·색상·점유 정보를 담은 2D 영상으로 바꿔 압축하는 부호화·복호화 방법입니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jihwanw.github.io/research/inventions/point-cloud-occupancy-filtering/">
+  <meta property="og:image" content="https://jihwanw.github.io/assets/images/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://jihwanw.github.io/research/inventions/point-cloud-occupancy-filtering/">
+  <link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/research/inventions/point-cloud-occupancy-filtering/">
+  <link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/research/inventions/point-cloud-occupancy-filtering/">
+  <link rel="alternate" hreflang="x-default" href="https://jihwanw.github.io/research/guard-image-retrieval/">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/brand/seal.svg">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+
+  <style>
+    .inv-wrap { max-width: 860px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+    .inv-hero { max-width: 860px; margin: 0 auto; padding: 7.5rem 1.5rem 1.5rem; }
+    .inv-hero h1 { font-family: var(--font-display); font-size: 2.3rem; line-height: 1.3; letter-spacing: -.02em; margin: .6rem 0 1rem; }
+    .inv-kicker { font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ai); }
+    .inv-one { color: var(--muted); font-size: 1.05rem; line-height: 1.8; margin: 0; }
+    .inv-meta { color: var(--muted); font-size: .82rem; margin-top: .8rem; }
+    figure.inv-figure { margin: 2rem 0 2.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem; }
+    .inv-fig { width: 100%; height: auto; display: block; }
+    figure.inv-figure figcaption { color: var(--muted); font-size: .8rem; line-height: 1.6; margin-top: .6rem; }
+    .inv-wrap h2 { font-family: var(--font-display); font-size: 1.35rem; margin: 2.4rem 0 .9rem; padding-bottom: .4rem; border-bottom: 2px solid var(--ai-border); }
+    .inv-wrap p { color: var(--muted); line-height: 1.9; font-size: .96rem; }
+    .inv-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: .8rem; }
+    .inv-steps li { display: grid; grid-template-columns: 2.2rem 1fr; gap: .9rem; align-items: start; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.1rem; }
+    .inv-steps .n { width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--ai); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+    .inv-steps h3 { font-size: 1rem; margin: 0 0 .25rem; }
+    .inv-steps p { margin: 0; font-size: .9rem; line-height: 1.75; }
+    .inv-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    .inv-table th, .inv-table td { text-align: left; padding: .65rem .6rem; border-bottom: 1px solid var(--border); }
+    .inv-table th { font-size: .78rem; color: var(--text); border-bottom: 2px solid var(--ai-border); }
+    .inv-table td { color: var(--muted); white-space: nowrap; }
+    .inv-table a { color: var(--ai); text-decoration: none; font-weight: 600; }
+    .inv-note { font-size: .78rem !important; opacity: .8; }
+    .back-home { display: inline-block; color: var(--ai); text-decoration: none; font-size: .88rem; margin-bottom: 1rem; }
+    @media (max-width: 560px) { .inv-hero h1 { font-size: 1.7rem; } .inv-table td { white-space: normal; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="../../../index.html" class="nav-brand"><img class="seal-img" src="/assets/images/brand/seal.svg" alt="禹" width="28" height="28"><span class="brand-name">Woo &amp; Company</span></a>
+      <a href="../../../insights/index.html" class="nav-link">Insights</a>
+      <a href="../../../research/index.html" class="nav-link">Research</a>
+      <a href="../../../expertise/index.html" class="nav-link">Expertise</a>
+      <a href="../../../speaking/index.html" class="nav-link">Speaking</a>
+      <a href="../../../about/index.html" class="nav-link">About</a>
+      <span class="nav-divider"></span>
+      <a href="../../../../en/research/inventions/point-cloud-occupancy-filtering/index.html" class="nav-link nav-lang">EN</a>
+      <button type="button" class="theme-toggle" aria-label="테마 전환"><span class="ic-moon" aria-hidden="true">☾</span><span class="ic-sun" aria-hidden="true">☀</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="inv-hero">
+      <a href="../../../patents/index.html" class="back-home">← 특허 목록으로</a><br>
+      <span class="inv-kicker">3차원 포인트 클라우드 압축 · #4</span>
+      <h1>3차원 점 데이터를 2D 영상 세 장으로 펼쳐 압축하고, 점유 맵을 걸러 화질을 지킨다</h1>
+      <p class="inv-one">수많은 점으로 된 3D 데이터(포인트 클라우드)를 위치·색상·점유 정보를 담은 2D 영상으로 바꿔 압축하는 부호화·복호화 방법입니다.</p>
+      <p class="inv-meta">출원: 삼성전자 · 등록 특허 4건</p>
+    </section>
+    <article class="inv-wrap">
+      <figure class="inv-figure"><svg class="inv-fig" viewBox="0 0 900 330" role="img" aria-label="개념도: 3D 점들을 2D로 투영해 기하 영상·텍스처 영상·점유 맵을 만들고, 점유 맵을 걸러 두 영상을 다듬은 뒤 비트스트림으로 내보낸다." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ai)"/></marker></defs><circle cx="110" cy="188" r="3.5" style="fill:var(--ai);opacity:0.38"/><circle cx="127" cy="147" r="3.5" style="fill:var(--ai);opacity:0.38"/><circle cx="110" cy="164" r="3" style="fill:var(--ai);opacity:0.60"/><circle cx="123" cy="222" r="2.5" style="fill:var(--ai);opacity:0.85"/><circle cx="139" cy="187" r="3.5" style="fill:var(--ai);opacity:0.70"/><circle cx="167" cy="188" r="2.5" style="fill:var(--ai);opacity:0.94"/><circle cx="192" cy="191" r="3" style="fill:var(--ai);opacity:0.60"/><circle cx="72" cy="150" r="3.5" style="fill:var(--ai);opacity:0.84"/><circle cx="141" cy="219" r="3.5" style="fill:var(--ai);opacity:0.46"/><circle cx="169" cy="206" r="3.5" style="fill:var(--ai);opacity:0.39"/><circle cx="136" cy="230" r="3" style="fill:var(--ai);opacity:0.82"/><circle cx="36" cy="187" r="3" style="fill:var(--ai);opacity:0.53"/><circle cx="136" cy="98" r="2.5" style="fill:var(--ai);opacity:0.40"/><circle cx="106" cy="215" r="3" style="fill:var(--ai);opacity:0.79"/><circle cx="95" cy="287" r="2.5" style="fill:var(--ai);opacity:0.66"/><circle cx="138" cy="200" r="3" style="fill:var(--ai);opacity:0.60"/><circle cx="135" cy="161" r="3.5" style="fill:var(--ai);opacity:0.69"/><circle cx="143" cy="137" r="3.5" style="fill:var(--ai);opacity:0.56"/><circle cx="52" cy="167" r="2.5" style="fill:var(--ai);opacity:0.85"/><circle cx="161" cy="148" r="3.5" style="fill:var(--ai);opacity:0.39"/><circle cx="116" cy="127" r="3.5" style="fill:var(--ai);opacity:0.95"/><circle cx="134" cy="132" r="3" style="fill:var(--ai);opacity:0.88"/><circle cx="68" cy="253" r="3" style="fill:var(--ai);opacity:0.45"/><circle cx="130" cy="176" r="3" style="fill:var(--ai);opacity:0.43"/><circle cx="121" cy="210" r="3" style="fill:var(--ai);opacity:0.40"/><circle cx="74" cy="183" r="2.5" style="fill:var(--ai);opacity:0.84"/><circle cx="140" cy="138" r="3" style="fill:var(--ai);opacity:0.94"/><circle cx="105" cy="125" r="2.5" style="fill:var(--ai);opacity:0.44"/><circle cx="132" cy="194" r="2.5" style="fill:var(--ai);opacity:0.36"/><circle cx="132" cy="140" r="3" style="fill:var(--ai);opacity:0.35"/><circle cx="88" cy="186" r="3.5" style="fill:var(--ai);opacity:0.54"/><circle cx="173" cy="228" r="3.5" style="fill:var(--ai);opacity:0.74"/><circle cx="117" cy="115" r="3.5" style="fill:var(--ai);opacity:0.83"/><circle cx="90" cy="193" r="2.5" style="fill:var(--ai);opacity:0.64"/><circle cx="100" cy="182" r="2.5" style="fill:var(--ai);opacity:0.61"/><circle cx="160" cy="204" r="2.5" style="fill:var(--ai);opacity:0.35"/><circle cx="130" cy="182" r="3" style="fill:var(--ai);opacity:0.72"/><circle cx="143" cy="178" r="3" style="fill:var(--ai);opacity:0.44"/><circle cx="120" cy="207" r="3" style="fill:var(--ai);opacity:0.63"/><circle cx="153" cy="200" r="3" style="fill:var(--ai);opacity:0.64"/><circle cx="112" cy="188" r="3.5" style="fill:var(--ai);opacity:0.56"/><circle cx="113" cy="249" r="2.5" style="fill:var(--ai);opacity:0.66"/><circle cx="146" cy="272" r="3" style="fill:var(--ai);opacity:0.44"/><circle cx="111" cy="162" r="3.5" style="fill:var(--ai);opacity:0.53"/><circle cx="110" cy="150" r="3" style="fill:var(--ai);opacity:0.66"/><circle cx="150" cy="142" r="2.5" style="fill:var(--ai);opacity:0.67"/><circle cx="126" cy="125" r="2.5" style="fill:var(--ai);opacity:0.72"/><circle cx="135" cy="91" r="2.5" style="fill:var(--ai);opacity:0.83"/><circle cx="146" cy="98" r="2.5" style="fill:var(--ai);opacity:0.47"/><circle cx="58" cy="168" r="2.5" style="fill:var(--ai);opacity:0.82"/><circle cx="95" cy="170" r="3.5" style="fill:var(--ai);opacity:0.92"/><circle cx="36" cy="199" r="3" style="fill:var(--ai);opacity:0.92"/><circle cx="102" cy="189" r="2.5" style="fill:var(--ai);opacity:0.63"/><circle cx="97" cy="209" r="3.5" style="fill:var(--ai);opacity:0.85"/><circle cx="65" cy="173" r="3.5" style="fill:var(--ai);opacity:0.40"/><circle cx="76" cy="81" r="3.5" style="fill:var(--ai);opacity:0.80"/><circle cx="96" cy="169" r="3.5" style="fill:var(--ai);opacity:0.55"/><circle cx="152" cy="51" r="3" style="fill:var(--ai);opacity:0.63"/><circle cx="119" cy="146" r="2.5" style="fill:var(--ai);opacity:0.45"/><circle cx="135" cy="183" r="3" style="fill:var(--ai);opacity:0.83"/><circle cx="163" cy="232" r="3" style="fill:var(--ai);opacity:0.74"/><circle cx="92" cy="211" r="2.5" style="fill:var(--ai);opacity:0.36"/><circle cx="139" cy="96" r="2.5" style="fill:var(--ai);opacity:0.67"/><circle cx="157" cy="146" r="2.5" style="fill:var(--ai);opacity:0.85"/><circle cx="127" cy="198" r="3" style="fill:var(--ai);opacity:0.65"/><circle cx="123" cy="125" r="3.5" style="fill:var(--ai);opacity:0.60"/><circle cx="177" cy="237" r="3" style="fill:var(--ai);opacity:0.89"/><circle cx="84" cy="95" r="3.5" style="fill:var(--ai);opacity:0.60"/><circle cx="159" cy="139" r="3.5" style="fill:var(--ai);opacity:0.44"/><circle cx="43" cy="159" r="2.5" style="fill:var(--ai);opacity:0.72"/><text x="120" y="285" text-anchor="middle" style="fill:var(--text);font-size:14px;font-weight:600;font-family:var(--font)">3D 점 데이터</text><rect x="300" y="40" width="170" height="70" rx="5" style="fill:var(--surface);stroke:var(--border)"/><text x="385" y="72" text-anchor="middle" style="fill:var(--text);font-size:14px;font-weight:600;font-family:var(--font)">기하 영상</text><text x="385" y="92" text-anchor="middle" style="fill:var(--muted);font-size:12px;font-weight:400;font-family:var(--font)">(위치)</text><line x1="205" y1="165" x2="295" y2="75" style="stroke:var(--ai);stroke-width:2.2" marker-end="url(#ar)"/><rect x="300" y="130" width="170" height="70" rx="5" style="fill:var(--surface);stroke:var(--border)"/><text x="385" y="162" text-anchor="middle" style="fill:var(--text);font-size:14px;font-weight:600;font-family:var(--font)">텍스처 영상</text><text x="385" y="182" text-anchor="middle" style="fill:var(--muted);font-size:12px;font-weight:400;font-family:var(--font)">(색)</text><line x1="205" y1="165" x2="295" y2="165" style="stroke:var(--ai);stroke-width:2.2" marker-end="url(#ar)"/><rect x="300" y="220" width="170" height="70" rx="5" style="fill:var(--surface);stroke:var(--border)"/><text x="385" y="252" text-anchor="middle" style="fill:var(--text);font-size:14px;font-weight:600;font-family:var(--font)">점유 맵</text><text x="385" y="272" text-anchor="middle" style="fill:var(--muted);font-size:12px;font-weight:400;font-family:var(--font)">(점이 있는 칸)</text><line x1="205" y1="165" x2="295" y2="255" style="stroke:var(--ai);stroke-width:2.2" marker-end="url(#ar)"/><rect x="530" y="220" width="150" height="70" rx="5" style="fill:var(--ai-bg);stroke:var(--ai);stroke-width:2"/><text x="605" y="260" text-anchor="middle" style="fill:var(--ai);font-size:14px;font-weight:700;font-family:var(--font)">점유 맵 필터링</text><line x1="470" y1="255" x2="525" y2="255" style="stroke:var(--ai);stroke-width:2.2" marker-end="url(#ar)"/><path d="M605,218 C605,150 560,110 475,95" style="fill:none;stroke:var(--ai);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#ar)"/><path d="M605,218 C600,190 560,175 475,170" style="fill:none;stroke:var(--ai);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#ar)"/><rect x="730" y="120" width="150" height="80" rx="5" style="fill:var(--strategy-bg);stroke:var(--strategy);stroke-width:2"/><text x="805" y="155" text-anchor="middle" style="fill:var(--strategy);font-size:15px;font-weight:700;font-family:var(--font)">비트스트림</text><text x="805" y="178" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400;font-family:var(--font)">영상·줄인 점유 맵·필터 정보</text><line x1="680" y1="240" x2="727" y2="190" style="stroke:var(--ai);stroke-width:2.2" marker-end="url(#ar)"/></svg><figcaption>그림. 개념도: 3D 점들을 2D로 투영해 기하 영상·텍스처 영상·점유 맵을 만들고, 점유 맵을 걸러 두 영상을 다듬은 뒤 비트스트림으로 내보낸다.</figcaption></figure>
+      <h2>어떤 문제를 풀었나?</h2>
+      <p>포인트 클라우드는 3차원 공간의 점 하나하나에 위치와 색을 담기 때문에 데이터가 매우 큽니다. 이 발명은 포인트 클라우드로 표현된 3D 데이터를 처리하고 전송하는 방법을 다룹니다.</p>
+      <h2>어떻게 작동하나?</h2>
+      <ol class="inv-steps"><li><span class="n">1</span><div><h3>2D 평면에 투영</h3><p>3D 데이터의 점들을 2D 평면에 투영해 세 장의 영상을 만듭니다: 점의 위치를 담은 기하 영상, 색을 담은 텍스처 영상, 기하 영상의 어느 칸에 점이 있는지 나타내는 점유 맵.</p></div></li><li><span class="n">2</span><div><h3>점유 맵 거르기</h3><p>점유 맵에 필터링을 해서 걸러진 점유 맵을 만들고, 이를 기준으로 기하 영상과 텍스처 영상을 채우거나(패딩) 거릅니다.</p></div></li><li><span class="n">3</span><div><h3>비트스트림으로 내보내기</h3><p>처리된 기하·텍스처 영상, 줄인(다운샘플링한) 점유 맵, 점유 맵에 적용한 필터링 정보를 담은 비트스트림을 만들어 내보냅니다.</p></div></li></ol>
+      <h2>지금 AI에 주는 의미는?</h2>
+      <p>3D 데이터를 2D 영상으로 바꾸면 이미 널리 쓰이는 영상 압축 기술을 다시 쓸 수 있습니다. 이때 점유 맵을 어떻게 줄이고 거르느냐가 복원된 3D의 품질을 좌우합니다. 자율주행 라이다, 디지털 트윈, 메타버스와 실감 영상처럼 3D 데이터를 실시간으로 주고받아야 하는 곳에서 이 균형이 계속 문제가 됩니다.</p>
+      <h2>이 발명의 등록 특허</h2>
+      <table class="inv-table"><thead><tr><th>번호</th><th>국가</th><th>등록일</th></tr></thead><tbody><tr><td><a href="https://patents.google.com/patent/CN113424225B/en" target="_blank" rel="noopener" onclick="gtag('event','patent_click',{patent:'CN113424225B',page_path:location.pathname})">CN113424225B</a></td><td>중국</td><td>2025-03-07</td></tr><tr><td><a href="https://patents.google.com/patent/US12217464B2/en" target="_blank" rel="noopener" onclick="gtag('event','patent_click',{patent:'US12217464B2',page_path:location.pathname})">US12217464B2</a></td><td>미국</td><td>2025-02-04</td></tr><tr><td><a href="https://patents.google.com/patent/KR102640235B1/ko" target="_blank" rel="noopener" onclick="gtag('event','patent_click',{patent:'KR102640235B1',page_path:location.pathname})">KR102640235B1</a></td><td>한국</td><td>2024-02-23</td></tr><tr><td><a href="https://patents.google.com/patent/EP3889909B1/en" target="_blank" rel="noopener" onclick="gtag('event','patent_click',{patent:'EP3889909B1',page_path:location.pathname})">EP3889909B1</a></td><td>유럽</td><td>2023-10-04</td></tr></tbody></table>
+      <p class="inv-note">설명은 각 특허의 Google Patents 공개 요약을 쉽게 풀어 쓴 것이며, 권리 범위는 특허 청구항을 기준으로 합니다. 개념도는 이해를 돕기 위해 새로 그린 것입니다.</p>
+      <p><a class="back-home" href="../../../patents/index.html">등록 특허 전체 목록 보기 →</a></p>
+    </article>
+  </main>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "3차원 점 데이터를 2D 영상 세 장으로 펼쳐 압축하고, 점유 맵을 걸러 화질을 지킨다", "description": "수많은 점으로 된 3D 데이터(포인트 클라우드)를 위치·색상·점유 정보를 담은 2D 영상으로 바꿔 압축하는 부호화·복호화 방법입니다.", "inLanguage": "ko", "url": "https://jihwanw.github.io/research/inventions/point-cloud-occupancy-filtering/", "author": {"@type": "Person", "name": "Jihwan Woo", "url": "https://jihwanw.github.io/"}, "about": [{"@type": "CreativeWork", "name": "CN113424225B", "url": "https://patents.google.com/patent/CN113424225B/en"}, {"@type": "CreativeWork", "name": "US12217464B2", "url": "https://patents.google.com/patent/US12217464B2/en"}, {"@type": "CreativeWork", "name": "KR102640235B1", "url": "https://patents.google.com/patent/KR102640235B1/en"}, {"@type": "CreativeWork", "name": "EP3889909B1", "url": "https://patents.google.com/patent/EP3889909B1/en"}]}</script>
+  <footer>
+    <p><span class="brand-foot">Woo &amp; Company</span> · © 2026 Jihwan Woo</p>
+  <p style="margin-top:.4rem;">공개 정보를 바탕으로 쓴 필자 개인의 소개 글이며 소속 기관의 공식 입장과 무관합니다.</p>
+  </footer>
+</body>
+</html>
