@@ -55,8 +55,14 @@
     <section id="insights">
       <h2>Latest Insights</h2>
       <p class="insights-intro">Recent writings at the intersection of industry and technology.</p>
-      <div class="insights-grid">
-        <article class="insight-card">
+      <div class="ins-filter" role="group" aria-label="Filter insights">
+      <div class="row"><span class="lab">Type</span><button type="button" class="ins-chip" data-group="type" data-val="all" aria-pressed="true">All</button><button type="button" class="ins-chip" data-group="type" data-val="perspective" aria-pressed="false">Perspective</button><button type="button" class="ins-chip" data-group="type" data-val="brief" aria-pressed="false">Brief</button><button type="button" class="ins-chip" data-group="type" data-val="report" aria-pressed="false">Report</button><button type="button" class="ins-chip" data-group="type" data-val="talk" aria-pressed="false">Talk</button><button type="button" class="ins-chip" data-group="type" data-val="deepdive" aria-pressed="false">Deep dive</button><button type="button" class="ins-chip" data-group="type" data-val="contribution" aria-pressed="false">Published elsewhere</button></div>
+      <div class="row"><span class="lab">Topic</span><button type="button" class="ins-chip" data-group="topic" data-val="all" aria-pressed="true">All</button><button type="button" class="ins-chip" data-group="topic" data-val="infra" aria-pressed="false">AI infrastructure</button><button type="button" class="ins-chip" data-group="topic" data-val="finance" aria-pressed="false">AI in finance</button><button type="button" class="ins-chip" data-group="topic" data-val="society" aria-pressed="false">AI and society</button><button type="button" class="ins-chip" data-group="topic" data-val="physical" aria-pressed="false">Physical AI and robotics</button><button type="button" class="ins-chip" data-group="topic" data-val="engineering" aria-pressed="false">AI engineering</button><button type="button" class="ins-chip" data-group="topic" data-val="strategy" aria-pressed="false">AI strategy and industry</button><span class="ins-count" data-fmt="{n} items"></span></div>
+    </div>
+    <div class="insights-grid">
+        <article class="insight-card" data-ins-type="perspective" data-ins-topic="society">
+        <svg class="ins-cover" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="120" style="fill:var(--surface)"/><circle cx="166" cy="19" r="14" style="fill:var(--ai);opacity:0.16"/><rect x="267" y="63" width="26" height="26" rx="4" transform="rotate(29 267 63)" style="fill:none;stroke:var(--ai);stroke-width:2;opacity:0.42"/><line x1="25" y1="78" x2="58" y2="100" style="stroke:var(--ai);stroke-width:2;opacity:0.25"/><circle cx="207" cy="57" r="41" style="fill:var(--ai);opacity:0.22"/><rect x="229" y="63" width="45" height="45" rx="4" transform="rotate(9 229 63)" style="fill:none;stroke:var(--ai);stroke-width:2;opacity:0.54"/><line x1="247" y1="82" x2="292" y2="112" style="stroke:var(--ai);stroke-width:2;opacity:0.37"/><circle cx="177" cy="78" r="20" style="fill:var(--ai);opacity:0.22"/><rect x="0" y="116" width="320" height="4" style="fill:var(--ai)"/></svg>
+        <div class="ins-tags"><span class="ins-tag t">Perspective</span><span class="ins-tag">AI and society</span></div>
           <span class="insight-source">Perspective · AI &amp; Society</span>
           <h3>What Should Exams Measure in the AI Era? Why Testing Needs AI-Prohibited and AI-Permitted Tracks</h3>
           <p class="insight-summary">What university entrance and licensing exams should verify without AI and what with it, after smart glasses and generative AI entered Korea's exam halls.</p>
@@ -65,7 +71,9 @@
           </div>
           <span class="insight-date">2026</span>
         </article>
-        <article class="insight-card">
+        <article class="insight-card" data-ins-type="perspective" data-ins-topic="society">
+        <svg class="ins-cover" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="120" style="fill:var(--surface)"/><circle cx="47" cy="37" r="28" style="fill:var(--ai);opacity:0.22"/><rect x="150" y="105" width="66" height="66" rx="4" transform="rotate(13 150 105)" style="fill:none;stroke:var(--ai);stroke-width:2;opacity:0.30"/><line x1="57" y1="70" x2="192" y2="40" style="stroke:var(--ai);stroke-width:2;opacity:0.37"/><circle cx="191" cy="14" r="41" style="fill:var(--ai);opacity:0.16"/><rect x="213" y="92" width="35" height="35" rx="4" transform="rotate(27 213 92)" style="fill:none;stroke:var(--ai);stroke-width:2;opacity:0.48"/><line x1="197" y1="30" x2="272" y2="80" style="stroke:var(--ai);stroke-width:2;opacity:0.37"/><circle cx="134" cy="83" r="30" style="fill:var(--ai);opacity:0.34"/><rect x="0" y="116" width="320" height="4" style="fill:var(--ai)"/></svg>
+        <div class="ins-tags"><span class="ins-tag t">Perspective</span><span class="ins-tag">AI and society</span></div>
           <span class="insight-source">Perspective · AI &amp; Society</span>
           <h3>Welfare Without Applying: How Far Should AI Go? Automate Favourable Decisions, Keep People on Adverse Ones</h3>
           <p class="insight-summary">Principles for AI and data linkage as welfare moves from application-based to proactive provision: asymmetric automation, invisible exclusion and controlled linkage.</p>
@@ -74,7 +82,9 @@
           </div>
           <span class="insight-date">2026</span>
         </article>
-        <article class="insight-card">
+        <article class="insight-card" data-ins-type="brief" data-ins-topic="finance">
+        <svg class="ins-cover" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="120" style="fill:var(--surface)"/><circle cx="25" cy="45" r="25" style="fill:var(--strategy);opacity:0.10"/><rect x="245" y="57" width="42" height="42" rx="4" transform="rotate(30 245 57)" style="fill:none;stroke:var(--strategy);stroke-width:2;opacity:0.30"/><line x1="203" y1="31" x2="260" y2="69" style="stroke:var(--strategy);stroke-width:2;opacity:0.43"/><circle cx="196" cy="12" r="47" style="fill:var(--strategy);opacity:0.16"/><rect x="50" y="20" width="67" height="67" rx="4" transform="rotate(10 50 20)" style="fill:none;stroke:var(--strategy);stroke-width:2;opacity:0.30"/><line x1="21" y1="85" x2="87" y2="9" style="stroke:var(--strategy);stroke-width:2;opacity:0.31"/><circle cx="262" cy="49" r="19" style="fill:var(--strategy);opacity:0.22"/><rect x="0" y="116" width="320" height="4" style="fill:var(--strategy)"/></svg>
+        <div class="ins-tags"><span class="ins-tag t">Brief</span><span class="ins-tag">AI in finance</span></div>
           <span class="insight-source">Regulation Brief · AI in Finance</span>
           <h3>What Sets the Scope of Generative AI in Korean Financial Firms — Network Separation, Data Location, Pseudonymization and the Easing Timeline</h3>
           <p class="insight-summary">Scope-setting rules versus rules met through design and operations, read from the clauses of Korea's electronic finance supervisory regulation and FSC announcements as of December 2026.</p>
@@ -83,7 +93,9 @@
           </div>
           <span class="insight-date">2026</span>
         </article>
-        <article class="insight-card">
+        <article class="insight-card" data-ins-type="report" data-ins-topic="infra">
+        <svg class="ins-cover" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="120" style="fill:var(--surface)"/><circle cx="156" cy="73" r="15" style="fill:var(--finance);opacity:0.16"/><rect x="265" y="11" width="35" height="35" rx="4" transform="rotate(35 265 11)" style="fill:none;stroke:var(--finance);stroke-width:2;opacity:0.30"/><line x1="126" y1="20" x2="243" y2="98" style="stroke:var(--finance);stroke-width:2;opacity:0.31"/><circle cx="224" cy="49" r="38" style="fill:var(--finance);opacity:0.34"/><rect x="100" y="41" width="29" height="29" rx="4" transform="rotate(28 100 41)" style="fill:none;stroke:var(--finance);stroke-width:2;opacity:0.30"/><line x1="271" y1="61" x2="62" y2="15" style="stroke:var(--finance);stroke-width:2;opacity:0.31"/><circle cx="85" cy="49" r="31" style="fill:var(--finance);opacity:0.10"/><rect x="0" y="116" width="320" height="4" style="fill:var(--finance)"/></svg>
+        <div class="ins-tags"><span class="ins-tag t">Report</span><span class="ins-tag">AI infrastructure</span></div>
           <span class="insight-source">Industry Report · AI Infrastructure</span>
           <h3>NeoCloud Enterprise Data Storage — Market Structure, Cost Model and a Buyer&#39;s Decision Framework</h3>
           <p class="insight-summary">Cost of 1 PB, the egress break-even, the GPU-time value of performance and contract risks for CoreWeave and Nebius storage, calculated from public price lists and filings. Every figure carries a source.</p>
@@ -92,7 +104,9 @@
           </div>
           <span class="insight-date">2026</span>
         </article>
-        <article class="insight-card">
+        <article class="insight-card" data-ins-type="talk" data-ins-topic="physical">
+        <svg class="ins-cover" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="120" style="fill:var(--surface)"/><circle cx="247" cy="24" r="10" style="fill:var(--seal);opacity:0.22"/><rect x="275" y="35" width="75" height="75" rx="4" transform="rotate(40 275 35)" style="fill:none;stroke:var(--seal);stroke-width:2;opacity:0.30"/><line x1="123" y1="81" x2="216" y2="23" style="stroke:var(--seal);stroke-width:2;opacity:0.43"/><circle cx="29" cy="84" r="34" style="fill:var(--seal);opacity:0.34"/><rect x="240" y="51" width="54" height="54" rx="4" transform="rotate(14 240 51)" style="fill:none;stroke:var(--seal);stroke-width:2;opacity:0.30"/><line x1="52" y1="20" x2="151" y2="86" style="stroke:var(--seal);stroke-width:2;opacity:0.37"/><circle cx="211" cy="52" r="31" style="fill:var(--seal);opacity:0.16"/><rect x="0" y="116" width="320" height="4" style="fill:var(--seal)"/></svg>
+        <div class="ins-tags"><span class="ins-tag t">Talk</span><span class="ins-tag">Physical AI and robotics</span></div>
           <span class="insight-source">Invited Talk · Industrial AI Standardization Forum</span>
           <h3>The Need for Standards Seen Through Physical AI Use Cases</h3>
           <p class="insight-summary">Reconstructed from a technology seminar at the forum's general meeting: four shifts seen in logistics, manufacturing and mobility cases, standards that exist and standards still missing, and participation by Korean companies.</p>
@@ -102,7 +116,9 @@
           </div>
           <span class="insight-date">2026</span>
         </article>
-        <article class="insight-card">
+        <article class="insight-card" data-ins-type="talk" data-ins-topic="infra">
+        <svg class="ins-cover" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="120" style="fill:var(--surface)"/><circle cx="117" cy="87" r="21" style="fill:var(--seal);opacity:0.22"/><rect x="179" y="80" width="75" height="75" rx="4" transform="rotate(18 179 80)" style="fill:none;stroke:var(--seal);stroke-width:2;opacity:0.54"/><line x1="235" y1="52" x2="26" y2="6" style="stroke:var(--seal);stroke-width:2;opacity:0.25"/><circle cx="29" cy="28" r="11" style="fill:var(--seal);opacity:0.34"/><rect x="83" y="62" width="54" height="54" rx="4" transform="rotate(42 83 62)" style="fill:none;stroke:var(--seal);stroke-width:2;opacity:0.48"/><line x1="76" y1="32" x2="130" y2="68" style="stroke:var(--seal);stroke-width:2;opacity:0.31"/><circle cx="172" cy="41" r="17" style="fill:var(--seal);opacity:0.22"/><rect x="0" y="116" width="320" height="4" style="fill:var(--seal)"/></svg>
+        <div class="ins-tags"><span class="ins-tag t">Talk</span><span class="ins-tag">AI infrastructure</span></div>
           <span class="insight-source">Invited Seminar · KISTEP</span>
           <h3>The Economics, Engineering and Policy of AI Data Centers</h3>
           <p class="insight-summary">Reconstructed from a KISTEP technology seminar: demand is firm, the bottleneck is the data center as a system, and the time constants of that system do not match. Options for national R&amp;D planning.</p>
@@ -112,7 +128,9 @@
           </div>
           <span class="insight-date">2026</span>
         </article>
-        <article class="insight-card">
+        <article class="insight-card" data-ins-type="talk" data-ins-topic="infra">
+        <svg class="ins-cover" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="120" style="fill:var(--surface)"/><circle cx="91" cy="88" r="13" style="fill:var(--seal);opacity:0.16"/><rect x="86" y="21" width="37" height="37" rx="4" transform="rotate(40 86 21)" style="fill:none;stroke:var(--seal);stroke-width:2;opacity:0.36"/><line x1="87" y1="71" x2="228" y2="45" style="stroke:var(--seal);stroke-width:2;opacity:0.37"/><circle cx="243" cy="74" r="13" style="fill:var(--seal);opacity:0.28"/><rect x="60" y="42" width="53" height="53" rx="4" transform="rotate(43 60 42)" style="fill:none;stroke:var(--seal);stroke-width:2;opacity:0.30"/><line x1="256" y1="67" x2="71" y2="37" style="stroke:var(--seal);stroke-width:2;opacity:0.31"/><circle cx="142" cy="94" r="30" style="fill:var(--seal);opacity:0.22"/><rect x="0" y="116" width="320" height="4" style="fill:var(--seal)"/></svg>
+        <div class="ins-tags"><span class="ins-tag t">Talk</span><span class="ins-tag">AI infrastructure</span></div>
           <span class="insight-source">Invited Seminar · Bank of Korea</span>
           <h3>Where Is AI Infrastructure Demand Heading? — Bubble or Structural Shift</h3>
           <p class="insight-summary">Reconstructed from an invited Bank of Korea seminar: what hyperscaler capex really means, the inference/agent shift and memory demand, and Korean export implications.</p>
@@ -121,7 +139,9 @@
           </div>
           <span class="insight-date">2026</span>
         </article>
-        <article class="insight-card">
+        <article class="insight-card" data-ins-type="report" data-ins-topic="strategy">
+        <svg class="ins-cover" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="120" style="fill:var(--surface)"/><circle cx="114" cy="56" r="32" style="fill:var(--finance);opacity:0.34"/><rect x="274" y="109" width="18" height="18" rx="4" transform="rotate(14 274 109)" style="fill:none;stroke:var(--finance);stroke-width:2;opacity:0.54"/><line x1="228" y1="108" x2="31" y2="70" style="stroke:var(--finance);stroke-width:2;opacity:0.43"/><circle cx="208" cy="19" r="26" style="fill:var(--finance);opacity:0.28"/><rect x="214" y="35" width="58" height="58" rx="4" transform="rotate(1 214 35)" style="fill:none;stroke:var(--finance);stroke-width:2;opacity:0.54"/><line x1="143" y1="33" x2="245" y2="101" style="stroke:var(--finance);stroke-width:2;opacity:0.43"/><circle cx="236" cy="92" r="41" style="fill:var(--finance);opacity:0.16"/><rect x="0" y="116" width="320" height="4" style="fill:var(--finance)"/></svg>
+        <div class="ins-tags"><span class="ins-tag t">Report</span><span class="ins-tag">AI strategy and industry</span></div>
           <span class="insight-source">Deal Analysis · AI Value Chain</span>
           <h3>NVIDIA Buys Hugging Face — The Most Expensive Confession That Open Source Is AI’s Future</h3>
           <p class="insight-summary">$12.9B for ~$150M in revenue — over 80x. NVIDIA didn’t buy revenue; it bought the chokepoint of model distribution. Three motives and an enterprise checklist.</p>
@@ -130,7 +150,9 @@
           </div>
           <span class="insight-date">2026</span>
         </article>
-        <article class="insight-card">
+        <article class="insight-card" data-ins-type="report" data-ins-topic="infra">
+        <svg class="ins-cover" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="120" style="fill:var(--surface)"/><circle cx="109" cy="61" r="35" style="fill:var(--finance);opacity:0.34"/><rect x="32" y="10" width="30" height="30" rx="4" transform="rotate(25 32 10)" style="fill:none;stroke:var(--finance);stroke-width:2;opacity:0.42"/><line x1="218" y1="98" x2="293" y2="28" style="stroke:var(--finance);stroke-width:2;opacity:0.43"/><circle cx="23" cy="10" r="18" style="fill:var(--finance);opacity:0.28"/><rect x="180" y="81" width="18" height="18" rx="4" transform="rotate(16 180 81)" style="fill:none;stroke:var(--finance);stroke-width:2;opacity:0.30"/><line x1="99" y1="68" x2="204" y2="18" style="stroke:var(--finance);stroke-width:2;opacity:0.49"/><circle cx="255" cy="14" r="16" style="fill:var(--finance);opacity:0.10"/><rect x="0" y="116" width="320" height="4" style="fill:var(--finance)"/></svg>
+        <div class="ins-tags"><span class="ins-tag t">Report</span><span class="ins-tag">AI infrastructure</span></div>
           <span class="insight-source">Industry Report · AI Infrastructure</span>
           <h3>AGI Data Platforms — The Data War Behind the Model Race</h3>
           <p class="insight-summary">Meta’s 4.3B Scale AI deal, the rise of Surge and Mercor, and the value chain shifting from labeling to expert data and RL environments.</p>
@@ -139,7 +161,9 @@
           </div>
           <span class="insight-date">2026</span>
         </article>
-        <article class="insight-card">
+        <article class="insight-card" data-ins-type="report" data-ins-topic="infra">
+        <svg class="ins-cover" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="120" style="fill:var(--surface)"/><circle cx="204" cy="96" r="26" style="fill:var(--finance);opacity:0.34"/><rect x="217" y="41" width="53" height="53" rx="4" transform="rotate(12 217 41)" style="fill:none;stroke:var(--finance);stroke-width:2;opacity:0.42"/><line x1="114" y1="43" x2="162" y2="75" style="stroke:var(--finance);stroke-width:2;opacity:0.49"/><circle cx="236" cy="19" r="14" style="fill:var(--finance);opacity:0.16"/><rect x="77" y="101" width="48" height="48" rx="4" transform="rotate(6 77 101)" style="fill:none;stroke:var(--finance);stroke-width:2;opacity:0.42"/><line x1="50" y1="40" x2="170" y2="0" style="stroke:var(--finance);stroke-width:2;opacity:0.25"/><circle cx="224" cy="82" r="25" style="fill:var(--finance);opacity:0.34"/><rect x="0" y="116" width="320" height="4" style="fill:var(--finance)"/></svg>
+        <div class="ins-tags"><span class="ins-tag t">Report</span><span class="ins-tag">AI infrastructure</span></div>
           <span class="insight-source">Industry Report · AI Infrastructure</span>
           <h3>The AI Inference Market Landscape</h3>
           <p class="insight-summary">Two-thirds of AI compute now goes to inference. The Cerebras IPO, token economics, and the tiered market competing for AI’s recurring revenue.</p>
@@ -148,7 +172,9 @@
           </div>
           <span class="insight-date">2026</span>
         </article>
-        <article class="insight-card">
+        <article class="insight-card" data-ins-type="report" data-ins-topic="engineering">
+        <svg class="ins-cover" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="120" style="fill:var(--surface)"/><circle cx="112" cy="62" r="47" style="fill:var(--finance);opacity:0.22"/><rect x="140" y="25" width="48" height="48" rx="4" transform="rotate(24 140 25)" style="fill:none;stroke:var(--finance);stroke-width:2;opacity:0.30"/><line x1="208" y1="61" x2="280" y2="109" style="stroke:var(--finance);stroke-width:2;opacity:0.43"/><circle cx="244" cy="79" r="23" style="fill:var(--finance);opacity:0.34"/><rect x="44" y="27" width="45" height="45" rx="4" transform="rotate(7 44 27)" style="fill:none;stroke:var(--finance);stroke-width:2;opacity:0.54"/><line x1="230" y1="38" x2="24" y2="114" style="stroke:var(--finance);stroke-width:2;opacity:0.25"/><circle cx="252" cy="38" r="14" style="fill:var(--finance);opacity:0.22"/><rect x="0" y="116" width="320" height="4" style="fill:var(--finance)"/></svg>
+        <div class="ins-tags"><span class="ins-tag t">Report</span><span class="ins-tag">AI engineering</span></div>
           <span class="insight-source">Industry Report · Developer Tools</span>
           <h3>AI Code Generation &amp; Developer Workflow — Software Development, Rebuilt</h3>
           <p class="insight-summary">The Copilot–Cursor–Claude Code triopoly and the structural shift from autocomplete to agent-centric development.</p>
@@ -157,7 +183,9 @@
           </div>
           <span class="insight-date">2026</span>
         </article>
-        <article class="insight-card">
+        <article class="insight-card" data-ins-type="report" data-ins-topic="physical">
+        <svg class="ins-cover" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="120" style="fill:var(--surface)"/><circle cx="173" cy="14" r="30" style="fill:var(--finance);opacity:0.28"/><rect x="67" y="58" width="22" height="22" rx="4" transform="rotate(29 67 58)" style="fill:none;stroke:var(--finance);stroke-width:2;opacity:0.42"/><line x1="169" y1="34" x2="310" y2="8" style="stroke:var(--finance);stroke-width:2;opacity:0.49"/><circle cx="271" cy="20" r="13" style="fill:var(--finance);opacity:0.16"/><rect x="184" y="37" width="32" height="32" rx="4" transform="rotate(24 184 37)" style="fill:none;stroke:var(--finance);stroke-width:2;opacity:0.54"/><line x1="28" y1="103" x2="121" y2="45" style="stroke:var(--finance);stroke-width:2;opacity:0.43"/><circle cx="218" cy="73" r="24" style="fill:var(--finance);opacity:0.28"/><rect x="0" y="116" width="320" height="4" style="fill:var(--finance)"/></svg>
+        <div class="ins-tags"><span class="ins-tag t">Report</span><span class="ins-tag">Physical AI and robotics</span></div>
           <span class="insight-source">Industry Report · Robotics</span>
           <h3>Korean Collaborative Robot Market &amp; Competitive Landscape</h3>
           <p class="insight-summary">Competitive assessment of Doosan, Rainbow, Neuromeka, and HD Hyundai — plus the structural forces of Chinese price pressure and the humanoid pivot.</p>
@@ -166,7 +194,9 @@
           </div>
           <span class="insight-date">2026</span>
         </article>
-        <article class="insight-card">
+        <article class="insight-card" data-ins-type="brief" data-ins-topic="finance">
+        <svg class="ins-cover" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="120" style="fill:var(--surface)"/><circle cx="45" cy="84" r="41" style="fill:var(--strategy);opacity:0.10"/><rect x="80" y="71" width="54" height="54" rx="4" transform="rotate(35 80 71)" style="fill:none;stroke:var(--strategy);stroke-width:2;opacity:0.30"/><line x1="32" y1="21" x2="92" y2="61" style="stroke:var(--strategy);stroke-width:2;opacity:0.37"/><circle cx="149" cy="52" r="36" style="fill:var(--strategy);opacity:0.34"/><rect x="100" y="58" width="43" height="43" rx="4" transform="rotate(29 100 58)" style="fill:none;stroke:var(--strategy);stroke-width:2;opacity:0.30"/><line x1="191" y1="52" x2="248" y2="90" style="stroke:var(--strategy);stroke-width:2;opacity:0.31"/><circle cx="136" cy="32" r="19" style="fill:var(--strategy);opacity:0.16"/><rect x="0" y="116" width="320" height="4" style="fill:var(--strategy)"/></svg>
+        <div class="ins-tags"><span class="ins-tag t">Brief</span><span class="ins-tag">AI in finance</span></div>
           <span class="insight-source">AI-driven Finance · Insight Deck</span>
           <h3>The Financial Super Agent — From UI Native to Agent Native</h3>
           <p class="insight-summary">As leverage shifts from menu-and-button super apps to AI agents acting on customer intent, financial groups face both the risk of becoming back-end suppliers and the opportunity to build a unified intelligent touchpoint. Deck in Korean.</p>
@@ -177,7 +207,9 @@
           </div>
           <span class="insight-date">2026</span>
         </article>
-        <article class="insight-card">
+        <article class="insight-card" data-ins-type="deepdive" data-ins-topic="engineering">
+        <svg class="ins-cover" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="120" style="fill:var(--surface)"/><circle cx="108" cy="105" r="40" style="fill:var(--ai);opacity:0.28"/><rect x="238" y="15" width="58" height="58" rx="4" transform="rotate(26 238 15)" style="fill:none;stroke:var(--ai);stroke-width:2;opacity:0.48"/><line x1="44" y1="82" x2="137" y2="24" style="stroke:var(--ai);stroke-width:2;opacity:0.49"/><circle cx="154" cy="41" r="25" style="fill:var(--ai);opacity:0.34"/><rect x="46" y="16" width="22" height="22" rx="4" transform="rotate(15 46 16)" style="fill:none;stroke:var(--ai);stroke-width:2;opacity:0.36"/><line x1="226" y1="108" x2="5" y2="54" style="stroke:var(--ai);stroke-width:2;opacity:0.31"/><circle cx="90" cy="18" r="45" style="fill:var(--ai);opacity:0.10"/><rect x="0" y="116" width="320" height="4" style="fill:var(--ai)"/></svg>
+        <div class="ins-tags"><span class="ins-tag t">Deep dive</span><span class="ins-tag">AI engineering</span></div>
           <span class="insight-source">Open-Weight AI · Deep Dive</span>
           <h3>Kimi K3 — What Happens to the Industry When Frontier AI Goes Open</h3>
           <p class="insight-summary">Inside the largest open-weight model ever released — 2.8 trillion parameters — and the economics of “free models that cost money to run.”</p>
@@ -187,7 +219,9 @@
           </div>
           <span class="insight-date">2026</span>
         </article>
-        <article class="insight-card">
+        <article class="insight-card" data-ins-type="brief" data-ins-topic="engineering">
+        <svg class="ins-cover" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="120" style="fill:var(--surface)"/><circle cx="225" cy="98" r="31" style="fill:var(--strategy);opacity:0.10"/><rect x="100" y="103" width="26" height="26" rx="4" transform="rotate(17 100 103)" style="fill:none;stroke:var(--strategy);stroke-width:2;opacity:0.30"/><line x1="176" y1="108" x2="317" y2="82" style="stroke:var(--strategy);stroke-width:2;opacity:0.31"/><circle cx="263" cy="59" r="13" style="fill:var(--strategy);opacity:0.28"/><rect x="127" y="46" width="48" height="48" rx="4" transform="rotate(43 127 46)" style="fill:none;stroke:var(--strategy);stroke-width:2;opacity:0.42"/><line x1="246" y1="24" x2="303" y2="62" style="stroke:var(--strategy);stroke-width:2;opacity:0.31"/><circle cx="222" cy="74" r="37" style="fill:var(--strategy);opacity:0.22"/><rect x="0" y="116" width="320" height="4" style="fill:var(--strategy)"/></svg>
+        <div class="ins-tags"><span class="ins-tag t">Brief</span><span class="ins-tag">AI engineering</span></div>
           <span class="insight-source">AI Knowledge Management · Tech Brief</span>
           <h3>LLM Wiki — When AI Writes Its Own Wiki, Knowledge Compounds</h3>
           <p class="insight-summary">Beyond RAG’s start-from-scratch retrieval: a knowledge-management paradigm where AI maintains its own wiki, with five practical use cases.</p>
@@ -197,7 +231,9 @@
           </div>
           <span class="insight-date">2026</span>
         </article>
-        <article class="insight-card">
+        <article class="insight-card" data-ins-type="deepdive" data-ins-topic="physical">
+        <svg class="ins-cover" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="120" style="fill:var(--surface)"/><circle cx="181" cy="26" r="25" style="fill:var(--ai);opacity:0.16"/><rect x="211" y="74" width="21" height="21" rx="4" transform="rotate(22 211 74)" style="fill:none;stroke:var(--ai);stroke-width:2;opacity:0.36"/><line x1="274" y1="103" x2="5" y2="17" style="stroke:var(--ai);stroke-width:2;opacity:0.49"/><circle cx="147" cy="13" r="43" style="fill:var(--ai);opacity:0.22"/><rect x="132" y="57" width="48" height="48" rx="4" transform="rotate(16 132 57)" style="fill:none;stroke:var(--ai);stroke-width:2;opacity:0.42"/><line x1="222" y1="65" x2="306" y2="1" style="stroke:var(--ai);stroke-width:2;opacity:0.37"/><circle cx="61" cy="89" r="46" style="fill:var(--ai);opacity:0.16"/><rect x="0" y="116" width="320" height="4" style="fill:var(--ai)"/></svg>
+        <div class="ins-tags"><span class="ins-tag t">Deep dive</span><span class="ins-tag">Physical AI and robotics</span></div>
           <span class="insight-source">Physical AI · Explained</span>
           <h3>Physical AI — When AI Leaves the Screen and Enters the Real World</h3>
           <p class="insight-summary">ChatGPT explains how to make coffee. Physical AI actually makes it. The technology poised to transform $50T in physical industries, explained simply.</p>
@@ -206,7 +242,9 @@
           </div>
           <span class="insight-date">2026</span>
         </article>
-        <article class="insight-card">
+        <article class="insight-card" data-ins-type="deepdive" data-ins-topic="engineering">
+        <svg class="ins-cover" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="120" style="fill:var(--surface)"/><circle cx="26" cy="13" r="14" style="fill:var(--ai);opacity:0.16"/><rect x="37" y="43" width="24" height="24" rx="4" transform="rotate(6 37 43)" style="fill:none;stroke:var(--ai);stroke-width:2;opacity:0.42"/><line x1="275" y1="46" x2="60" y2="116" style="stroke:var(--ai);stroke-width:2;opacity:0.25"/><circle cx="29" cy="101" r="33" style="fill:var(--ai);opacity:0.34"/><rect x="161" y="66" width="34" height="34" rx="4" transform="rotate(13 161 66)" style="fill:none;stroke:var(--ai);stroke-width:2;opacity:0.36"/><line x1="87" y1="62" x2="186" y2="8" style="stroke:var(--ai);stroke-width:2;opacity:0.37"/><circle cx="76" cy="31" r="46" style="fill:var(--ai);opacity:0.16"/><rect x="0" y="116" width="320" height="4" style="fill:var(--ai)"/></svg>
+        <div class="ins-tags"><span class="ins-tag t">Deep dive</span><span class="ins-tag">AI engineering</span></div>
           <span class="insight-source">AI Engineering · IITP Weekly Tech Trends</span>
           <h3>Harness Engineering — It's the System, Not the Model, That Makes the Agent</h3>
           <p class="insight-summary">OpenAI's 1M-line experiment, LangChain's 25-rank leap. The real key to AI agent performance is the harness, not the model.</p>
@@ -216,7 +254,9 @@
           </div>
           <span class="insight-date">2026</span>
         </article>
-        <article class="insight-card">
+        <article class="insight-card" data-ins-type="deepdive" data-ins-topic="infra">
+        <svg class="ins-cover" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="120" style="fill:var(--surface)"/><circle cx="259" cy="13" r="39" style="fill:var(--ai);opacity:0.34"/><rect x="44" y="67" width="32" height="32" rx="4" transform="rotate(24 44 67)" style="fill:none;stroke:var(--ai);stroke-width:2;opacity:0.54"/><line x1="212" y1="57" x2="299" y2="115" style="stroke:var(--ai);stroke-width:2;opacity:0.37"/><circle cx="207" cy="58" r="16" style="fill:var(--ai);opacity:0.22"/><rect x="44" y="43" width="30" height="30" rx="4" transform="rotate(13 44 43)" style="fill:none;stroke:var(--ai);stroke-width:2;opacity:0.54"/><line x1="149" y1="88" x2="284" y2="58" style="stroke:var(--ai);stroke-width:2;opacity:0.49"/><circle cx="155" cy="83" r="20" style="fill:var(--ai);opacity:0.10"/><rect x="0" y="116" width="320" height="4" style="fill:var(--ai)"/></svg>
+        <div class="ins-tags"><span class="ins-tag t">Deep dive</span><span class="ins-tag">AI infrastructure</span></div>
           <span class="insight-source">AI Infrastructure · IITP Weekly Tech Trends</span>
           <h3>TurboQuant — Rewriting the AI Memory Equation</h3>
           <p class="insight-summary">How Google's KV cache compression works, and its ripple effects across the AI value chain — from semiconductors to on-device AI.</p>
@@ -226,7 +266,9 @@
           </div>
           <span class="insight-date">2026</span>
         </article>
-        <article class="insight-card">
+        <article class="insight-card" data-ins-type="report" data-ins-topic="physical">
+        <svg class="ins-cover" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="120" style="fill:var(--surface)"/><circle cx="51" cy="22" r="22" style="fill:var(--finance);opacity:0.16"/><rect x="204" y="50" width="58" height="58" rx="4" transform="rotate(39 204 50)" style="fill:none;stroke:var(--finance);stroke-width:2;opacity:0.54"/><line x1="209" y1="48" x2="15" y2="12" style="stroke:var(--finance);stroke-width:2;opacity:0.49"/><circle cx="61" cy="28" r="28" style="fill:var(--finance);opacity:0.16"/><rect x="104" y="36" width="19" height="19" rx="4" transform="rotate(12 104 36)" style="fill:none;stroke:var(--finance);stroke-width:2;opacity:0.54"/><line x1="179" y1="76" x2="308" y2="42" style="stroke:var(--finance);stroke-width:2;opacity:0.49"/><circle cx="135" cy="104" r="41" style="fill:var(--finance);opacity:0.10"/><rect x="0" y="116" width="320" height="4" style="fill:var(--finance)"/></svg>
+        <div class="ins-tags"><span class="ins-tag t">Report</span><span class="ins-tag">Physical AI and robotics</span></div>
           <span class="insight-source">CES 2026 · Field Report</span>
           <h3>The Age of Physical AI — CES 2026 Field Report</h3>
           <p class="insight-summary">AI has left the screen and entered the physical world. NVIDIA Physical AI, Zoox robotaxi ride, and an expert's analysis of industrial implications.</p>
@@ -235,7 +277,9 @@
           </div>
           <span class="insight-date">2026</span>
         </article>
-        <article class="insight-card">
+        <article class="insight-card" data-ins-type="contribution" data-ins-topic="strategy">
+        <svg class="ins-cover" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="120" style="fill:var(--surface)"/><circle cx="248" cy="33" r="15" style="fill:var(--muted);opacity:0.28"/><rect x="236" y="104" width="19" height="19" rx="4" transform="rotate(20 236 104)" style="fill:none;stroke:var(--muted);stroke-width:2;opacity:0.36"/><line x1="37" y1="78" x2="154" y2="36" style="stroke:var(--muted);stroke-width:2;opacity:0.37"/><circle cx="29" cy="72" r="24" style="fill:var(--muted);opacity:0.34"/><rect x="85" y="70" width="51" height="51" rx="4" transform="rotate(33 85 70)" style="fill:none;stroke:var(--muted);stroke-width:2;opacity:0.30"/><line x1="30" y1="90" x2="159" y2="56" style="stroke:var(--muted);stroke-width:2;opacity:0.25"/><circle cx="95" cy="14" r="39" style="fill:var(--muted);opacity:0.10"/><rect x="0" y="116" width="320" height="4" style="fill:var(--muted)"/></svg>
+        <div class="ins-tags"><span class="ins-tag t">Published elsewhere</span><span class="ins-tag">AI strategy and industry</span></div>
           <span class="insight-source">Dong-A Business Review (DBR)</span>
           <h3>The Rise of Neuro-Symbolic AI — 'Socratic AI' That Reasons and Explains</h3>
           <p class="insight-summary">Analyzing the emergence of a next-generation AI paradigm that goes beyond deep learning with logical reasoning and explainability, and its industrial implications.</p>
@@ -245,7 +289,9 @@
           </div>
           <span class="insight-date">2025</span>
         </article>
-        <article class="insight-card">
+        <article class="insight-card" data-ins-type="contribution" data-ins-topic="physical">
+        <svg class="ins-cover" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="120" style="fill:var(--surface)"/><circle cx="268" cy="16" r="35" style="fill:var(--muted);opacity:0.28"/><rect x="102" y="104" width="61" height="61" rx="4" transform="rotate(11 102 104)" style="fill:none;stroke:var(--muted);stroke-width:2;opacity:0.42"/><line x1="137" y1="98" x2="251" y2="54" style="stroke:var(--muted);stroke-width:2;opacity:0.37"/><circle cx="158" cy="54" r="24" style="fill:var(--muted);opacity:0.28"/><rect x="76" y="24" width="34" height="34" rx="4" transform="rotate(26 76 24)" style="fill:none;stroke:var(--muted);stroke-width:2;opacity:0.36"/><line x1="159" y1="41" x2="267" y2="113" style="stroke:var(--muted);stroke-width:2;opacity:0.49"/><circle cx="234" cy="21" r="43" style="fill:var(--muted);opacity:0.34"/><rect x="0" y="116" width="320" height="4" style="fill:var(--muted)"/></svg>
+        <div class="ins-tags"><span class="ins-tag t">Published elsewhere</span><span class="ins-tag">Physical AI and robotics</span></div>
           <span class="insight-source">KOITA Technology &amp; Innovation · Special Issue</span>
           <h3>Innovation in Logistics &amp; Retail Through Artificial Intelligence</h3>
           <p class="insight-summary">How AI is transforming supply chain management, demand forecasting, and delivery optimization — with industry case studies.</p>
@@ -254,7 +300,9 @@
           </div>
           <span class="insight-date">2024</span>
         </article>
-        <article class="insight-card">
+        <article class="insight-card" data-ins-type="contribution" data-ins-topic="strategy">
+        <svg class="ins-cover" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="120" style="fill:var(--surface)"/><circle cx="201" cy="85" r="11" style="fill:var(--muted);opacity:0.16"/><rect x="58" y="46" width="46" height="46" rx="4" transform="rotate(30 58 46)" style="fill:none;stroke:var(--muted);stroke-width:2;opacity:0.48"/><line x1="125" y1="47" x2="167" y2="75" style="stroke:var(--muted);stroke-width:2;opacity:0.25"/><circle cx="265" cy="109" r="44" style="fill:var(--muted);opacity:0.10"/><rect x="230" y="105" width="22" height="22" rx="4" transform="rotate(30 230 105)" style="fill:none;stroke:var(--muted);stroke-width:2;opacity:0.30"/><line x1="141" y1="58" x2="204" y2="100" style="stroke:var(--muted);stroke-width:2;opacity:0.31"/><circle cx="42" cy="61" r="11" style="fill:var(--muted);opacity:0.22"/><rect x="0" y="116" width="320" height="4" style="fill:var(--muted)"/></svg>
+        <div class="ins-tags"><span class="ins-tag t">Published elsewhere</span><span class="ins-tag">AI strategy and industry</span></div>
           <span class="insight-source">DT Quarterly</span>
           <h3>Creative Inspiration from AI and the Escape from Monotonous Labor</h3>
           <p class="insight-summary">Digital transformation cases in the media and art industries — AI applications for content creation by CJ OliveNetworks AI Research Lab and Virtual Human Lab.</p>
@@ -333,5 +381,7 @@
       targets.forEach(function (el) { observer.observe(el); });
     });
   </script>
+<script>(function(){var st={type:'all',topic:'all'};function apply(){var n=0;document.querySelectorAll('[data-ins-type]').forEach(function(c){var ok=(st.type==='all'||c.getAttribute('data-ins-type')===st.type)&&(st.topic==='all'||c.getAttribute('data-ins-topic')===st.topic);if(ok){c.removeAttribute('data-ins-hidden');n++;}else{c.setAttribute('data-ins-hidden','');}});var k=document.querySelector('.ins-count');if(k)k.textContent=k.getAttribute('data-fmt').replace('{n}',n);}
+document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('.ins-chip'):null;if(!b)return;var g=b.getAttribute('data-group');st[g]=b.getAttribute('data-val');document.querySelectorAll('.ins-chip[data-group="'+g+'"]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});apply();if(typeof gtag==='function')gtag('event','insight_filter',{group:g,value:st[g]});});document.addEventListener('DOMContentLoaded',apply);})();</script>
 </body>
 </html>
