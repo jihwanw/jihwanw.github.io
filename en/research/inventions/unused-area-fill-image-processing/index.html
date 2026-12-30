@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XW0TCQDB5V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XW0TCQDB5V');
+  </script>
+  <meta charset="UTF-8">
+  <script>(function(){var a=['jihwan.woo','gmail.com'].join('@');window.__mailAddr=a;document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-mail]'):null;if(t){e.preventDefault();var s=t.getAttribute('data-mail');location.href='mailto:'+a+(s?'?subject='+s:'');return;}var c=e.target.closest?e.target.closest('[data-copy-mail]'):null;if(!c)return;var o=c.getAttribute('data-label-orig')||c.textContent;c.setAttribute('data-label-orig',o);var f=function(ok){c.textContent=ok?(c.getAttribute('data-label-done')||'OK'):a;setTimeout(function(){c.textContent=o;},ok?2000:6000);};if(typeof gtag==='function')gtag('event','contact_click',{link_location:c.getAttribute('data-link-location')||'copy'});if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(a).then(function(){f(true);},function(){f(false);});}else{f(false);}});})();</script>
+  <script>(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('.theme-toggle'):null;if(!b)return;var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}if(typeof gtag==='function')gtag('event','theme_toggle',{theme:n});});})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find the empty areas in two pictures of the same time, and fill them with matched values | Invention | Woo &amp; Company</title>
+  <meta name="description" content="An image processing device and method that finds unused areas in two pictures sharing the same time information and replaces them with fill values.">
+  <meta property="og:title" content="Find the empty areas in two pictures of the same time, and fill them with matched values">
+  <meta property="og:description" content="An image processing device and method that finds unused areas in two pictures sharing the same time information and replaces them with fill values.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jihwanw.github.io/en/research/inventions/unused-area-fill-image-processing/">
+  <meta property="og:image" content="https://jihwanw.github.io/assets/images/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://jihwanw.github.io/en/research/inventions/unused-area-fill-image-processing/">
+  <link rel="alternate" hreflang="ko" href="https://jihwanw.github.io/research/inventions/unused-area-fill-image-processing/">
+  <link rel="alternate" hreflang="en" href="https://jihwanw.github.io/en/research/inventions/unused-area-fill-image-processing/">
+  <link rel="alternate" hreflang="x-default" href="https://jihwanw.github.io/research/guard-image-retrieval/">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/brand/seal.svg">
+  <link rel="stylesheet" href="../../../../assets/css/style.css">
+
+  <style>
+    .inv-wrap { max-width: 860px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+    .inv-hero { max-width: 860px; margin: 0 auto; padding: 7.5rem 1.5rem 1.5rem; }
+    .inv-hero h1 { font-family: var(--font-display); font-size: 2.3rem; line-height: 1.3; letter-spacing: -.02em; margin: .6rem 0 1rem; }
+    .inv-kicker { font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ai); }
+    .inv-one { color: var(--muted); font-size: 1.05rem; line-height: 1.8; margin: 0; }
+    .inv-meta { color: var(--muted); font-size: .82rem; margin-top: .8rem; }
+    figure.inv-figure { margin: 2rem 0 2.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem; }
+    .inv-fig { width: 100%; height: auto; display: block; }
+    figure.inv-figure figcaption { color: var(--muted); font-size: .8rem; line-height: 1.6; margin-top: .6rem; }
+    .inv-wrap h2 { font-family: var(--font-display); font-size: 1.35rem; margin: 2.4rem 0 .9rem; padding-bottom: .4rem; border-bottom: 2px solid var(--ai-border); }
+    .inv-wrap p { color: var(--muted); line-height: 1.9; font-size: .96rem; }
+    .inv-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: .8rem; }
+    .inv-steps li { display: grid; grid-template-columns: 2.2rem 1fr; gap: .9rem; align-items: start; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.1rem; }
+    .inv-steps .n { width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--ai); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+    .inv-steps h3 { font-size: 1rem; margin: 0 0 .25rem; }
+    .inv-steps p { margin: 0; font-size: .9rem; line-height: 1.75; }
+    .inv-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    .inv-table th, .inv-table td { text-align: left; padding: .65rem .6rem; border-bottom: 1px solid var(--border); }
+    .inv-table th { font-size: .78rem; color: var(--text); border-bottom: 2px solid var(--ai-border); }
+    .inv-table td { color: var(--muted); white-space: nowrap; }
+    .inv-table a { color: var(--ai); text-decoration: none; font-weight: 600; }
+    .inv-note { font-size: .78rem !important; opacity: .8; }
+    .back-home { display: inline-block; color: var(--ai); text-decoration: none; font-size: .88rem; margin-bottom: 1rem; }
+    @media (max-width: 560px) { .inv-hero h1 { font-size: 1.7rem; } .inv-table td { white-space: normal; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="../../../../en/index.html" class="nav-brand"><img class="seal-img" src="/assets/images/brand/seal.svg" alt="禹" width="28" height="28"><span class="brand-name">Woo &amp; Company</span></a>
+      <a href="../../../../en/insights/index.html" class="nav-link">Insights</a>
+      <a href="../../../../en/research/index.html" class="nav-link">Research</a>
+      <a href="../../../../en/expertise/index.html" class="nav-link">Expertise</a>
+      <a href="../../../../en/speaking/index.html" class="nav-link">Speaking</a>
+      <a href="../../../../en/about/index.html" class="nav-link">About</a>
+      <span class="nav-divider"></span>
+      <a href="../../../../research/inventions/unused-area-fill-image-processing/index.html" class="nav-link nav-lang">KR</a>
+      <button type="button" class="theme-toggle" aria-label="Toggle theme"><span class="ic-moon" aria-hidden="true">☾</span><span class="ic-sun" aria-hidden="true">☀</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="inv-hero">
+      <a href="../../../../en/patents/index.html" class="back-home">← Back to the patent list</a><br>
+      <span class="inv-kicker">3D point cloud compression · #3</span>
+      <h1>Find the empty areas in two pictures of the same time, and fill them with matched values</h1>
+      <p class="inv-one">An image processing device and method that finds unused areas in two pictures sharing the same time information and replaces them with fill values.</p>
+      <p class="inv-meta">Applicant: Samsung Electronics · 3 granted patent(s)</p>
+    </section>
+    <article class="inv-wrap">
+      <figure class="inv-figure"><svg class="inv-fig" viewBox="0 0 960 330" role="img" aria-label="Concept diagram: Two pictures → Find the unused areas → Compute fill values → Replace → Converted pictures" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ai)"/></marker></defs><rect x="20" y="120" width="130" height="90" rx="8" style="fill:var(--surface);stroke:var(--border);stroke-width:1.5"/><text x="85" y="160" text-anchor="middle" style="fill:var(--text);font-size:13px;font-weight:600;font-family:var(--font)">Two pictures</text><text x="85" y="182" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400;font-family:var(--font)">Input</text><rect x="200" y="105" width="170" height="120" rx="10" style="fill:var(--ai-bg);stroke:var(--ai);stroke-width:2"/><circle cx="285" cy="105" r="17" style="fill:var(--ai)"/><text x="285" y="111" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:700;font-family:var(--font)">1</text><text x="285" y="160" text-anchor="middle" style="fill:var(--text);font-size:14px;font-weight:700;font-family:var(--font)">Find the unused</text><text x="285" y="181" text-anchor="middle" style="fill:var(--text);font-size:14px;font-weight:700;font-family:var(--font)">areas</text><rect x="400" y="105" width="170" height="120" rx="10" style="fill:var(--ai-bg);stroke:var(--ai);stroke-width:2"/><circle cx="485" cy="105" r="17" style="fill:var(--ai)"/><text x="485" y="111" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:700;font-family:var(--font)">2</text><text x="485" y="160" text-anchor="middle" style="fill:var(--text);font-size:14px;font-weight:700;font-family:var(--font)">Compute fill</text><text x="485" y="181" text-anchor="middle" style="fill:var(--text);font-size:14px;font-weight:700;font-family:var(--font)">values</text><rect x="600" y="105" width="170" height="120" rx="10" style="fill:var(--ai-bg);stroke:var(--ai);stroke-width:2"/><circle cx="685" cy="105" r="17" style="fill:var(--ai)"/><text x="685" y="111" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:700;font-family:var(--font)">3</text><text x="685" y="170" text-anchor="middle" style="fill:var(--text);font-size:14px;font-weight:700;font-family:var(--font)">Replace</text><line x1="152" y1="165" x2="196" y2="165" style="stroke:var(--ai);stroke-width:2.2" marker-end="url(#ar)"/><line x1="372" y1="165" x2="396" y2="165" style="stroke:var(--ai);stroke-width:2.2" marker-end="url(#ar)"/><line x1="572" y1="165" x2="596" y2="165" style="stroke:var(--ai);stroke-width:2.2" marker-end="url(#ar)"/><line x1="772" y1="165" x2="796" y2="165" style="stroke:var(--ai);stroke-width:2.2" marker-end="url(#ar)"/><rect x="800" y="120" width="0" height="0"/><rect x="800" y="120" width="140" height="90" rx="8" style="fill:var(--strategy-bg);stroke:var(--strategy);stroke-width:2"/><text x="870" y="160" text-anchor="middle" style="fill:var(--strategy);font-size:10.5px;font-weight:700;font-family:var(--font)">Converted pictures</text><text x="870" y="182" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400;font-family:var(--font)">Output</text></svg><figcaption>Figure. Concept diagram: Two pictures → Find the unused areas → Compute fill values → Replace → Converted pictures</figcaption></figure>
+      <h2>What problem does it solve?</h2>
+      <p>When 3D data such as a point cloud is unfolded into 2D images, the images contain empty areas with no real information, and how they are filled affects compression. The invention converts these areas by dilation. The Korean patent in the same family describes classifying pictures into groups by conditions and processing them step by step.</p>
+      <h2>How does it work?</h2>
+      <ol class="inv-steps"><li><span class="n">1</span><div><h3>Find the unused areas</h3><p>Unused areas are identified in a first and a second picture that share the same time information.</p></div></li><li><span class="n">2</span><div><h3>Compute fill values</h3><p>Fill values for both areas are computed from values taken from the two unused areas.</p></div></li><li><span class="n">3</span><div><h3>Replace</h3><p>The unused areas are replaced with the fill values, giving two converted pictures.</p></div></li></ol>
+      <h2>Why does it matter for AI now?</h2>
+      <p>Filling the empty areas of paired images together, rather than one by one, keeps the pair consistent. It is a small step that shapes quality when 3D data is handled with video technology.</p>
+      <h2>Granted patents for this invention</h2>
+      <table class="inv-table"><thead><tr><th>Number</th><th>Country</th><th>Grant date</th></tr></thead><tbody><tr><td><a href="https://patents.google.com/patent/EP3767959B1/en" target="_blank" rel="noopener" onclick="gtag('event','patent_click',{patent:'EP3767959B1',page_path:location.pathname})">EP3767959B1</a></td><td>Europe (EP)</td><td>2024-04-03</td></tr><tr><td><a href="https://patents.google.com/patent/KR102503743B1/en" target="_blank" rel="noopener" onclick="gtag('event','patent_click',{patent:'KR102503743B1',page_path:location.pathname})">KR102503743B1</a></td><td>Korea</td><td>2023-02-28</td></tr><tr><td><a href="https://patents.google.com/patent/US11328453B2/en" target="_blank" rel="noopener" onclick="gtag('event','patent_click',{patent:'US11328453B2',page_path:location.pathname})">US11328453B2</a></td><td>United States</td><td>2022-05-10</td></tr></tbody></table>
+      <p class="inv-note">The explanation paraphrases the public Google Patents abstract of each patent; the scope of rights is defined by the claims. The concept diagram was drawn new to aid understanding.</p>
+      <p><a class="back-home" href="../../../../en/patents/index.html">See the full list of granted patents →</a></p>
+    </article>
+  </main>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Find the empty areas in two pictures of the same time, and fill them with matched values", "description": "An image processing device and method that finds unused areas in two pictures sharing the same time information and replaces them with fill values.", "inLanguage": "en", "url": "https://jihwanw.github.io/en/research/inventions/unused-area-fill-image-processing/", "author": {"@type": "Person", "name": "Jihwan Woo", "url": "https://jihwanw.github.io/"}, "about": [{"@type": "CreativeWork", "name": "EP3767959B1", "url": "https://patents.google.com/patent/EP3767959B1/en"}, {"@type": "CreativeWork", "name": "KR102503743B1", "url": "https://patents.google.com/patent/KR102503743B1/en"}, {"@type": "CreativeWork", "name": "US11328453B2", "url": "https://patents.google.com/patent/US11328453B2/en"}]}</script>
+  <footer>
+    <p><span class="brand-foot">Woo &amp; Company</span> · © 2026 Jihwan Woo</p>
+  <p style="margin-top:.4rem;">A plain-language summary written in a personal capacity; it does not represent any affiliated organization.</p>
+  </footer>
+</body>
+</html>
