@@ -570,3 +570,9 @@ html[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
 .seal-img { width: 1.75rem; height: 1.75rem; display: block; border-radius: 3px; }
 
 button.contact-btn { background: none; font-family: inherit; cursor: pointer; }
+
+/* ---- unified sub-page header (2026-12-30) ---- */
+header .subnav { display: flex; justify-content: center; flex-wrap: wrap; gap: .3rem 1.2rem; margin-top: .55rem; padding-top: .5rem; border-top: 1px solid var(--border); }
+header .subnav a { color: var(--muted); text-decoration: none; font-size: .8rem; white-space: nowrap; }
+header .subnav a:hover { color: var(--ai); }
+body:has(header .subnav) main { padding-top: 2.6rem; }
