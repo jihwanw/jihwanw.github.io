@@ -610,3 +610,16 @@ body:has(header .subnav) main { padding-top: 2.6rem; }
 .spk-ask p { color: var(--muted); max-width: 640px; margin: 0 auto 1.2rem; line-height: 1.75; }
 @media (max-width: 900px) { .spk-topics { grid-template-columns: repeat(2, 1fr); } .spk-formats { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .spk-topics, .spk-formats { grid-template-columns: 1fr; } }
+
+/* ---- disciplines block (2026-12-30) ---- */
+.disc { max-width: 1040px; margin: 0 auto 1rem; padding: 0 1.5rem; }
+.disc h2 { font-family: var(--font-display); font-size: 1.45rem; margin: 1.5rem 0 .7rem; }
+.disc > p { color: var(--muted); line-height: 1.85; max-width: 820px; margin: 0 0 1.2rem; }
+.disc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.disc-card { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--ai); border-radius: 0 0 10px 10px; padding: 1.1rem 1.2rem; }
+.disc-card h3 { font-size: 1.05rem; margin: 0 0 .4rem; }
+.disc-card .deg { font-size: .82rem; color: var(--text); line-height: 1.6; margin: 0 0 .6rem; }
+.disc-card .use { font-size: .82rem; color: var(--muted); line-height: 1.6; margin: 0; }
+.disc-note { font-size: .78rem; color: var(--muted); margin: .8rem 0 0; }
+@media (max-width: 900px) { .disc-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .disc-grid { grid-template-columns: 1fr; } }
