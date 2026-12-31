@@ -623,3 +623,12 @@ body:has(header .subnav) main { padding-top: 2.6rem; }
 .disc-note { font-size: .78rem; color: var(--muted); margin: .8rem 0 0; }
 @media (max-width: 900px) { .disc-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .disc-grid { grid-template-columns: 1fr; } }
+
+/* ---- compact evaluator grid (2026-12-30) ---- */
+.act-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: .7rem; margin: .6rem 0 1.8rem; }
+.act-card { border: 1px solid var(--border); border-radius: 10px; padding: .8rem .9rem; background: var(--surface); }
+.act-card .org { display: block; font-weight: 700; font-size: .92rem; color: var(--text); }
+.act-card .since { display: block; font-size: .76rem; color: var(--ai); margin-top: .15rem; }
+.act-card .note { display: block; font-size: .76rem; color: var(--muted); line-height: 1.5; margin-top: .3rem; }
+@media (max-width: 900px) { .act-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 560px) { .act-grid { grid-template-columns: repeat(2, 1fr); } }
