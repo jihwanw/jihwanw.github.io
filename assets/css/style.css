@@ -632,3 +632,10 @@ body:has(header .subnav) main { padding-top: 2.6rem; }
 .act-card .note { display: block; font-size: .76rem; color: var(--muted); line-height: 1.5; margin-top: .3rem; }
 @media (max-width: 900px) { .act-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 560px) { .act-grid { grid-template-columns: repeat(2, 1fr); } }
+
+/* About: career and education name strip (plain text, no logos) */
+.profile-hero .org-strip { margin: .9rem 0 0; padding: .6rem 0 0; border-top: 1px solid var(--border); display: grid; gap: .3rem; }
+.profile-hero .org-strip div { display: flex; gap: .8rem; align-items: baseline; }
+.profile-hero .org-strip dt { flex: 0 0 auto; min-width: 5.5rem; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.profile-hero .org-strip dd { margin: 0; font-size: .9rem; color: var(--text); line-height: 1.6; }
+@media (max-width: 640px) { .profile-hero .org-strip div { flex-direction: column; gap: 0; } }
